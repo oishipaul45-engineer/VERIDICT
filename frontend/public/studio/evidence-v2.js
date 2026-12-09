@@ -31,7 +31,7 @@
                 placeholder="Enter the original source">
 
             <button id="ev-upload" class="primary">
-                Index document
+                Inspect document
             </button>
 
             <hr>
@@ -99,8 +99,8 @@
                         throw Error("Choose a document and enter its source");
                     }
 
-                    if(file.size > 20*1024*1024){
-                        throw Error("Maximum file size is 20 MB");
+                    if(file.size > 1024*1024){
+                        throw Error("Maximum inspection size is 1 MB");
                     }
 
                     const encoded = await new Promise((resolve,reject)=>{
@@ -112,7 +112,7 @@
                         reader.readAsDataURL(file);
                     });
 
-                    const r = await post("/api/evidence/upload",{
+                    const r = await post("/api/evidence/inspect-document",{
                         symbol,
                         filename:file.name,
                         source,
@@ -120,7 +120,7 @@
                     });
 
                     output.innerHTML = `
-                        <h3>Document indexed</h3>
+                        <h3>Document inspected</h3>
                         <p>Passages: ${r.passages}</p>
                         <p>Quarantined: ${r.quarantined}</p>
                         <small>${esc(r.sha256)}</small>

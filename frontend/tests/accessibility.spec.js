@@ -3,6 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 
 const base = process.env.VERIDICT_TEST_FRONTEND || 'http://localhost:5173';
 
+test.beforeEach(async ({ page }) => {
+    const backend = process.env.VERIDICT_TEST_BACKEND;
+    if (backend) await page.route('http://127.0.0.1:8000/**', route =>
+        route.continue({ url: route.request().url().replace('http://127.0.0.1:8000', backend) }));
+});
+
 const instruments = [
     'Market Observatory',
     'Evidence DNA',
@@ -114,4 +120,23 @@ test('keyboard directory navigation and reduced motion', async ({ page }) => {
     await expect(page.locator('#directory')).toBeHidden();
     await expect(page.locator('.cinematic-brand')).toBeFocused();
     expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+});
+
+
+test('directory covers the header edge and password text is legible', async ({ page }) => {
+    await page.goto(base);
+    await page.locator('.cinematic-menu').click();
+    const geometry = await page.evaluate(() => {
+        const header = document.querySelector('header').getBoundingClientRect();
+        const directory = document.querySelector('#directory').getBoundingClientRect();
+        return { headerBottom: header.bottom, directoryTop: directory.top };
+    });
+    expect(geometry.directoryTop).toBeLessThanOrEqual(geometry.headerBottom);
+    await page.evaluate(() => document.querySelector('#evaluator-dialog').showModal());
+    const colors = await page.locator('#evaluator-password').evaluate(el => {
+        const style = getComputedStyle(el);
+        return { color: style.color, background: style.backgroundColor };
+    });
+    expect(colors.color).toBe('rgb(244, 240, 231)');
+    expect(colors.background).toBe('rgb(25, 31, 35)');
 });

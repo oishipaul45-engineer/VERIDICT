@@ -16,7 +16,7 @@
 
             const titles = {
                 1:"Document evidence",
-                2:"Persistent security review",
+                2:"Security review",
                 3:"Gemini adversarial tribunal",
                 7:"Research audit history"
             };
@@ -59,7 +59,7 @@
 
                     if(activePage===2){
                         if(!text) throw Error("Enter a feed item");
-                        r = await post("/api/studio/feed",{text});
+                        r = await post("/api/studio/inspect-feed",{text});
                     }
 
                     if(activePage===3){

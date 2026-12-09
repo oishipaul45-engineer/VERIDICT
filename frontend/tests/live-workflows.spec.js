@@ -9,22 +9,14 @@ test('exercise research controls against local backend', async ({ page }) => {
     const health = await page.request.get(`${backend}/health`, { timeout: 5000 });
     expect(health.ok(), 'The required test backend must be available').toBe(true);
     const frontend = process.env.VERIDICT_TEST_FRONTEND || 'http://127.0.0.1:5173';
-    if (!process.env.VERIDICT_TEST_FRONTEND) await page.route('http://127.0.0.1:8000/**', route =>
+    await page.route('http://127.0.0.1:8000/**', route =>
         route.continue({ url: route.request().url().replace('http://127.0.0.1:8000', backend) }));
     const marketResponse = page.waitForResponse(r => r.url().endsWith('/api/market'));
     await page.goto(frontend);
     const market = await (await marketResponse).json();
     expect(market.some(row => row.symbol === 'HDFCBANK.NS' && row.price > 0)).toBe(true);
-    if (process.env.VERIDICT_TEST_PASSWORD) {
-        const rejected = await page.request.get(`${backend}/api/history/HDFCBANK.NS`);
-        expect(rejected.status()).toBe(401);
-        await page.locator('.readable-intro .evaluator-access').click();
-        await page.locator('#evaluator-password').fill(process.env.VERIDICT_TEST_PASSWORD);
-        const login = page.waitForResponse(r => r.url().endsWith('/api/auth/login'));
-        await page.locator('#evaluator-form button[type=submit]').click();
-        expect((await login).status()).toBe(200);
-        await expect(page.locator('.readable-intro .evaluator-access')).toHaveText('Evaluator session');
-    }
+    expect((await page.request.post(`${backend}/api/core/refresh`)).status()).toBe(401);
+    await expect(page.locator('.evaluator-access')).toHaveCount(0);
     async function open(index) {
         await page.locator(index === 0 ? '.cinematic-menu' : '#menu').click();
         await page.locator('#directory .tile').nth(index).click();
@@ -90,10 +82,4 @@ test('exercise research controls against local backend', async ({ page }) => {
     expect(day.trading_date).toBeTruthy();
     expect(day.adjusted_share_price).toBeGreaterThan(0);
     await expect(page.locator('#calendar-result')).toContainText('MARKET RECORD');
-    if (process.env.VERIDICT_TEST_PASSWORD) {
-        await page.locator('header .evaluator-access').click();
-        await page.locator('#evaluator-logout').click();
-        await expect(page.locator('.readable-intro .evaluator-access')).toHaveText('Evaluator sign in');
-        expect((await page.request.get(`${backend}/api/history/HDFCBANK.NS`)).status()).toBe(401);
-    }
 });

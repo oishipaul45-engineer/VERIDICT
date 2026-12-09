@@ -24,6 +24,8 @@
             signedIn = false;
             csrf = "";
             updateButtons();
+            const dialog = document.getElementById("evaluator-dialog");
+            if (dialog && !dialog.open) dialog.showModal();
         }
         return result;
     };
@@ -42,7 +44,7 @@
             dialog.setAttribute("aria-labelledby", "evaluator-title");
             dialog.innerHTML = `<form id="evaluator-form">
                 <h2 id="evaluator-title">Evaluator access</h2>
-                <p>Sign in to use protected research operations.</p>
+                <p>Sign in for administrative operations.</p>
                 <label for="evaluator-password">Evaluator password</label>
                 <input id="evaluator-password" type="password" autocomplete="current-password" required>
                 <p id="evaluator-message" role="status" aria-live="polite"></p>
@@ -72,18 +74,6 @@
                     csrf = data.csrf_token; signedIn = true; updateButtons(); dialog.close(); location.reload();
                 } catch (error) { message.textContent = error.message; }
             };
-        }
-        for (const parent of [document.querySelector("header"), document.querySelector(".readable-intro")]) {
-            if (!parent || parent.querySelector(".evaluator-access")) continue;
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "evaluator-access";
-            button.onclick = () => {
-                const dialog = document.getElementById("evaluator-dialog");
-                dialog.querySelector("#evaluator-message").textContent = signedIn ? "You are signed in." : "";
-                dialog.showModal();
-            };
-            parent.append(button);
         }
         updateButtons();
     }

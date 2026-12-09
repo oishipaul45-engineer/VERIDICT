@@ -32,9 +32,9 @@ def same_origin(request: Request):
     return bool(origin) and hmac.compare_digest(origin, f"{scheme}://{request.headers.get('host', '')}")
 
 
-def rate_allowed(request: Request, category: str, limit: int):
+def rate_allowed(request: Request, category: str, limit: int, global_limit=False):
     now = time.monotonic()
-    key = (category, request.client.host if request.client else "unknown")
+    key = (category, "global" if global_limit else (request.client.host if request.client else "unknown"))
     with _lock:
         for k in list(_rates):
             if not _rates[k] or now - _rates[k][-1] >= WINDOW_SECONDS:

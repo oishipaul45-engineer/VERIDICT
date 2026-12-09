@@ -131,6 +131,30 @@ class Document(BaseModel):
     content_base64: str = Field(max_length=28000000)
 
 
+@router.post("/inspect-document")
+def inspect_document(body: Document):
+    """Screen a bounded document without storing it in the shared library."""
+    validate_symbol(body.symbol)
+    filename = Path(body.filename).name
+    if Path(filename).suffix.lower() not in (".pdf", ".txt", ".md", ".csv", ".json", ".xlsx"):
+        raise HTTPException(400, "Unsupported document type")
+    if len(body.content_base64) > 1400000:
+        raise HTTPException(413, "Inspection is limited to 1 MB")
+    try:
+        raw = base64.b64decode(body.content_base64, validate=True)
+    except Exception:
+        raise HTTPException(400, "Invalid file encoding")
+    if not raw or len(raw) > 1024 * 1024:
+        raise HTTPException(413, "Inspection is limited to 1 MB")
+    try:
+        passages = document_passages(filename, raw)
+    except Exception:
+        return {"sha256": digest(raw), "passages": 0, "quarantined": 1,
+                "message": "Document could not pass complete screening; nothing was stored."}
+    return {"sha256": digest(raw), "passages": len(passages), "quarantined": 0,
+            "message": "Screened only; nothing was stored. Source authenticity is unverified."}
+
+
 @router.post("/upload")
 def upload(body: Document):
     validate_symbol(body.symbol)

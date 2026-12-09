@@ -30,6 +30,8 @@ jobs:
         env:
           VERIDICT_LIVE_TESTS: '1'
           VERIDICT_TEST_BACKEND: http://127.0.0.1:8000
+          VERIDICT_RESOURCE_API_KEY: synthetic-ci-admin-key
+          VERIDICT_EVALUATOR_PASSWORD: synthetic-ci-password
         run: |
           set -euo pipefail
           export VERIDICT_MARKET_DB="$RUNNER_TEMP/veridict-fixture.sqlite3"

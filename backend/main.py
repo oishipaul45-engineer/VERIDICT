@@ -1,6 +1,7 @@
 import json
 import hmac
 import os
+import re
 import threading
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -47,38 +48,67 @@ def bootstrap_market_on_render():
     threading.Thread(target=worker, name="market-bootstrap", daemon=True).start()
 
 
+# Only these method/route pairs are public. Path parameters are single segments.
+PUBLIC_ROUTES = {
+    "GET": [r"/api/market", r"/api/forecasts", r"/api/competition/status",
+            r"/api/history/[^/]+", r"/api/calendar/(?:available|day)/[^/]+",
+            r"/api/tribunal-v11/evidence/[^/]+", r"/api/forecast-v21/explain/[^/]+",
+            r"/api/evidence/explain/[^/]+/[^/]+", r"/api/security-v20/documents/[^/]+",
+            r"/api/security-v20/benchmark", r"/api/core/risk", r"/api/official-v16/status",
+            r"/api/accessibility-v15/explain/[^/]+/[^/]+", r"/api/accessibility-v15/validation"],
+    "POST": [r"/api/core/sentinel", r"/api/evidence/search", r"/api/evidence/inspect-document",
+             r"/api/studio/inspect-feed", r"/api/studio/search", r"/api/official-v16/(?:search|verify)", r"/api/security-v20/(?:inspect|citation)",
+             r"/api/tribunal-v11/investigate", r"/api/forecast-v21/reassess",
+             r"/api/shocklab-v17/analyse", r"/api/risk-v18/analyse"],
+}
+# These routes can invoke Gemini, directly or through semantic screening.
+EXPENSIVE_ROUTES = {
+    "/api/security-v20/inspect", "/api/tribunal-v11/investigate",
+    "/api/shocklab-v17/analyse", "/api/forecast-v21/reassess",
+    "/api/intelligence/investigate", "/api/v4/tribunal", "/api/studio/ai-analyse",
+    "/api/hybrid-security/inspect", "/api/hybrid-security/regression",
+    "/api/sentinel-v13/event", "/api/sentinel-v13/benchmark",
+    "/api/official-v16/import",
+}
+_gemini_slots = threading.BoundedSemaphore(2)
+
+
 @app.middleware("http")
 async def protect_resource_operations(request: Request, call_next):
-    """Protect research operations with bearer or short-lived browser sessions."""
-    path = request.url.path
-    if path == "/api/auth/login" and request.method == "POST":
+    path, method = request.url.path, request.method
+    if path == "/api/auth/login" and method == "POST":
         return await browser_auth.login(request)
-    if path == "/api/auth/session" and request.method == "GET":
+    if path == "/api/auth/session" and method == "GET":
         session = browser_auth.session_for(request)
         return browser_auth.response({"authenticated": bool(session), **({"csrf_token": session["csrf"]} if session else {})})
-    if path == "/api/auth/logout" and request.method == "POST":
+    if path == "/api/auth/logout" and method == "POST":
         return browser_auth.logout(request, browser_auth.session_for(request))
-    public_reads = {"/api/market", "/api/forecasts", "/api/competition/status"}
-    protected = path.startswith("/api/") and request.method != "OPTIONS" and not (
-        request.method in ("GET", "HEAD") and path in public_reads
-    )
+    if not path.startswith("/api/") or method == "OPTIONS":
+        return await call_next(request)
+
+    public = any(re.fullmatch(pattern, path) for pattern in PUBLIC_ROUTES.get(method, []))
     configured = os.getenv("VERIDICT_RESOURCE_API_KEY", "")
-    enforce = bool(os.getenv("RENDER")) or bool(configured) or bool(os.getenv("VERIDICT_EVALUATOR_PASSWORD"))
-    if protected and enforce:
-        if not configured and not os.getenv("VERIDICT_EVALUATOR_PASSWORD"):
-            return JSONResponse({"detail": "Resource operations are not configured"}, status_code=503)
-        if not browser_auth.rate_allowed(request, "research", browser_auth.REQUEST_LIMIT):
-            return JSONResponse({"detail": "Too many research requests"}, status_code=429, headers={"Retry-After": "60"})
-        supplied = request.headers.get("Authorization", "")
-        prefix = "Bearer "
-        token = supplied[len(prefix):] if supplied.startswith(prefix) else ""
-        bearer_ok = bool(configured and token) and hmac.compare_digest(token.encode(), configured.encode())
-        session = browser_auth.session_for(request)
-        if not bearer_ok and not session:
-            return JSONResponse({"detail": "Resource authentication required"}, status_code=401,
-                                headers={"WWW-Authenticate": "Bearer"})
-        if not bearer_ok and request.method not in ("GET", "HEAD", "OPTIONS") and not browser_auth.csrf_valid(request, session):
-            return JSONResponse({"detail": "Invalid CSRF token or origin"}, status_code=403)
+    supplied = request.headers.get("Authorization", "")
+    token = supplied[7:] if supplied.startswith("Bearer ") else ""
+    bearer_ok = bool(configured and token) and hmac.compare_digest(token.encode(), configured.encode())
+    session = browser_auth.session_for(request)
+    if not public and not bearer_ok and not session:
+        return JSONResponse({"detail": "Resource authentication required"}, status_code=401,
+                            headers={"WWW-Authenticate": "Bearer"})
+    if session and not bearer_ok and method not in ("GET", "HEAD", "OPTIONS") and not browser_auth.csrf_valid(request, session):
+        return JSONResponse({"detail": "Invalid CSRF token or origin"}, status_code=403)
+    if public and not bearer_ok and not session and not browser_auth.rate_allowed(request, "research", browser_auth.REQUEST_LIMIT):
+        return JSONResponse({"detail": "Too many research requests"}, status_code=429, headers={"Retry-After": "60"})
+    if path in EXPENSIVE_ROUTES:
+        if (not browser_auth.rate_allowed(request, "gemini-client", 10)
+                or not browser_auth.rate_allowed(request, "gemini-global", 30, global_limit=True)):
+            return JSONResponse({"detail": "Gemini request limit reached"}, status_code=429, headers={"Retry-After": "60"})
+        if not _gemini_slots.acquire(blocking=False):
+            return JSONResponse({"detail": "Gemini capacity reached"}, status_code=429, headers={"Retry-After": "5"})
+        try:
+            return await call_next(request)
+        finally:
+            _gemini_slots.release()
     return await call_next(request)
 
 app.include_router(studio_router)

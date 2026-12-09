@@ -71,3 +71,28 @@ input[type="range"] {
         scroll-behavior: auto !important;
     }
 }
+
+/* Prevent landing image bleed beneath the directory header */
+body.menu-open .directory:not([hidden]) {
+    top: calc(var(--header-height, 65px) - 2px) !important;
+    background-color: #101315;
+}
+
+/* Evaluator password field contrast */
+input[type="password"] {
+    background: #191f23 !important;
+    color: #f4f0e7 !important;
+    caret-color: #d9f44c !important;
+    border: 1px solid #657078 !important;
+    color-scheme: dark;
+}
+
+input[type="password"]::placeholder {
+    color: #a8b8c6 !important;
+    opacity: 1;
+}
+
+input[type="password"]:focus-visible {
+    outline: 3px solid #d9f44c !important;
+    outline-offset: 3px;
+}

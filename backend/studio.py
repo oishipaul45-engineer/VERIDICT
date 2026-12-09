@@ -398,6 +398,11 @@ def search(body: Query):
     }
 
 
+@router.post("/inspect-feed")
+def inspect_feed(body: Item):
+    return {"inspection": screen(body.text), "stored": False}
+
+
 @router.post("/feed")
 def inject(body: Item):
     result = screen(body.text)
