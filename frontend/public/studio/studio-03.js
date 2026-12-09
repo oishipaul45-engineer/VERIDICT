@@ -1,4 +1,4 @@
-
+﻿
 (function () {
     const main = document.getElementById('main');
     if (!main) return;
@@ -15,7 +15,7 @@
 
         main.innerHTML = `
         <section class="cinematic-landing">
-            <img src="/images/veridict-landing.png"
+            <img src="/images/veridict-landing.png?v=final2026"
                  alt="VERIDICT Studio Edition financial research workspace">
 
             <button class="cinematic-hit cinematic-brand"
@@ -64,3 +64,6 @@
         subtree:true
     });
 })();
+
+
+

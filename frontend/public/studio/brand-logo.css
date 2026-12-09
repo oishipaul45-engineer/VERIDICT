@@ -1,38 +1,21 @@
 ﻿header #brand {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 0 18px 0 0;
-    background: transparent;
-    cursor: pointer;
-    flex-shrink: 0;
+    display:inline-flex !important;
+    align-items:center !important;
+    width:250px !important;
+    height:58px !important;
+    background:transparent !important;
+    padding:0 !important;
+    border:0 !important;
+    box-shadow:none !important;
+    cursor:pointer !important;
 }
-
-.veridict-brand-logo {
-    display: block;
-    width: 145px;
-    height: 96px;
-    object-fit: contain;
-    transition: transform .25s ease;
+header #brand svg {
+    width:100%;
+    height:100%;
 }
-
-.veridict-brand-arrow {
-    font-size: 22px;
-    color: #F4F0E7;
-}
-
-#brand:hover .veridict-brand-logo {
-    transform: scale(1.04);
-}
-
-@media(max-width: 600px) {
-    .veridict-brand-logo {
-        width: 100px;
-        height: 70px;
-    }
-
-    .veridict-brand-arrow {
-        font-size: 16px;
+@media(max-width:600px) {
+    header #brand {
+        width:170px !important;
+        height:45px !important;
     }
 }

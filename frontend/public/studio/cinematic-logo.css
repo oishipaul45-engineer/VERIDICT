@@ -1,0 +1,86 @@
+﻿.cinematic-landing .cinematic-brand {
+    position:absolute !important;
+    left:3% !important;
+    top:0.5% !important;
+    width:20% !important;
+    height:7.8% !important;
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    border-radius:0 !important;
+    padding:0 !important;
+    mask-image:none !important;
+    cursor:pointer !important;
+    z-index:30 !important;
+}
+
+.cinematic-landing .cinematic-brand:hover {
+    background:transparent !important;
+    box-shadow:none !important;
+}
+
+.cinematic-landing .cinematic-brand:focus-visible {
+    outline:1px solid #D9F44C;
+    outline-offset:3px;
+}
+
+.cinematic-brand svg,
+.cinematic-brand img {
+    display:none !important;
+}
+
+.cinematic-landing .cinematic-menu,
+header #menu {
+    display: none !important;
+}
+
+/* Remove redundant directory control */
+.cinematic-landing .cinematic-menu,
+header #menu {
+    display: none !important;
+}
+
+/* Conceal the button printed in the landing background */
+.cinematic-landing::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20%;
+    height: 8.8%;
+    background: #0b1115;
+    z-index: 25;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, black 12%);
+}
+
+.cinematic-landing::after {
+    top: 0 !important;
+    right: 0 !important;
+    width: 21% !important;
+    height: 8.5% !important;
+    background: #0b1115 !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    border: none !important;
+    opacity: 1 !important;
+}
+
+
+/* Restore Explore directory */
+.cinematic-landing::after {
+    content: none !important;
+    display: none !important;
+}
+
+.cinematic-landing .cinematic-menu {
+    display: block !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+header #menu {
+    display: inline-flex !important;
+}
+
