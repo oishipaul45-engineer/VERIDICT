@@ -13,6 +13,17 @@
     padding: 12px 20px;
     z-index: 99999;
 }
+#evaluator-dialog {
+    background: #191f23;
+    color: #f4f0e7;
+    border: 1px solid #657078;
+    max-width: min(32rem, 90vw);
+    padding: 24px;
+}
+#evaluator-dialog::backdrop { background: #000b; }
+#evaluator-dialog input { display: block; width: 100%; margin: 8px 0; padding: 10px; }
+.evaluator-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.readable-intro .evaluator-access { margin-left: 8px; }
 .skip-link:focus {
     transform: none;
 }
@@ -35,6 +46,23 @@
     input, select, textarea {
         max-width: 100%;
     }
+    .heat button {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .heat button b {
+        overflow-wrap: anywhere;
+    }
+    .cinematic-hit {
+        min-height: 24px;
+    }
+    .cinematic-module {
+        top: auto;
+        bottom: 0;
+    }
+}
+input[type="range"] {
+    min-height: 24px;
 }
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {

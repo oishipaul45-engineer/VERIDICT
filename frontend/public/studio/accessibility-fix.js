@@ -11,6 +11,14 @@
 
     directory.setAttribute("aria-label", "Research instruments");
 
+    document.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (button && (button.matches("#directory .tile") ||
+            /\b(?:go|home)\s*\(/.test(button.getAttribute("onclick") || ""))) {
+            requestAnimationFrame(() => main.focus({ preventScroll: true }));
+        }
+    });
+
     let directoryOpener = null;
     document.addEventListener("click", event => {
         const control = event.target.closest("button");
@@ -19,6 +27,9 @@
              control.getAttribute("aria-controls") === "directory" ||
              control.textContent.trim() === "Open research instruments")) {
             directoryOpener = control;
+            requestAnimationFrame(() => {
+                if (!directory.hidden) directory.querySelector("select, button")?.focus();
+            });
         }
     }, true);
     document.addEventListener("keydown", event => {

@@ -15,7 +15,7 @@
             `${i===0?"M":"L"}${20+i/(data.length-1)*760},${210-(r[key]-min)/span*180}`
         ).join(" ");
 
-        return `<svg viewBox="0 0 800 240" style="width:100%">
+        return `<svg viewBox="0 0 800 240" style="width:100%" role="img" aria-label="Selected company and NIFTY 50 comparison; data follows">
             <path d="${path("benchmark")}" stroke="#8495AA" stroke-width="2" fill="none"/>
             <path d="${path("company")}" stroke="#D9F44C" stroke-width="3" fill="none"/>
         </svg>
@@ -24,7 +24,10 @@
     <span><i class="legend-dot company-dot"></i>Selected company</span>
     <span><i class="legend-dot market-dot"></i>Overall market (Nifty 50)</span>
 </span>
-</small>`;
+</small>
+<details><summary>View chart data</summary><table><caption>Company and NIFTY 50 comparison</caption>
+<thead><tr><th scope="col">Observation</th><th scope="col">Company</th><th scope="col">NIFTY 50</th></tr></thead>
+<tbody>${data.map((row,i)=>`<tr><th scope="row">${i+1}</th><td>${num(row.company)}</td><td>${num(row.benchmark)}</td></tr>`).join('')}</tbody></table></details>`;
     }
 
     content = function(){

@@ -19,7 +19,7 @@ app.add_middleware(
         "http://127.0.0.1:5173"
     ],
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"]
+    allow_headers=["Content-Type", "Authorization"]
 )
 
 ROOT = Path(__file__).resolve().parent.parent

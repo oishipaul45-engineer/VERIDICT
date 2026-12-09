@@ -96,13 +96,17 @@
             }).join(" ");
 
             return `
-                <svg viewBox="0 0 700 230" class="r18-chart">
+                <svg viewBox="0 0 700 230" class="r18-chart" role="img" aria-label="Portfolio and NIFTY 50 values over time; data follows">
                     <polyline points="${points("benchmark_value")}"
                         fill="none" stroke="#8495AA" stroke-width="2"/>
                     <polyline points="${points("portfolio_value")}"
                         fill="none" stroke="#D9F44C" stroke-width="2.5"/>
                 </svg>
-                <p>Acid lime: portfolio / Grey: NIFTY 50</p>`;
+                <p>Acid lime: portfolio / Grey: NIFTY 50</p>
+                <details><summary>View chart data</summary>
+                <table><caption>Portfolio and NIFTY 50 values</caption>
+                <thead><tr><th scope="col">Observation</th><th scope="col">Portfolio</th><th scope="col">NIFTY 50</th></tr></thead>
+                <tbody>${rows.map((row, i) => `<tr><th scope="row">${i + 1}</th><td>${safe(row.portfolio_value)}</td><td>${safe(row.benchmark_value)}</td></tr>`).join("")}</tbody></table></details>`;
         }
 
         get("r18-run").onclick = async () => {

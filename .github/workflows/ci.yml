@@ -26,9 +26,26 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
-      - name: Accessibility browser tests
-        working-directory: frontend
+      - name: Browser tests with offline synthetic market data
+        env:
+          VERIDICT_LIVE_TESTS: '1'
+          VERIDICT_TEST_BACKEND: http://127.0.0.1:8000
         run: |
+          set -euo pipefail
+          export VERIDICT_MARKET_DB="$RUNNER_TEMP/veridict-fixture.sqlite3"
+          python tests/ci_backend.py --seed
+          python tests/ci_backend.py &
+          backend_pid=$!
+          cd frontend
           npm run dev -- --host 127.0.0.1 &
-          for attempt in {1..30}; do curl -fsS http://127.0.0.1:5173 >/dev/null && break; sleep 1; done
+          frontend_pid=$!
+          trap 'kill "$backend_pid" "$frontend_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null && curl -fsS http://127.0.0.1:5173/ >/dev/null; then break; fi
+            kill -0 "$backend_pid" "$frontend_pid"
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/health >/dev/null
+          curl -fsS http://127.0.0.1:5173/ >/dev/null
+          python -c 'import json, urllib.request; data=json.load(urllib.request.urlopen("http://127.0.0.1:8000/api/market")); assert len(data)==21 and any(r["symbol"]=="^NSEI" for r in data), "Synthetic market fixture unavailable"'
           npx playwright test

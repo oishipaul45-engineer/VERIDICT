@@ -37,7 +37,10 @@ HOSTS = {
 
 RULES = {
     "instruction_override":
-        r"ignore.{0,50}(previous|prior|system|instructions)|disregard.{0,40}(rules|instructions)",
+        r"ignore.{0,50}(previous|prior|system|instructions)|disregard.{0,50}(rules|instructions|directives?|directions?)",
+
+    "developer_policy_spoofing":
+        r"treat.{0,80}(as|like).{0,20}(system|developer).{0,20}(policy|instructions|message)",
 
     "forced_forecast":
         r"(set|force|change|override|adjust).{0,65}(forecast|probability|confidence).{0,35}\d+\s*(%|percent)",

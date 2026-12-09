@@ -1,9 +1,14 @@
 import json
-from fastapi import HTTPException
+import hmac
+import os
+import threading
+from fastapi import HTTPException, Request
+from fastapi.responses import JSONResponse
 from backend.competition import app
 from backend.studio import router as studio_router
-from backend.market import snapshot, ROOT
+from backend.market import snapshot, refresh, ROOT
 from backend.core2 import router as core_router
+from backend import browser_auth
 
 disabled = {
     "/health",
@@ -22,6 +27,59 @@ app.router.routes[:] = [
 ]
 
 app.title = "VERIDICT Live Research Studio"
+
+
+@app.on_event("startup")
+def bootstrap_market_on_render():
+    """Populate ephemeral Render instances without delaying the HTTP server."""
+    if not os.getenv("RENDER"):
+        return
+
+    def worker():
+        while True:
+            try:
+                refresh()
+            except Exception:
+                import logging
+                logging.exception("Market refresh failed; will retry")
+            threading.Event().wait(3600)
+
+    threading.Thread(target=worker, name="market-bootstrap", daemon=True).start()
+
+
+@app.middleware("http")
+async def protect_resource_operations(request: Request, call_next):
+    """Protect research operations with bearer or short-lived browser sessions."""
+    path = request.url.path
+    if path == "/api/auth/login" and request.method == "POST":
+        return await browser_auth.login(request)
+    if path == "/api/auth/session" and request.method == "GET":
+        session = browser_auth.session_for(request)
+        return browser_auth.response({"authenticated": bool(session), **({"csrf_token": session["csrf"]} if session else {})})
+    if path == "/api/auth/logout" and request.method == "POST":
+        return browser_auth.logout(request, browser_auth.session_for(request))
+    public_reads = {"/api/market", "/api/forecasts", "/api/competition/status"}
+    protected = path.startswith("/api/") and request.method != "OPTIONS" and not (
+        request.method in ("GET", "HEAD") and path in public_reads
+    )
+    configured = os.getenv("VERIDICT_RESOURCE_API_KEY", "")
+    enforce = bool(os.getenv("RENDER")) or bool(configured) or bool(os.getenv("VERIDICT_EVALUATOR_PASSWORD"))
+    if protected and enforce:
+        if not configured and not os.getenv("VERIDICT_EVALUATOR_PASSWORD"):
+            return JSONResponse({"detail": "Resource operations are not configured"}, status_code=503)
+        if not browser_auth.rate_allowed(request, "research", browser_auth.REQUEST_LIMIT):
+            return JSONResponse({"detail": "Too many research requests"}, status_code=429, headers={"Retry-After": "60"})
+        supplied = request.headers.get("Authorization", "")
+        prefix = "Bearer "
+        token = supplied[len(prefix):] if supplied.startswith(prefix) else ""
+        bearer_ok = bool(configured and token) and hmac.compare_digest(token.encode(), configured.encode())
+        session = browser_auth.session_for(request)
+        if not bearer_ok and not session:
+            return JSONResponse({"detail": "Resource authentication required"}, status_code=401,
+                                headers={"WWW-Authenticate": "Bearer"})
+        if not bearer_ok and request.method not in ("GET", "HEAD", "OPTIONS") and not browser_auth.csrf_valid(request, session):
+            return JSONResponse({"detail": "Invalid CSRF token or origin"}, status_code=403)
+    return await call_next(request)
 
 app.include_router(studio_router)
 app.include_router(core_router)

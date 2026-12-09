@@ -179,8 +179,8 @@ The following are local results from the release-candidate checks; they are not 
 
 | Check | Observed result | Scope and limitation |
 |---|---:|---|
-| Backend pytest suite | 84 passed | Includes synthetic documents, isolated databases and mocked failure cases; not all tests are live integrations |
-| Branch coverage | 77% combined | `evidence_v162.py` 70%, `forecast_v21.py` 88%, `security_v20.py` 73%; branch coverage across these three modules only |
+| Backend pytest suite | 93 passed | Includes synthetic documents, isolated databases and mocked failure cases; not all tests are live integrations |
+| Branch coverage | 80% combined | `evidence_v162.py` 73%, `forecast_v21.py` 88%, `security_v20.py` 79%; branch coverage across these three modules only |
 | Playwright | 4 passed | Desktop and mobile accessibility, keyboard/reduced-motion checks, and one local eight-instrument workflow; the live-workflow test requires a running local backend and market data |
 | Axe-core | 0 detected violations | Nine initial screen states at each of desktop and mobile sizes, plus an asynchronous Sentinel result; automated checks do not establish WCAG compliance |
 | Browser errors | 0 detected | During the desktop and mobile accessibility runs |
@@ -189,6 +189,10 @@ The following are local results from the release-candidate checks; they are not 
 | npm audit | 0 production; 2 development findings | Vite: high; transitive esbuild: moderate. The existing Vite 4 toolchain is retained. Do not expose its development server to untrusted networks. |
 
 The production forecast JSON SHA-256 before and after these checks was `A8B3F58646D60337B068EAE47C88836AB89C4379D93724B863FEBB717CC943C5`. Market-data refresh does not retrain or replace it.
+
+On Render, public market, forecast and readiness reads remain accessible. Protected research operations require either an evaluator browser session or an `Authorization: Bearer <token>` matching the optional server-only `VERIDICT_RESOURCE_API_KEY`. Set the separate `VERIDICT_EVALUATOR_PASSWORD` secret to enable the browser sign-in. Do not put either secret in frontend files. The browser sends the evaluator password over HTTPS only to sign in; the server issues an opaque, HttpOnly, Secure, SameSite=Strict cookie with a 30-minute absolute lifetime. Session-backed state-changing requests require a per-session CSRF token and matching origin. Sign-out revokes the session; changing the evaluator password invalidates existing sessions. Missing credentials fail closed on Render. Outside Render the guard is enabled if either credential is configured.
+
+Sessions and limits are held in process memory: configure one web-service instance and `WEB_CONCURRENCY=1`. A restart or replacement invalidates sessions and resets limits. The service limits each observed client address to five sign-in attempts and 120 protected API requests per 60 seconds; clients sharing an address share the quota. These are basic instance-local controls, not distributed rate limiting or individual user accounts. Confirm that the trusted hosting proxy presents client addresses correctly; otherwise a shared proxy address can cause shared throttling. For multiple workers or instances, use a shared session store and distributed limiter before scaling.
 
 For repeatable local checks after setup:
 
@@ -203,7 +207,7 @@ npx.cmd playwright test tests/accessibility.spec.js
 Pop-Location
 ```
 
-The accessibility test expects the frontend on port 5173. The optional live-workflow test additionally expects a backend with market data on port 8001: start it with `.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001`, start the frontend, then in `frontend` run `$env:VERIDICT_LIVE_TESTS='1'; npx.cmd playwright test tests/live-workflows.spec.js`. It exercises local data and blocked-event behavior; it does not prove successful external AI responses. The CI workflow runs the backend suite, frontend lint/build and browser tests; the data-dependent workflow is skipped unless explicitly enabled.
+The accessibility test expects the frontend on port 5173. The optional live-workflow test additionally expects a backend with market data on port 8001: start it with `.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001`, start the frontend, then in `frontend` run `$env:VERIDICT_LIVE_TESTS='1'; npx.cmd playwright test tests/live-workflows.spec.js`. It exercises local data and blocked-event behavior; it does not prove successful external AI responses. CI starts both services and enables that workflow against a clearly synthetic, offline market fixture; it does not validate live providers.
 
 | Local test suite | Reported result | Scope |
 |---|---:|---|
@@ -313,9 +317,11 @@ Frontend: `http://localhost:5173` · Backend: `http://127.0.0.1:8000` · OpenAPI
 
 A fresh clone may lack market and evidence databases. Populate market history using the project's ingestion routines (`backend.market.refresh`, expanded-universe ingestion where applicable) and import official PDFs through Evidence DNA. Verify data coverage before forecasting. Do not blindly retrain or overwrite the production forecast during bootstrap. Provider access, API quotas and dependency compatibility may affect startup.
 
-For a fresh local installation, install test dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`, then run `.\.venv\Scripts\python.exe -m backend.market` to populate the market database from the configured Yahoo Finance endpoint, subject to that provider's terms and availability. This command fetches market history only; it does not train a model or change `data/forecasts.json`. It can produce partial results if the provider rejects requests. Check `/api/competition/status`, `/api/market`, symbol coverage and data timestamps before use. Official evidence and news are not bootstrapped by this command.
+For a fresh local installation, install test dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`, then run `.\.venv\Scripts\python.exe -m backend.market` to request market history for the expanded universe from the configured Yahoo Finance endpoint, subject to that provider's terms and availability. This command fetches market history only; it does not train a model or change `data/forecasts.json`. It can produce partial results if the provider rejects requests. Check `/api/competition/status`, `/api/market`, symbol coverage and data timestamps before use. Official evidence and news are not bootstrapped by this command.
 
-For persistent hosting, mount a persistent disk and set `VERIDICT_MARKET_DB` to an absolute SQLite file path on that disk, for example `/var/data/market.sqlite3`. Initialise it once using the market command above, or provision a database obtained under appropriate data-provider terms. The tracked forecast artifact remains in the application `data` directory. A disk is not created or populated by this repository, and a fresh ephemeral deployment without one starts without market history. Back up the persistent database and separately plan persistence for imported evidence and audit records. Never put secrets on the public disk.
+On Render, each instance starts a background market refresh at startup and retries hourly. An ephemeral instance therefore does not require a disk or Shell, but remains unavailable or partially populated until the provider responds; data disappears when the instance is replaced. The source URL and fetch time are recorded for each symbol. Check readiness and timestamps before use. Provider restrictions or outages can prevent initialisation. The tracked forecast artifact is not modified. A persistent disk may optionally be used via `VERIDICT_MARKET_DB`; imported evidence and audit files require their own persistence plan.
+
+Render's [Free web services](https://render.com/docs/free) do not provide persistent disks or Shell access, and their local files are ephemeral. Check the actual service compute plan before relying on either feature.
 
 ## 08 / API reference
 
@@ -366,15 +372,15 @@ Existing Render service: https://veridict-ufj2.onrender.com/
 | Runtime | Python |
 | Build | `pip install -r requirements.txt && cd frontend && npm ci && npm run build` |
 | Start | `uvicorn render_app:app --host 0.0.0.0 --port $PORT` |
-| Environment | `PYTHON_VERSION=3.12.10`, `GEMINI_API_KEY`, `GEMINI_MODEL`, optional thread limits |
+| Environment | `PYTHON_VERSION=3.12.10`, `WEB_CONCURRENCY=1`, `VERIDICT_EVALUATOR_PASSWORD` (secret), optional `VERIDICT_RESOURCE_API_KEY` (separate secret for bearer clients), `GEMINI_API_KEY`, `GEMINI_MODEL`, optional thread limits |
 
 `render_app.py` mounts the built frontend on the FastAPI application. Render must have the required runtime data; ephemeral storage may be lost on redeploy. Verify API health, market coverage, forecast availability, PDF import, agent calls and every module after deployment. A successful build alone is not proof of a fully functional hosted system.
 
 To deploy the reviewed revision after pushing:
 
-1. In the existing Render web service, select the `main` revision and confirm the build and start commands in the table above. Configure `GEMINI_API_KEY` as a Render secret and set `GEMINI_MODEL` only to an available model; AI functions may abstain when unavailable.
-2. Attach a persistent disk if the Render plan supports it, and set `VERIDICT_MARKET_DB=/var/data/market.sqlite3` when `/var/data` is the disk mount. A disk and its contents are not provisioned by this repository. Imported evidence and audit files use other local paths and need their own persistence plan.
-3. Deploy the revision. From a Render Shell attached to the service, if available on the plan, initialise market data with `python -m backend.market`. The command uses the configured Yahoo Finance endpoint, subject to provider terms, network access and availability. It fetches the base universe and benchmark; individual symbols may fail. It does not change the production forecast. If Shell or a persistent disk is unavailable, provision the database through an authorized persistent-data workflow before relying on market-dependent instruments; ephemeral data can disappear on restart.
+1. In the existing Render web service, select the reviewed revision and confirm the build and start commands in the table above. Use one instance and `WEB_CONCURRENCY=1`; set a strong unique `VERIDICT_EVALUATOR_PASSWORD` as a Render secret and share it with evaluators through a secure channel. Optionally configure a different `VERIDICT_RESOURCE_API_KEY` secret for bearer clients. Serve the frontend and API at the same HTTPS origin. Configure `GEMINI_API_KEY` as a Render secret and set `GEMINI_MODEL` only to an available model; AI functions may abstain when unavailable.
+2. Optionally configure `VERIDICT_MARKET_DB` on a persistent disk. Imported evidence and audit files use other local paths and need their own persistence plan.
+3. Deploy the revision. The service requests the expanded universe and benchmark in the background, subject to provider terms, network access and availability. Individual symbols may fail; inspect readiness, coverage and timestamps. The forecast artifact is not changed. Ephemeral data disappears on restart.
 4. Check `/health`, `/api/competition/status`, `/api/market` and `/api/forecasts`; inspect symbol coverage and timestamps, and exercise the eight instruments. Import official evidence separately. Do not claim that the hosted service or current data are validated until these checks have been performed on the deployed revision.
 
 ## 10 / Judge walkthrough

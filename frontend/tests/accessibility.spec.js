@@ -1,7 +1,7 @@
 ﻿import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const base = 'http://localhost:5173';
+const base = process.env.VERIDICT_TEST_FRONTEND || 'http://localhost:5173';
 
 const instruments = [
     'Market Observatory',
@@ -35,7 +35,8 @@ for (const [viewportName, viewport] of Object.entries({
                 'wcag2a',
                 'wcag2aa',
                 'wcag21a',
-                'wcag21aa'
+                'wcag21aa',
+                'wcag22aa'
             ])
             .analyze();
 
@@ -80,6 +81,19 @@ for (const [viewportName, viewport] of Object.entries({
     expect(errors).toEqual([]);
     expect(reports).toHaveLength(9);
     expect(reports.flatMap(r => r.violations)).toEqual([]);
+});
+
+test('instrument focus and narrow reflow', async ({ page }) => {
+    for (const width of [640, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(base);
+        await page.locator('.cinematic-menu').click();
+        await page.locator('#directory .tile').first().click();
+        await expect(page.locator('main h1')).toContainText('Market Observatory');
+        await expect(page.locator('main')).toBeFocused();
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        expect(overflow).toBeLessThanOrEqual(1);
+    }
 });
 
 test('keyboard directory navigation and reduced motion', async ({ page }) => {
