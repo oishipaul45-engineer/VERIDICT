@@ -58,7 +58,7 @@ The expanded local universe contains 152 equities and the Nifty 50 benchmark. Co
 4. Reopen original PDF pages and verify exact normalised quotations and document hashes.
 5. Expose provenance, page locators and verification status to the research workflow.
 
-Official hosts include NSE, BSE, RBI and SEBI. Host allowlisting does not independently authenticate publication date, company identity, authorship or semantic entailment. Exact quotation verification is not proof that an interpretation is correct. Full-document security auditing is available separately; universal enforcement across every legacy ingestion path has not been established.
+Official hosts include NSE, BSE, RBI and SEBI. Host allowlisting does not independently authenticate publication date, company identity, authorship or semantic entailment. Exact quotation verification is not proof that an interpretation is correct. Trusted official and legacy uploaded-document retrieval paths check original bytes and perform deterministic whole-document screening, including bounded page-boundary checks. Screening is not a guarantee against every prompt injection; semantic screening of entire documents is not performed.
 
 ### Sentinel
 
@@ -158,7 +158,7 @@ flowchart TD
     F --> A[Forecast artefacts]
 ```
 
-The diagram describes logical responsibilities, not a claim that every legacy route enforces the same security gateway. Statistical forecasting and LLM reasoning are deliberately separated.
+The diagram describes logical responsibilities. Document retrieval used by the reviewed reasoning paths checks the stored original and whole-document deterministic screening before passing passages onward. Other legacy endpoints have different purposes and should not be assumed to offer identical verification. Statistical forecasting and LLM reasoning are deliberately separated.
 
 | Layer | Technology |
 |---|---|
@@ -172,6 +172,38 @@ The diagram describes logical responsibilities, not a claim that every legacy ro
 | Deployment | GitHub, Render, FastAPI static serving of Vite build |
 
 ## 04 / Security and evaluation ledger
+
+### Release-candidate validation
+
+The following are local results from the release-candidate checks; they are not an independent certification or a competition score.
+
+| Check | Observed result | Scope and limitation |
+|---|---:|---|
+| Backend pytest suite | 84 passed | Includes synthetic documents, isolated databases and mocked failure cases; not all tests are live integrations |
+| Branch coverage | 77% combined | `evidence_v162.py` 70%, `forecast_v21.py` 88%, `security_v20.py` 73%; branch coverage across these three modules only |
+| Playwright | 4 passed | Desktop and mobile accessibility, keyboard/reduced-motion checks, and one local eight-instrument workflow; the live-workflow test requires a running local backend and market data |
+| Axe-core | 0 detected violations | Nine initial screen states at each of desktop and mobile sizes, plus an asynchronous Sentinel result; automated checks do not establish WCAG compliance |
+| Browser errors | 0 detected | During the desktop and mobile accessibility runs |
+| Frontend | Build and lint passed | Local clean `npm.cmd ci` installation |
+| Python dependencies | `pip check` passed | Local virtual environment |
+| npm audit | 0 production; 2 development findings | Vite: high; transitive esbuild: moderate. The existing Vite 4 toolchain is retained. Do not expose its development server to untrusted networks. |
+
+The production forecast JSON SHA-256 before and after these checks was `A8B3F58646D60337B068EAE47C88836AB89C4379D93724B863FEBB717CC943C5`. Market-data refresh does not retrain or replace it.
+
+For repeatable local checks after setup:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp=outputs/pytest-run --cov=backend.evidence_v162 --cov=backend.forecast_v21 --cov=backend.security_v20 --cov-branch --cov-report=term
+.\.venv\Scripts\python.exe -m pip check
+Push-Location frontend
+npm.cmd run lint
+npm.cmd run build
+npx.cmd playwright install chromium
+npx.cmd playwright test tests/accessibility.spec.js
+Pop-Location
+```
+
+The accessibility test expects the frontend on port 5173. The optional live-workflow test additionally expects a backend with market data on port 8001: start it with `.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001`, start the frontend, then in `frontend` run `$env:VERIDICT_LIVE_TESTS='1'; npx.cmd playwright test tests/live-workflows.spec.js`. It exercises local data and blocked-event behavior; it does not prove successful external AI responses. The CI workflow runs the backend suite, frontend lint/build and browser tests; the data-dependent workflow is skipped unless explicitly enabled.
 
 | Local test suite | Reported result | Scope |
 |---|---:|---|
@@ -188,9 +220,11 @@ The diagram describes logical responsibilities, not a claim that every legacy ro
 
 V20 synthetic confusion matrix: TP 51, TN 36, FP 0, FN 0. This is not a real-world 100% detection guarantee or an independent adversarial benchmark. A genuine 23-page HDFC Bank filing was hash-verified and extracted; the initial full-document audit quarantined a page containing soft hyphens. V20.1 was designed to normalise ordinary line-wrap soft hyphens while retaining malicious Unicode checks; its final live verification is not documented here. Fabricated quotation and ID rejection were tested. Production forecast artefacts remained unchanged in the reported V17–V21 checks.
 
-## 05 / Challenge alignment
+## 05 / Project alignment
 
-| Evaluation dimension | VERIDICT response |
+The following is a project mapping, not a verified statement of the organizer's scoring rubric.
+
+| Project dimension | VERIDICT response |
 |---|---|
 | Forecast and reasoning (20%) | Statistical probability, benchmark-relative target, historical evaluation, competing agents, abstention |
 | Citation and evidence (20%) | Original PDF hashes, page-level retrieval, exact quotation validation, explicit provenance |
@@ -279,6 +313,10 @@ Frontend: `http://localhost:5173` · Backend: `http://127.0.0.1:8000` · OpenAPI
 
 A fresh clone may lack market and evidence databases. Populate market history using the project's ingestion routines (`backend.market.refresh`, expanded-universe ingestion where applicable) and import official PDFs through Evidence DNA. Verify data coverage before forecasting. Do not blindly retrain or overwrite the production forecast during bootstrap. Provider access, API quotas and dependency compatibility may affect startup.
 
+For a fresh local installation, install test dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`, then run `.\.venv\Scripts\python.exe -m backend.market` to populate the market database from the configured Yahoo Finance endpoint, subject to that provider's terms and availability. This command fetches market history only; it does not train a model or change `data/forecasts.json`. It can produce partial results if the provider rejects requests. Check `/api/competition/status`, `/api/market`, symbol coverage and data timestamps before use. Official evidence and news are not bootstrapped by this command.
+
+For persistent hosting, mount a persistent disk and set `VERIDICT_MARKET_DB` to an absolute SQLite file path on that disk, for example `/var/data/market.sqlite3`. Initialise it once using the market command above, or provision a database obtained under appropriate data-provider terms. The tracked forecast artifact remains in the application `data` directory. A disk is not created or populated by this repository, and a fresh ephemeral deployment without one starts without market history. Back up the persistent database and separately plan persistence for imported evidence and audit records. Never put secrets on the public disk.
+
 ## 08 / API reference
 
 The running OpenAPI schema is authoritative. Selected known routes:
@@ -332,6 +370,13 @@ Existing Render service: https://veridict-ufj2.onrender.com/
 
 `render_app.py` mounts the built frontend on the FastAPI application. Render must have the required runtime data; ephemeral storage may be lost on redeploy. Verify API health, market coverage, forecast availability, PDF import, agent calls and every module after deployment. A successful build alone is not proof of a fully functional hosted system.
 
+To deploy the reviewed revision after pushing:
+
+1. In the existing Render web service, select the `main` revision and confirm the build and start commands in the table above. Configure `GEMINI_API_KEY` as a Render secret and set `GEMINI_MODEL` only to an available model; AI functions may abstain when unavailable.
+2. Attach a persistent disk if the Render plan supports it, and set `VERIDICT_MARKET_DB=/var/data/market.sqlite3` when `/var/data` is the disk mount. A disk and its contents are not provisioned by this repository. Imported evidence and audit files use other local paths and need their own persistence plan.
+3. Deploy the revision. From a Render Shell attached to the service, if available on the plan, initialise market data with `python -m backend.market`. The command uses the configured Yahoo Finance endpoint, subject to provider terms, network access and availability. It fetches the base universe and benchmark; individual symbols may fail. It does not change the production forecast. If Shell or a persistent disk is unavailable, provision the database through an authorized persistent-data workflow before relying on market-dependent instruments; ephemeral data can disappear on restart.
+4. Check `/health`, `/api/competition/status`, `/api/market` and `/api/forecasts`; inspect symbol coverage and timestamps, and exercise the eight instruments. Import official evidence separately. Do not claim that the hosted service or current data are validated until these checks have been performed on the deployed revision.
+
 ## 10 / Judge walkthrough
 
 1. Enter the studio and select HDFCBANK.
@@ -361,7 +406,7 @@ No brokerage execution or real-money transactions are implemented. API keys are 
 
 - Validate the current Render deployment, runtime data bootstrap and all browser interactions.
 - Independently authenticate publication timestamps and company identity; expand point-in-time fundamentals.
-- Enforce full-document and semantic security gates consistently across all ingestion paths; expand independent adversarial tests.
+- Expand independent adversarial testing and review legacy endpoints. Deterministic whole-document screening does not establish semantic safety or eliminate prompt injection.
 - Improve predictive skill with genuinely unseen, survivorship-aware evaluation before promoting challengers.
 - Implement and validate verified-event reassessment without arbitrary probability changes.
 - Improve portfolio evaluation with point-in-time universes, realistic execution and drift-aware exposure monitoring.
@@ -370,6 +415,8 @@ No brokerage execution or real-money transactions are implemented. API keys are 
 ## 13 / Project credits
 
 Built for PromptWaves 2026. Repository owner: [Oishi Paul](https://github.com/oishipaul45-engineer). Design and engineering are AI-assisted as disclosed above. Additional team credits, final demo video and submission links should be added only when confirmed. No software licence is asserted here; consult the repository's licence file if present.
+
+The public [PromptWaves event page](https://promptwaves.devfolio.co/) does not specify a project submission checklist or detailed challenge rubric. Confirm the current submission form, deadline, required video and any private organizer instructions with the organizers before submitting; repository readiness alone does not establish compliance.
 
 ---
 

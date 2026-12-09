@@ -1,4 +1,4 @@
-﻿import json
+import json
 import math
 
 from pathlib import Path
@@ -57,7 +57,7 @@ def decision(p, skill, stale):
     if skill is None or skill <= 0:
         return "abstain_unproven_model"
 
-    if abs(p - 0.5) < 0.10:
+    if 0.40 < p < 0.60:
         return "abstain_weak_signal"
 
     return (
@@ -149,7 +149,10 @@ def explain(symbol: str):
     if symbol not in UNIVERSE or symbol == "^NSEI":
         raise HTTPException(404, "Unknown company")
 
-    report = load_report()
+    try:
+        report = load_report()
+    except (OSError, ValueError):
+        raise HTTPException(503, "Production forecast artifact unavailable or invalid")
 
     row = next(
         (
@@ -168,7 +171,13 @@ def explain(symbol: str):
             "paper_only": True
         }
 
-    p = probability(row["probability_outperform"])
+    try:
+        p = probability(row["probability_outperform"])
+        horizon = int(row.get("horizon_sessions", 20))
+        if not 1 <= horizon <= 504:
+            raise ValueError("Invalid forecast horizon")
+    except (KeyError, TypeError, ValueError, OverflowError):
+        raise HTTPException(503, "Production forecast data is invalid")
 
     model_brier = report.get("brier")
     baseline_brier = report.get("baseline_brier")
@@ -206,8 +215,6 @@ def explain(symbol: str):
 
     except Exception:
         pass
-
-    horizon = int(row.get("horizon_sessions", 20))
 
     context = historical_context(stock, market)
 

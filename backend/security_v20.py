@@ -213,9 +213,10 @@ def document_check(sha):
             "usable": False
         }
 
-    actual = hashlib.sha256(
-        path.read_bytes()
-    ).hexdigest()
+    try:
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError:
+        return {"status": "manual_review_required", "usable": False}
 
     if actual != sha:
 
@@ -239,6 +240,7 @@ def document_check(sha):
                 "reason": "Document exceeds inspection limit"
             }
 
+        previous_tail = ""
         for i, page in enumerate(reader.pages):
 
             text = page.extract_text() or ""
@@ -247,6 +249,11 @@ def document_check(sha):
                 extracted += 1
 
             flags = deterministic(text)
+            # Instructions can straddle a page break. Inspect a bounded overlap
+            # in addition to each page without concatenating entire documents.
+            if previous_tail:
+                flags = sorted(set(flags + deterministic(previous_tail + " " + text[:200])))
+            previous_tail = text[-200:]
 
             # Allegations alone are not proof of injection.
             flags = [
@@ -261,7 +268,7 @@ def document_check(sha):
                     "flags": flags
                 })
 
-        complete = extracted == len(reader.pages)
+        complete = len(reader.pages) > 0 and extracted == len(reader.pages)
 
         return {
             "status": (

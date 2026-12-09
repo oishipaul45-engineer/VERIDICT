@@ -8,7 +8,7 @@ from scipy.optimize import minimize
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from backend.market import DB, snapshot
+from backend.market import DB, ROOT, snapshot
 
 router = APIRouter(prefix="/api/research")
 
@@ -16,12 +16,17 @@ DISCLAIMER = "Research and education only. Paper trading only. Not investment ad
 
 
 def history(symbol):
+    if not DB.is_file():
+        raise HTTPException(503, "Market history unavailable; initialise market data first")
     with sqlite3.connect(DB) as c:
-        rows = c.execute("""
+        try:
+            rows = c.execute("""
             SELECT ts, adjusted FROM prices
             WHERE symbol=? AND adjusted>0
             ORDER BY ts
-        """, (symbol,)).fetchall()
+            """, (symbol,)).fetchall()
+        except sqlite3.OperationalError:
+            raise HTTPException(503, "Market history database is not initialised")
 
     if len(rows) < 60:
         raise HTTPException(404, "Insufficient price history")
@@ -51,7 +56,7 @@ def date(ts):
 
 def forecast(symbol):
     report = json.loads(
-        (DB.parent / "forecasts.json").read_text(encoding="utf-8")
+        (ROOT / "data" / "forecasts.json").read_text(encoding="utf-8")
     )
 
     for row in report["forecasts"]:

@@ -381,17 +381,15 @@ def verify(body: VerifyRequest):
     if not row:
         raise HTTPException(404,"Passage not found")
 
-    path = STORE/(row["sha256"]+".pdf")
+    from backend.evidence_v162 import verify_passage
+    from backend.security_v20 import document_check
 
-    integrity = (
-        path.exists()
-        and hashlib.sha256(
-            path.read_bytes()
-        ).hexdigest()==row["sha256"]
-    )
+    passage = verify_passage(dict(row))
+    document = document_check(row["sha256"])
+    integrity = passage["document_hash_verified"]
 
     exact = (
-        normalize(body.quotation)
+        bool(normalize(body.quotation)) and normalize(body.quotation)
         in normalize(row["text"])
     )
 
@@ -402,9 +400,10 @@ def verify(body: VerifyRequest):
         "source_url":row["url"],
         "page":row["page"],
         "security_status":row["status"],
+        "original_page_verified":passage["original_page_verified"],
+        "document_security_status":document["status"],
         "usable":(
-            exact and integrity
-            and row["status"]=="screened"
+            exact and passage["usable"] and document["usable"]
         ),
         "semantic_entailment_verified":False,
         "publication_date_verified":False,

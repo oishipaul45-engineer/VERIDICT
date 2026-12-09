@@ -2,6 +2,8 @@
 import json
 import base64
 import unicodedata
+import hashlib
+import io
 
 from pathlib import Path
 from fastapi import APIRouter, HTTPException
@@ -12,6 +14,7 @@ from backend.security.sentinel import RULES as SECURITY_RULES
 from backend.market import UNIVERSE
 from backend.research import company
 from rank_bm25 import BM25Okapi
+from pypdf import PdfReader
 
 router = APIRouter(prefix="/api/evidence")
 
@@ -80,6 +83,47 @@ def security_flags(text):
     return sorted(set(flags))
 
 
+def document_passages(filename, raw):
+    """Extract and screen the complete stored document, failing closed."""
+    from backend.security_v20 import deterministic
+
+    if Path(filename).suffix.lower() == ".pdf":
+        pdf = PdfReader(io.BytesIO(raw))
+        if pdf.is_encrypted or not 0 < len(pdf.pages) <= 200:
+            raise ValueError("PDF cannot be fully inspected")
+        if any(not (page.extract_text() or "").strip() for page in pdf.pages):
+            raise ValueError("PDF contains unreadable pages")
+
+    passages = list(extract(filename, raw))
+    if not passages or len(passages) > 20000:
+        raise ValueError("Document cannot be fully inspected")
+    previous = ""
+    for _, text in passages:
+        if security_flags(text) or deterministic(text) or (previous and
+                (security_flags(previous + " " + text[:200]) or
+                 deterministic(previous + " " + text[:200]))):
+            raise ValueError("Document quarantined")
+        previous = text[-200:]
+    return passages
+
+
+def trusted_document(row):
+    """Return extracted passages only if the stored original is intact and safe."""
+    sha = row["sha256"]
+    if not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha):
+        return None
+    suffix = Path(row["filename"]).suffix.lower()
+    if suffix not in (".pdf", ".txt", ".md", ".csv", ".json", ".xlsx"):
+        return None
+    try:
+        raw = (STORE / (sha + suffix)).read_bytes()
+        if len(raw) > 20 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != sha:
+            return None
+        return set(document_passages(row["filename"], raw))
+    except Exception:
+        return None
+
+
 class Document(BaseModel):
     symbol: str
     filename: str = Field(min_length=1, max_length=250)
@@ -127,6 +171,12 @@ def upload(body: Document):
     if len(passages) > 20000:
         raise HTTPException(422, "Document too large to index")
 
+    try:
+        document_passages(filename, raw)
+        document_safe = True
+    except Exception:
+        document_safe = False
+
     records = []
 
     for i, (locator, text) in enumerate(passages):
@@ -137,7 +187,7 @@ def upload(body: Document):
             doc_id,
             locator,
             text,
-            "quarantined" if flags else "unverified_source",
+            "quarantined" if flags or not document_safe else "unverified_source",
             json.dumps(flags)
         ))
 
@@ -204,9 +254,21 @@ def retrieve(symbol, query="", limit=8):
                     ON d.id=p.document_id
                 WHERE d.symbol=?
                 AND p.status='unverified_source'
+                AND NOT EXISTS (SELECT 1 FROM evidence_passages q
+                    WHERE q.document_id=d.id AND q.status='quarantined')
             """, (symbol,))
         ]
 
+    checked = {}
+    safe_rows = []
+    for row in rows:
+        document_id = row["document_id"]
+        if document_id not in checked:
+            checked[document_id] = trusted_document(row)
+        original = checked[document_id]
+        if original is not None and (row["locator"], row["text"]) in original:
+            safe_rows.append(row)
+    rows = safe_rows
     if not rows:
         return []
 
@@ -262,7 +324,9 @@ class Citation(BaseModel):
 def verify(body: Citation):
     with db() as c:
         row = c.execute("""
-            SELECT p.*, d.source, d.sha256
+            SELECT p.*, d.source, d.sha256, d.filename,
+                EXISTS(SELECT 1 FROM evidence_passages q
+                    WHERE q.document_id=d.id AND q.status='quarantined') AS document_quarantined
             FROM evidence_passages p
             JOIN evidence_documents d
                 ON d.id=p.document_id
@@ -275,10 +339,12 @@ def verify(body: Citation):
             "reason": "Unknown passage identifier"
         }
 
-    if row["status"] == "quarantined":
+    original = trusted_document(row)
+    if (row["status"] == "quarantined" or row["document_quarantined"]
+            or original is None or (row["locator"], row["text"]) not in original):
         return {
             "valid": False,
-            "reason": "Passage quarantined"
+            "reason": "Document quarantined, unavailable or failed integrity verification"
         }
 
     matched = normalize(body.quotation) in normalize(row["text"])

@@ -1,6 +1,7 @@
-﻿import hashlib
+import hashlib
 import io
 import json
+import re
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
@@ -16,8 +17,6 @@ router = APIRouter(
 )
 
 def verify_passage(row):
-    path = STORE / (row["sha256"] + ".pdf")
-
     result = {
         "id": row["id"],
         "page": row["page"],
@@ -27,10 +26,17 @@ def verify_passage(row):
         "usable": False
     }
 
-    if not path.exists():
+    if (not isinstance(row["sha256"], str)
+            or not re.fullmatch(r"[a-f0-9]{64}", row["sha256"])
+            or not isinstance(row["page"], int) or row["page"] < 1
+            or not isinstance(row["text"], str) or not normalize(row["text"])):
         return result
 
-    raw = path.read_bytes()
+    path = STORE / (row["sha256"] + ".pdf")
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        return result
 
     if hashlib.sha256(raw).hexdigest() != row["sha256"]:
         return result
@@ -65,12 +71,23 @@ def collect_verified(symbol, limit=8):
         limit
     )
 
+    from backend.security_v20 import document_check
+
     evidence = []
+    document_checks = {}
 
     for row in rows:
         check = verify_passage(row)
 
         if not check["usable"]:
+            continue
+
+        sha = row["sha256"]
+
+        if sha not in document_checks:
+            document_checks[sha] = document_check(sha)
+
+        if not document_checks[sha].get("usable", False):
             continue
 
         evidence.append({
@@ -139,7 +156,18 @@ def audit(symbol: str):
         20
     )
 
-    checks = [verify_passage(r) for r in rows]
+    from backend.security_v20 import document_check
+    documents = {}
+    checks = []
+    for row in rows:
+        check = verify_passage(row)
+        if check["usable"]:
+            sha = row["sha256"]
+            if sha not in documents:
+                documents[sha] = document_check(sha)
+            check["document_security_status"] = documents[sha]["status"]
+            check["usable"] = bool(documents[sha].get("usable"))
+        checks.append(check)
 
     return {
         "symbol": symbol.upper(),

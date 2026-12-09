@@ -203,6 +203,27 @@ def official_files():
             yield path.name, raw
 
 
+def safe_indexed_rows(rows):
+    """Revalidate indexed source files before passing their text to consumers."""
+    from backend.evidence import document_passages
+    try:
+        files = {(name, digest(raw)): raw for name, raw in official_files()}
+    except Exception:
+        return []
+    checked = {}
+    safe = []
+    for row in rows:
+        key = (row["filename"], row["sha256"])
+        if key not in checked:
+            try:
+                checked[key] = set(document_passages(key[0], files[key]))
+            except Exception:
+                checked[key] = set()
+        if (row["locator"], row["text"]) in checked[key]:
+            safe.append(row)
+    return safe
+
+
 class Query(BaseModel):
     query: str = Field(min_length=1, max_length=500)
 
@@ -228,6 +249,13 @@ def index():
                 if not extracted:
                     raise ValueError("No extractable text")
 
+                from backend.evidence import document_passages
+                try:
+                    document_passages(filename, raw)
+                    document_safe = True
+                except Exception:
+                    document_safe = False
+
                 docs.append((doc_id, filename, sha, now()))
 
                 for i, (locator, text) in enumerate(extracted):
@@ -250,7 +278,7 @@ def index():
                         doc_id,
                         locator,
                         text,
-                        "quarantined" if suspicious else "indexed_unverified"
+                        "quarantined" if suspicious or not document_safe else "indexed_unverified"
                     ))
 
             except Exception as e:
@@ -332,6 +360,7 @@ def search(body: Query):
             """)
         ]
 
+    rows = safe_indexed_rows(rows)
     if not rows:
         return {"results": []}
 
@@ -468,14 +497,15 @@ from backend.ai_tribunal import run_tribunal, MODEL
 def ai_analyse():
     with connect() as c:
         rows = c.execute("""
-            SELECT id, document_id, locator, text
-            FROM passages
-            WHERE status='indexed_unverified'
-            ORDER BY id
-            LIMIT 12
+            SELECT p.*, d.filename, d.sha256 FROM passages p
+            JOIN documents d ON d.id=p.document_id
+            WHERE p.status='indexed_unverified'
+            AND NOT EXISTS (SELECT 1 FROM passages q
+                WHERE q.document_id=p.document_id AND q.status='quarantined')
+            ORDER BY p.id
         """).fetchall()
 
-        evidence = [dict(r) for r in rows]
+        evidence = safe_indexed_rows([dict(r) for r in rows])[:12]
 
         feed_rows = c.execute(
             "SELECT inspection FROM feed"

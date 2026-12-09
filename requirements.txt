@@ -20,7 +20,6 @@ httpcore2==2.18.1
 httpx==0.29.0
 httpx2==2.18.1
 idna==3.21
-iniconfig==2.3.1
 joblib==1.6.0
 lightgbm==4.7.0
 narwhals==2.31.0
@@ -29,7 +28,6 @@ openpyxl==3.1.5
 opentelemetry-api==1.46.1
 packaging==26.4
 pandas==3.1.2
-pluggy==1.7.0
 pyarrow==26.0.1
 pyasn1==0.6.5
 pyasn1_modules==0.4.2
@@ -38,7 +36,6 @@ pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0
 pypdf==7.3.1
-pytest==9.2.0
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 rank-bm25==0.2.2

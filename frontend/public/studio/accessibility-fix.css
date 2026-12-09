@@ -1,0 +1,45 @@
+﻿:focus-visible {
+    outline: 3px solid #D9F44C !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 0 0 6px #101315 !important;
+}
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    transform: translateY(-200%);
+    background: #D9F44C;
+    color: #101315;
+    padding: 12px 20px;
+    z-index: 99999;
+}
+.skip-link:focus {
+    transform: none;
+}
+.readable-intro {
+    padding: 24px;
+    background: #101315;
+    color: #F4F0E7;
+    line-height: 1.65;
+}
+.readable-intro button {
+    min-height: 44px;
+}
+@media(max-width: 600px) {
+    .readable-intro {
+        padding: 20px;
+    }
+    .selector {
+        flex-wrap: wrap;
+    }
+    input, select, textarea {
+        max-width: 100%;
+    }
+}
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

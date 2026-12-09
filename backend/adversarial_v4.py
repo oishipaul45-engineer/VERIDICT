@@ -1,6 +1,7 @@
 ﻿import json
 import re
 import unicodedata
+from pathlib import Path
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -390,7 +391,7 @@ def evaluation():
         ("championship","championship.json"),
         ("quant_v3","quant_v3_report.json")
     ]:
-        path = DB.parent/file
+        path = Path(__file__).resolve().parents[1] / "data" / file
 
         if path.exists():
             obj = json.loads(

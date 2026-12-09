@@ -2,7 +2,7 @@ import json
 from fastapi import HTTPException
 from backend.competition import app
 from backend.studio import router as studio_router
-from backend.market import snapshot, DB
+from backend.market import snapshot, ROOT
 from backend.core2 import router as core_router
 
 disabled = {
@@ -41,20 +41,35 @@ def market():
 
 @app.get("/api/forecasts")
 def forecasts():
-    path = DB.parent / "forecasts.json"
+    path = ROOT / "data" / "forecasts.json"
 
     if not path.exists():
-        raise HTTPException(503, "Train forecast model first")
+        raise HTTPException(503, "Production forecast artifact is unavailable")
 
     return json.loads(path.read_text(encoding="utf-8"))
 
 @app.get("/api/competition/status")
 def research_status():
+    rows = snapshot()
+    symbols = {row["symbol"] for row in rows}
+    forecast_symbols = set()
+    try:
+        report = forecasts()
+        forecast_symbols = {r["symbol"] for r in report.get("forecasts", [])
+                            if isinstance(r, dict) and isinstance(r.get("symbol"), str)}
+    except (HTTPException, OSError, ValueError, AttributeError, TypeError):
+        pass
+    sufficient = {r["symbol"] for r in rows if r.get("records", 0) >= 101}
+    ready = "^NSEI" in sufficient and bool((sufficient & forecast_symbols) - {"^NSEI"})
     return {
         "mode": "live_market_research",
-        "dataset_status": "MARKET_DATA_AVAILABLE",
-        "analysis_ready": True,
-        "external_market_data": True,
+        "dataset_status": "MARKET_DATA_AVAILABLE" if symbols else "MARKET_DATA_UNAVAILABLE",
+        "analysis_ready": ready,
+        "market_symbols": len(symbols),
+        "benchmark_available": "^NSEI" in symbols,
+        "forecast_artifact_available": bool(forecast_symbols),
+        "companies_with_history_and_forecast": len((sufficient & forecast_symbols) - {"^NSEI"}),
+        "external_market_data": bool(symbols),
         "paper_only": True,
         "disclosure": "Research and education only. Not investment advice."
     }

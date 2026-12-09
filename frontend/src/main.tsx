@@ -7,9 +7,9 @@ const api=import.meta.env.VITE_API_URL||'http://127.0.0.1:8000';
 const chapters=['Overview','Evidence','Sentinel','Tribunal','Forecast','ShockLab','Portfolio'];
 const pct=(n:number)=>n.toFixed(2)+'%';
 async function request(path:string,body?:object){const r=await fetch(api+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined);if(!r.ok)throw Error(await r.text());return r.json()}
-function App(){const [stocks,S]=useState<Stock[]>([]),[report,R]=useState<Report|null>(null),[symbol,Y]=useState('RELIANCE.NS'),[entered,E]=useState(false),[page,P]=useState(0),[menu,M]=useState(false),[sector,F]=useState('All sectors'),[err,X]=useState(''),[busy,B]=useState(false),[text,T]=useState(''),[out,O]=useState<unknown>(null),[shock,H]=useState(-5),[risk,K]=useState<unknown>(null);
-async function load(){X('');try{const [s,r]=await Promise.all([request('/api/market'),request('/api/forecasts')]);S(s);R(r)}catch(e){X(String(e))}}
-useEffect(()=>{void load()},[]);useEffect(()=>{if(page===6&&entered)request('/api/core/risk').then(K).catch(e=>X(String(e)))},[page,entered]);
+export function App(){const [stocks,S]=useState<Stock[]>([]),[report,R]=useState<Report|null>(null),[symbol,Y]=useState('RELIANCE.NS'),[entered,E]=useState(false),[page,P]=useState(0),[menu,M]=useState(false),[sector,F]=useState('All sectors'),[err,X]=useState(''),[busy,B]=useState(false),[text,T]=useState(''),[out,O]=useState<unknown>(null),[shock,H]=useState(-5),[risk,K]=useState<unknown>(null);
+async function load(){try{const [s,r]=await Promise.all([request('/api/market'),request('/api/forecasts')]);S(s);R(r);X('')}catch(e){X(String(e))}}
+useEffect(()=>{void Promise.resolve().then(load)},[]);useEffect(()=>{if(page===6&&entered)request('/api/core/risk').then(K).catch(e=>X(String(e)))},[page,entered]);
 const stock=stocks.find(s=>s.symbol===symbol),f=report?.forecasts.find(s=>s.symbol===symbol),companies=stocks.filter(s=>s.symbol!=='^NSEI'),sectors=['All sectors',...new Set(companies.map(s=>s.sector))],filtered=companies.filter(s=>sector==='All sectors'||s.sector===sector);
 function open(s:string){Y(s);P(0);E(true);O(null);M(false)}
 const icons=['🌍','🔍','🛡️','⚖️','🔮','⚡','🧩'];

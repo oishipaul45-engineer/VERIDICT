@@ -2,7 +2,7 @@
 import hashlib
 from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException
-from backend.market import snapshot, DB, UNIVERSE
+from backend.market import snapshot, ROOT, UNIVERSE
 
 router = APIRouter(prefix="/api/tribunal")
 
@@ -41,7 +41,7 @@ def tribunal(symbol: str):
     if not stock or not index:
         raise HTTPException(503, "Market evidence unavailable")
 
-    path = DB.parent / "forecasts.json"
+    path = ROOT / "data" / "forecasts.json"
 
     if not path.exists():
         raise HTTPException(503, "Forecast unavailable")

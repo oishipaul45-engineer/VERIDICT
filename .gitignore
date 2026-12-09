@@ -98,3 +98,10 @@ data/forecast_pro_cache/
 data/macro_v143_cache/
 outputs/
 frontend/dist/
+
+# Generated test artifacts
+.coverage
+.coverage.*
+htmlcov/
+frontend/test-results/
+frontend/playwright-report/

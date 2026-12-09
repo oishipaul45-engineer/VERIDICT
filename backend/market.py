@@ -1,12 +1,12 @@
 import concurrent.futures as cf
 import datetime as dt
-import json, sqlite3, time, math
+import json, sqlite3, time, math, os
 from pathlib import Path
 import httpx
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / 'data' / 'market.sqlite3'
+DB = Path(os.environ.get('VERIDICT_MARKET_DB', str(ROOT / 'data' / 'market.sqlite3')))
 GROUPS = {'Technology':['TCS','INFY','HCLTECH','WIPRO'], 'Financials':['HDFCBANK','ICICIBANK','SBIN','AXISBANK'], 'Energy':['RELIANCE','ONGC','NTPC','POWERGRID'], 'Healthcare':['SUNPHARMA','DRREDDY','CIPLA','DIVISLAB'], 'Consumer':['HINDUNILVR','ITC','NESTLEIND','BRITANNIA']}
 UNIVERSE = {s+'.NS': sector for sector, names in GROUPS.items() for s in names}
 UNIVERSE['^NSEI'] = 'Benchmark'
@@ -30,7 +30,7 @@ def fetch(symbol):
     return rows, str(r.url), dt.datetime.now(dt.timezone.utc).isoformat()
 
 def refresh():
-    DB.parent.mkdir(exist_ok=True)
+    DB.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB) as db:
         db.execute('CREATE TABLE IF NOT EXISTS prices(symbol TEXT, ts INTEGER, close REAL, adjusted REAL, volume INTEGER, PRIMARY KEY(symbol,ts))')
         db.execute('CREATE TABLE IF NOT EXISTS sources(symbol TEXT PRIMARY KEY, sector TEXT, url TEXT, fetched_at TEXT)')
@@ -50,12 +50,17 @@ def snapshot():
     if not DB.exists(): return []
     out=[]
     with sqlite3.connect(DB) as db:
-        for s,sector,url,stamp in db.execute('SELECT * FROM sources ORDER BY symbol'):
-            rows=db.execute('SELECT ts,close,adjusted FROM prices WHERE symbol=? ORDER BY ts',(s,)).fetchall()
-            if len(rows)<2: continue
-            p=np.array([r[2] if r[2] is not None and r[2]>0 else r[1] for r in rows])
-            ret=np.diff(np.log(p))
-            out.append(dict(symbol=s,sector=sector,price=rows[-1][1],currency='INR' if s!='^NSEI' else 'index points',as_of=dt.datetime.fromtimestamp(rows[-1][0],dt.timezone.utc).isoformat(),fetched_at=stamp,source=url,records=len(rows),return_20d_pct=float((p[-1]/p[-21]-1)*100) if len(p)>20 else None,annualized_volatility_pct=float(np.std(ret[-60:])*np.sqrt(252)*100)))
+        try:
+            sources = db.execute('SELECT * FROM sources ORDER BY symbol').fetchall()
+            for s,sector,url,stamp in sources:
+                rows=db.execute('SELECT ts,close,adjusted FROM prices WHERE symbol=? ORDER BY ts',(s,)).fetchall()
+                if len(rows)<2: continue
+                p=np.array([r[2] if r[2] is not None and r[2]>0 else r[1] for r in rows])
+                ret=np.diff(np.log(p))
+                out.append(dict(symbol=s,sector=sector,price=rows[-1][1],currency='INR' if s!='^NSEI' else 'index points',as_of=dt.datetime.fromtimestamp(rows[-1][0],dt.timezone.utc).isoformat(),fetched_at=stamp,source=url,records=len(rows),return_20d_pct=float((p[-1]/p[-21]-1)*100) if len(p)>20 else None,annualized_volatility_pct=float(np.std(ret[-60:])*np.sqrt(252)*100)))
+        except sqlite3.OperationalError as exc:
+            if 'no such table' not in str(exc): raise
+            return []
     return out
 
 if __name__=='__main__':

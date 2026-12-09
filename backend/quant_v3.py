@@ -23,7 +23,7 @@ from backend.championship import (
 )
 from backend.market import DB
 
-ROOT = DB.parent
+ROOT = Path(__file__).resolve().parents[1] / "data"
 CACHE = ROOT / "quant_v3_cache"
 CACHE.mkdir(exist_ok=True)
 
