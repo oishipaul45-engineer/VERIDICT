@@ -13,6 +13,7 @@ from backend import browser_auth
 from backend.competition import app
 from backend.core2 import router as core_router
 from backend.market import ROOT, refresh, snapshot
+from backend.request_limits import RequestBodyLimit
 from backend.studio import router as studio_router
 
 disabled = {
@@ -34,6 +35,24 @@ app.router.routes[:] = [
 app.title = "VERIDICT Live Research Studio"
 
 
+_worker_lock = threading.Lock()
+_workers = {}
+
+
+def _start_worker(name, target):
+    with _worker_lock:
+        previous = _workers.get(name)
+        if previous is not None and previous.is_alive():
+            return
+        worker = threading.Thread(target=target, name=name, daemon=True)
+        _workers[name] = worker
+        try:
+            worker.start()
+        except Exception:
+            _workers.pop(name, None)
+            raise
+
+
 def bootstrap_market_on_render():
     """Populate ephemeral Render instances without delaying the HTTP server."""
     if not os.getenv("RENDER"):
@@ -47,16 +66,37 @@ def bootstrap_market_on_render():
                 logging.getLogger(__name__).exception("Market refresh failed; will retry")
             threading.Event().wait(3600)
 
-    threading.Thread(target=worker, name="market-bootstrap", daemon=True).start()
+    _start_worker("market-bootstrap", worker)
+
+
+def bootstrap_evidence_on_render():
+    if not os.getenv("RENDER"):
+        return
+
+    def worker():
+        from backend.official_bootstrap import refresh_manifest
+        while True:
+            try:
+                refresh_manifest()
+            except Exception:
+                logging.getLogger(__name__).exception("Evidence bootstrap failed; will retry")
+            threading.Event().wait(3600)
+
+    _start_worker("evidence-bootstrap", worker)
 
 
 @asynccontextmanager
 async def lifespan(_app):
-    bootstrap_market_on_render()
+    for bootstrap in (bootstrap_market_on_render, bootstrap_evidence_on_render):
+        try:
+            bootstrap()
+        except Exception:
+            logging.getLogger(__name__).exception("Background bootstrap could not start")
     yield
 
 
 app.router.lifespan_context = lifespan
+
 
 
 # Only these method/route pairs are public. Path parameters are single segments.
@@ -253,3 +293,6 @@ app.include_router(security_v20_router)
 from backend.forecast_v21 import router as forecast_v21_router
 
 app.include_router(forecast_v21_router)
+
+# Outermost ASGI middleware: enforce limits even for auth handlers.
+app.add_middleware(RequestBodyLimit)

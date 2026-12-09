@@ -209,6 +209,10 @@ def import_document(body: ImportRequest):
         ).fetchone()
 
     if existing:
+        stored = STORE / (sha + ".pdf")
+        if (not stored.is_file() or stored.stat().st_size > MAX_BYTES
+                or hashlib.sha256(stored.read_bytes()).hexdigest() != sha):
+            stored.write_bytes(raw)
         return {
             "status":"already_indexed",
             "document":dict(existing)

@@ -17,11 +17,17 @@ def test_render_startup_schedules_background_refresh(monkeypatch):
         def start(self):
             started.append(True)
 
+        def is_alive(self):
+            return True
+
+    monkeypatch.setattr(main, "_workers", {})
     monkeypatch.setattr(main.threading, "Thread", Thread)
     monkeypatch.delenv("RENDER", raising=False)
     main.bootstrap_market_on_render()
     assert not started
     monkeypatch.setenv("RENDER", "true")
+    main.bootstrap_market_on_render()
+    assert started == [True]
     main.bootstrap_market_on_render()
     assert started == [True]
 
