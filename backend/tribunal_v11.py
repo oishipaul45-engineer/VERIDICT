@@ -1,4 +1,4 @@
-﻿import json
+import json
 import re
 import hashlib
 import datetime as dt
@@ -606,11 +606,11 @@ def self_test():
     }
 
 # VERIDICT_EVIDENCE_V163
-from backend.evidence_v162 import collect_verified
-
 _original_collect_v163 = collect
 
 def collect(symbol):
+    from backend.evidence_v162 import collect_verified
+
     evidence, feed = _original_collect_v163(symbol)
 
     official = collect_verified(symbol, limit=8)

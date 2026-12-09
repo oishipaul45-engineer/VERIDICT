@@ -105,3 +105,7 @@ app.include_router(official_v16_router)
 # VERIDICT_EVIDENCE_V162
 from backend.evidence_v162 import router as evidence_v162_router
 app.include_router(evidence_v162_router)
+
+# VERIDICT_SHOCKLAB_V17
+from backend.shocklab_v17 import router as shocklab_v17_router
+app.include_router(shocklab_v17_router)

@@ -1,0 +1,196 @@
+﻿.shocklab-v17 {
+    margin:30px 0;
+    padding:clamp(20px,4vw,42px);
+    background:#101315;
+    border:1px solid #30383E;
+    color:#F4F0E7;
+    border-radius:4px;
+}
+
+.shocklab-v17 h2 {
+    font-size:clamp(30px,4vw,58px);
+    letter-spacing:-.045em;
+    margin:18px 0;
+    line-height:1.05;
+}
+
+.shocklab-v17 h3 {
+    margin:32px 0 16px;
+    font-size:20px;
+}
+
+.sl17-kicker {
+    color:#D9F44C;
+    font-size:11px;
+    letter-spacing:.16em;
+}
+
+.sl17-muted {
+    color:#8495AA;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.shocklab-v17 label {
+    display:block;
+    margin:18px 0 8px;
+    font-size:12px;
+    color:#8495AA;
+}
+
+.shocklab-v17 textarea,
+.shocklab-v17 input,
+.shocklab-v17 select {
+    box-sizing:border-box;
+    width:100%;
+    background:#171C20;
+    border:1px solid #30383E;
+    color:#F4F0E7;
+    padding:14px;
+    font:inherit;
+}
+
+.shocklab-v17 textarea {
+    min-height:125px;
+    resize:vertical;
+}
+
+.sl17-controls {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+.shocklab-v17 button {
+    background:#D9F44C;
+    color:#101315;
+    border:0;
+    padding:15px 22px;
+    margin-top:20px;
+    font-weight:700;
+    cursor:pointer;
+    letter-spacing:.06em;
+}
+
+.shocklab-v17 button:disabled {
+    opacity:.5;
+    cursor:wait;
+}
+
+#sl17-output {
+    margin-top:26px;
+}
+
+.sl17-report {
+    border-top:1px solid #30383E;
+    padding-top:24px;
+}
+
+.sl17-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+}
+
+.sl17-metric {
+    background:#171C20;
+    border:1px solid #30383E;
+    padding:20px;
+    min-width:0;
+}
+
+.sl17-metric small {
+    display:block;
+    color:#8495AA;
+    margin-bottom:12px;
+}
+
+.sl17-metric strong {
+    font-size:21px;
+    overflow-wrap:anywhere;
+}
+
+.sl17-interval {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:24px;
+    background:#171C20;
+    border-bottom:3px solid #D9F44C;
+}
+
+.sl17-interval strong {
+    color:#D9F44C;
+    font-size:24px;
+}
+
+.sl17-sector {
+    display:grid;
+    grid-template-columns:130px 1fr 70px;
+    align-items:center;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #30383E;
+    font-size:12px;
+}
+
+.sl17-track {
+    background:#30383E;
+    height:8px;
+}
+
+.sl17-track i {
+    display:block;
+    height:100%;
+    animation:sl17-grow .7s ease-out;
+}
+
+@keyframes sl17-grow {
+    from {transform:scaleX(0);transform-origin:left;}
+    to {transform:scaleX(1);transform-origin:left;}
+}
+
+.sl17-table-wrap {
+    overflow-x:auto;
+}
+
+.shocklab-v17 table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+.shocklab-v17 td,
+.shocklab-v17 th {
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid #30383E;
+}
+
+.shocklab-v17 li {
+    color:#8495AA;
+    font-size:13px;
+    margin:9px 0;
+}
+
+.sl17-blocked {
+    border:1px solid #D87878;
+    padding:22px;
+    color:#D87878;
+}
+
+@media(max-width:600px) {
+    .sl17-controls {
+        grid-template-columns:1fr;
+    }
+
+    .sl17-sector {
+        grid-template-columns:95px 1fr 55px;
+    }
+
+    .sl17-interval {
+        padding:15px;
+        font-size:12px;
+    }
+}
