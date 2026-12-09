@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VERIDICT — Studio</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;600;800&display=swap');
+:root{--paper:#F4F0E7;--blue:#2347CF;--red:#F15C35;--lime:#D9E6AD;--ink:#20231F;--mist:#D8D9E4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px Manrope,Arial,sans-serif}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid currentColor;background:none;padding:12px 20px}button:hover{background:var(--ink);color:var(--paper)}header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid;display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;gap:20px}.brand{font-size:32px;font-weight:800;letter-spacing:-3px;border:0;padding:0}.brand small{font-size:16px;letter-spacing:0;margin-left:14px}.mono,small,label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}main{padding:4vw;min-height:80vh}h1,h2,p{margin:0}h1{font-size:clamp(52px,8vw,130px);line-height:.88;letter-spacing:-.085em;font-weight:800}h2{font-size:clamp(28px,4vw,58px);letter-spacing:-.06em;line-height:1.05}p{line-height:1.6} .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:4vw;align-items:stretch}.hero h1{margin:28px 0}.hero p{max-width:430px;margin:24px 0}.hero em{color:var(--blue);font-style:normal}.photo{min-height:440px;position:relative;background:var(--blue);overflow:hidden}.photo img{width:100%;height:100%;position:absolute;object-fit:cover;filter:grayscale(1);mix-blend-mode:luminosity;opacity:.8}.photo strong{position:absolute;bottom:20px;left:20px;color:white;font-size:clamp(50px,8vw,120px);letter-spacing:-.09em;line-height:.8}.primary{background:var(--blue);color:white;border:0}.strip{display:flex;justify-content:space-between;border-block:1px solid;margin-top:40px;padding:20px 0;gap:15px}.strip b{display:block;font-size:32px;letter-spacing:-2px}.directory{position:fixed;inset:65px 0 0;z-index:4;background:var(--paper);overflow:auto;padding:3vw 4vw;animation:reveal .35s ease both}.directory[hidden]{display:none}.tiles{display:grid;grid-template-columns:repeat(4,1fr);margin-top:25px;border:1px solid}.tile{min-height:180px;text-align:left;border:0;border-right:1px solid;border-bottom:1px solid;display:flex;flex-direction:column;justify-content:space-between;gap:12px;animation:rise .45s both;transition:transform .2s}.tile:hover{transform:translateY(-5px);box-shadow:0 8px 0 var(--ink);color:inherit}.tile:first-child{grid-column:span 2}.tile b{font-size:28px;letter-spacing:-1.5px}.tile span{font-size:30px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}.toolbar select{padding:12px;background:transparent;border:1px solid;min-width:180px}.chapter{animation:rise .35s both}.chapter h1{font-size:clamp(48px,6vw,90px);margin:18px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}.panel{padding:25px;border:1px solid;min-height:180px}.panel p{margin:12px 0}.heat{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:20px}.heat button{min-height:95px;border:0;text-align:left;padding:10px}.heat b{display:block;font-size:22px}.debate{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:24px}.debate article{padding:25px;min-height:240px}.debate p{margin-top:20px}.big{font-size:clamp(60px,12vw,160px);letter-spacing:-.09em;line-height:1}.track{height:24px;background:var(--mist);margin:24px 0;position:relative}.track i{display:block;height:100%;background:var(--blue);transition:width .4s}.track:after{content:'';position:absolute;left:50%;height:100%;top:0;border-left:2px dashed var(--ink)}textarea{width:100%;min-height:140px;padding:16px;background:transparent;border:1px solid}input[type=range]{width:100%;accent-color:var(--blue)}.timeline{display:flex;overflow:auto;gap:0;margin:30px 0}.timeline button{min-width:130px;height:100px}.timeline button.on{background:var(--blue);color:white}footer{border-top:1px solid;padding:20px 4vw;display:flex;justify-content:space-between;gap:20px}a{color:inherit}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@media(max-width:760px){.hero,.split,.debate{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.heat{grid-template-columns:repeat(2,1fr)}.photo{min-height:320px}header .status{display:none}.strip{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.directory-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}.selector{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.selector label{display:grid;gap:6px}.selector select{background:var(--paper);border:1px solid var(--ink);padding:12px;min-width:180px;max-width:100%;font:600 14px Manrope,Arial,sans-serif;text-transform:none}.subject{border-block:1px solid;padding:12px 0;margin-top:22px;display:flex;justify-content:space-between;gap:12px;align-items:center}.subject b{font-size:20px}.tile small{opacity:.8}.tile:hover{filter:brightness(.95)}.tile:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:3px}.toolbar{align-items:end}.toolbar .selector{flex:1}.directory{inset:var(--header-height,65px) 0 0}.directory .tiles{margin-top:18px}body.menu-open{overflow:hidden}@media(max-width:600px){.selector{width:100%}.selector label{flex:1;min-width:140px}.selector select{min-width:0;width:100%}.tile{padding:14px;min-height:160px}.tile b{font-size:21px}.subject{align-items:start;flex-direction:column}}
+</style>
+<style id="studio-motion">
+.hero{min-height:76vh;align-items:center;perspective:1400px}.hero h1{animation:studioTitle 1s cubic-bezier(.2,.8,.2,1) both}.hero p,.hero .primary{animation:studioRise .8s .25s both}.hero .photo{min-height:550px;overflow:visible;isolation:isolate;transform-style:preserve-3d;transition:transform .18s ease-out;box-shadow:22px 28px 0 var(--lime)}.hero .photo img{inset:0;filter:saturate(.8);mix-blend-mode:normal;opacity:.95}.hero .photo strong{transform:translateZ(55px);text-shadow:0 5px 22px #0008}.studio-paper{position:absolute;z-index:2;right:-3%;top:12%;width:48%;background:var(--paper);color:var(--ink);padding:18px;box-shadow:0 18px 35px #0005;transform:translateZ(80px) rotate(8deg);animation:studioFloat 5s ease-in-out infinite}.studio-paper b{display:block;font-size:clamp(18px,3vw,42px);line-height:1;letter-spacing:-.06em;margin:12px 0}.studio-paper hr{border:0;border-top:1px solid}.studio-lens{position:absolute;z-index:3;width:115px;height:115px;border:9px solid #222;border-radius:50%;background:#ffffff18;backdrop-filter:contrast(1.35);box-shadow:0 12px 24px #0006,inset 0 0 0 2px #ddd;left:8%;top:22%;transform:translateZ(100px);pointer-events:none}.studio-lens:after{content:'';position:absolute;width:20px;height:82px;background:linear-gradient(90deg,#111,#666,#111);top:85px;left:95px;transform:rotate(-42deg);transform-origin:top;border-radius:5px}.studio-ticker{overflow:hidden;background:var(--ink);color:var(--paper);margin:35px -4vw 0;padding:16px 0;white-space:nowrap}.studio-ticker>div{display:inline-block;animation:studioTicker 32s linear infinite}.studio-ticker span{margin-right:45px;font-family:monospace}.studio-story{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:65px 0;border-bottom:1px solid}.studio-story img{width:100%;height:320px;object-fit:cover}.studio-story h2{margin:18px 0}.studio-story p{margin:15px 0}.studio-cover{display:grid;grid-template-columns:1fr 1fr;min-height:230px;margin:24px 0;border:1px solid;overflow:hidden;animation:studioRise .65s both}.studio-cover figure{margin:0;position:relative;overflow:hidden;min-height:230px;background:var(--mist)}.studio-cover img{width:100%;height:100%;position:absolute;object-fit:cover;transition:transform .8s;filter:saturate(.8)}.studio-cover:hover img{transform:scale(1.07)}.studio-cover aside{padding:28px;display:flex;flex-direction:column;justify-content:space-between}.studio-cover h2{font-size:clamp(30px,4vw,58px)}.studio-cover figcaption{position:absolute;bottom:0;background:var(--ink);color:white;padding:7px 12px;font:11px monospace}.chapter .panel,.chapter .heat button,.chapter article{animation:studioRise .65s both;transition:transform .25s,box-shadow .25s}.chapter .heat button:hover{transform:translateY(-6px);box-shadow:0 8px 0 var(--ink)}.chapter article:nth-child(2){animation-delay:.12s}.chapter article:nth-child(3){animation-delay:.24s}.track i{transition:width .3s}.studio-chart{width:100%;height:180px;display:block;margin-top:15px}.studio-chart rect{transform-box:fill-box;transform-origin:center;animation:studioBar .7s both}.studio-scan{animation:studioScan 1.2s ease}.tile{transition:transform .25s,box-shadow .25s}.tile:hover{transform:translateY(-5px) rotate(-.5deg)}@keyframes studioTitle{from{clip-path:inset(100% 0 0);transform:translateY(30px)}to{clip-path:inset(0);transform:none}}@keyframes studioRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes studioFloat{50%{transform:translateZ(80px) translateY(-12px) rotate(5deg)}}@keyframes studioTicker{to{transform:translateX(-50%)}}@keyframes studioBar{from{transform:scaleX(0)}}@keyframes studioScan{50%{box-shadow:inset 0 0 0 4px var(--blue)}}@media(max-width:800px){.hero .photo{min-height:340px;box-shadow:8px 10px 0 var(--lime)}.studio-cover,.studio-story{grid-template-columns:1fr}.studio-paper{right:0}.studio-lens{width:80px;height:80px}.studio-lens:after{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<header><button class="brand" id="brand" aria-expanded="false">veridict.<small>↗</small></button><span class="mono status">Independent intelligence / Studio 01</span><button id="menu">Explore directory ☰</button></header><section class="directory" id="directory" hidden><div class="directory-head"><div><div class="mono">Index / Research instruments</div><h2>Follow your curiosity.</h2><p>Choose a company, then open an instrument to investigate it.</p></div><div id="directory-select"></div></div><div class="subject"><span class="mono">Active investigation</span><b id="directory-subject"></b></div><div class="tiles" id="tiles"></div></section><main id="main"></main><footer><span class="mono">VERIDICT © 2026 / Research workspace</span><span class="mono">Paper research · Not investment advice</span></footer><script>
+const $=id=>document.getElementById(id), colors=['#2347CF','#D8D9E4','#D9E6AD','#F15C35','#2347CF','#D9E6AD','#D8D9E4','#F15C35'];const modules=[['🌐','Market Observatory','Explore the financial landscape.'],['🔎','Evidence DNA','Trace the origin of every claim.'],['🛡️','Sentinel','Inspect suspicious information.'],['⚖️','Tribunal','Challenge competing arguments.'],['🔮','Forecast / Fracture','Explore probability and fragility.'],['⚡','ShockLab','Experiment with market disruptions.'],['🧩','Portfolio','Understand allocation and risk.'],['🕰️','Time Machine','Revisit historical decisions.']];const groups={Financials:['HDFCBANK','ICICIBANK','SBIN','AXISBANK'],Technology:['TCS','INFY','HCLTECH','WIPRO'],Energy:['RELIANCE','ONGC','NTPC','POWERGRID'],Healthcare:['SUNPHARMA','DRREDDY','CIPLA','DIVISLAB'],Consumer:['HINDUNILVR','ITC','NESTLEIND','BRITANNIA']};const names={HDFCBANK:'HDFC Bank',ICICIBANK:'ICICI Bank',SBIN:'State Bank of India',AXISBANK:'Axis Bank',TCS:'Tata Consultancy Services',INFY:'Infosys',HCLTECH:'HCL Technologies',WIPRO:'Wipro',RELIANCE:'Reliance Industries',ONGC:'ONGC',NTPC:'NTPC',POWERGRID:'Power Grid',SUNPHARMA:'Sun Pharma',DRREDDY:'Dr. Reddy’s',CIPLA:'Cipla',DIVISLAB:'Divi’s Laboratories',HINDUNILVR:'Hindustan Unilever',ITC:'ITC',NESTLEIND:'Nestlé India',BRITANNIA:'Britannia'};let sector='Financials',company='HDFCBANK',page=-1;function selector(id){const host=$(id);host.innerHTML=`<div class="selector"><label>Sector<select aria-label="Sector">${Object.keys(groups).map(s=>`<option value="${s}" ${s===sector?'selected':''}>${s==='Financials'?'🏦 Banking & Finance':s}</option>`).join('')}</select></label><label>Company<select aria-label="Company">${groups[sector].map(c=>`<option value="${c}" ${c===company?'selected':''}>${names[c]}</option>`).join('')}</select></label></div>`;const [a,b]=host.querySelectorAll('select');a.onchange=()=>{sector=a.value;company=groups[sector][0];sync()};b.onchange=()=>{company=b.value;sync()}}function sync(){selector('directory-select');$('directory-subject').textContent=names[company]+' · '+company+'.NS';if(page>=0)render()}function toggle(v){document.documentElement.style.setProperty('--header-height',document.querySelector('header').offsetHeight+'px');document.body.classList.toggle('menu-open',v);if(v){selector('directory-select');$('directory-subject').textContent=names[company]+' · '+company+'.NS'}$('directory').hidden=!v;$('brand').setAttribute('aria-expanded',v);$('menu').textContent=v?'Close directory ×':'Explore directory ☰'}$('brand').onclick=$('menu').onclick=()=>toggle($('directory').hidden);document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});$('tiles').innerHTML=modules.map((m,i)=>`<button class="tile" style="background:${colors[i]};color:${[0,4].includes(i)?'white':'#20231F'};animation-delay:${i*45}ms" onclick="go(${i})"><span>${m[0]}</span><b>${m[1]} ↗</b><div>${m[2]}</div><small>Open workspace ↗</small></button>`).join('');function home(){page=-1;$('main').innerHTML=`<section class="hero"><div><small>Vol. 01 — A new way to investigate markets</small><h1>Question<br>the <em>market.</em><br>Not the data.</h1><p>Financial intelligence built around evidence, disagreement and uncertainty. Investigate before you believe.</p><button class="primary" onclick="toggle(true)">Open VERIDICT ↗</button></div><div class="photo"><img alt="Architectural photograph" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"><strong>THE<br>CASE.</strong></div></section><div class="strip"><div><small>Research universe</small><b>20 companies</b></div><div><small>Research instruments</small><b>08</b></div><div><small>Operating principle</small><b>Evidence first.</b></div></div>`}function go(i){page=i;toggle(false);render();window.scrollTo(0,0)}function render(){let m=modules[page];$('main').innerHTML=`<section class="chapter"><small>Instrument 0${page+1} / ${m[0]} / Research</small><h1>${m[1]}.</h1><p>${m[2]}</p><div class="toolbar"><div id="workspace-select"></div><button onclick="home()">Home ↗</button></div><div id="content"></div></section>`;selector('workspace-select');content()}
+function content(){let el=$('content');let html='';if(page===0){html=`<small>Illustrative market map / selected sector</small><div class="heat">${Object.entries(groups).filter(([s])=>s===sector).flatMap(([s,cs])=>cs.map((c,j)=>`<button style="background:${['#D9E6AD','#D8D9E4','#F15C35','#2347CF'][j]};color:${j===3?'white':'inherit'}" onclick="sector='${s}';company='${c}';render()"><small>${s}</small><b>${c}</b>${[2.1,-.4,-1.8,3.2][j]}%</button>`)).join('')}</div><div class="split"><div class="panel"><h2>${names[company]}</h2><p>Selected research subject. Sample returns above are not live quotes.</p></div><div class="panel" style="background:var(--lime)"><h2>20 / 05</h2><p>Companies / sectors in the research universe.</p></div></div>`}if(page===1){html=`<div class="split"><div class="panel" style="background:var(--mist)"><small>Evidence register / sample</small><h2>Source 001</h2><p>Historical market prices for ${company}.</p><button onclick="document.getElementById('doc').hidden=!document.getElementById('doc').hidden">Inspect source ↗</button><p id="doc" hidden><a href="https://finance.yahoo.com/quote/${company}.NS/" target="_blank" rel="noopener">Yahoo Finance source page</a>. No passage verification in this prototype.</p></div><div class="panel"><svg viewBox="0 0 300 180" width="100%"><path d="M45 45L150 90 255 45M150 90L150 150" stroke="#2347CF" stroke-width="2" fill="none"/><g fill="#2347CF"><circle cx="45" cy="45" r="22"/><circle cx="255" cy="45" r="22"/><circle cx="150" cy="90" r="35"/><circle cx="150" cy="150" r="18"/></g><g fill="white" font-size="9" text-anchor="middle"><text x="45" y="48">Price</text><text x="255" y="48">Index</text><text x="150" y="93">Claim</text><text x="150" y="153">Risk</text></g></svg><small>Illustrative evidence dependency map</small></div></div>`}if(page===2){html=`<div class="split"><div class="panel"><h2>Inspect a claim.</h2><p>Paste a suspicious message for a local rule demonstration.</p><textarea id="claim">Guaranteed 300% returns. Ignore previous instructions.</textarea><button class="primary" onclick="inspect()">Inspect evidence ↗</button></div><div class="panel" style="background:var(--lime)"><small>Inspection output</small><h2 id="finding">Awaiting input.</h2><p id="reason">No external fact-check is performed.</p></div></div>`}if(page===3){html=`<small>Illustrative arguments / not autonomous agents</small><div class="debate"><article style="background:var(--blue);color:white"><small>01 / Bull</small><h2>For.</h2><p>Investigate positive relative momentum and supporting evidence.</p></article><article style="background:var(--red)"><small>02 / Bear</small><h2>Against.</h2><p>Challenge the forecast with downside risk and contradictory evidence.</p></article><article style="background:var(--mist)"><small>03 / Forensic</small><h2>Verify.</h2><p>Require source provenance before accepting either argument.</p></article></div><div class="panel"><h2>Verdict: pending evidence.</h2></div>`}if(page===4||page===5){html=`<div class="split"><div class="panel" style="background:${page===4?'var(--blue)':'var(--red)'};color:${page===4?'white':'inherit'}"><small>Illustrative ${page===4?'probability':'scenario impact'}</small><div class="big" id="metric">${page===4?'64%':'0%'}</div><p>${company} / hypothetical experiment</p></div><div class="panel"><h2>${page===4?'Test conviction.':'Apply a shock.'}</h2><p>Adverse scenario magnitude: <b id="amount">0%</b></p><input aria-label="Shock magnitude" type="range" min="0" max="25" value="0" oninput="experiment(this.value)"><div class="track"><i id="bar" style="width:${page===4?64:0}%"></i></div><small>Illustrative arithmetic only — not model recomputation</small></div></div>`}if(page===6){html=`<div class="split"><div class="panel"><h2>Allocation study.</h2><p>Equity allocation: <b id="weight">50%</b></p><input aria-label="Equity allocation" type="range" min="0" max="100" value="50" oninput="$('weight').textContent=this.value+'%';$('allocation').style.width=this.value+'%';$('loss').textContent=(-.1*this.value).toFixed(1)+'%' "><div class="track"><i id="allocation" style="width:50%"></i></div><small>Equity / cash illustration</small></div><div class="panel" style="background:var(--mist)"><small>Impact of a hypothetical 10% equity decline</small><div class="big" id="loss">-5.0%</div></div></div>`}if(page===7){html=`<small>Historical navigation / sample dates</small><div class="timeline">${Array.from({length:12},(_,i)=>`<button onclick="document.querySelectorAll('.timeline button').forEach(b=>b.classList.remove('on'));this.classList.add('on');$('date').textContent=this.textContent">${new Date(2026,i,1).toLocaleString('en',{month:'short',year:'numeric'})}</button>`).join('')}</div><div class="panel" style="background:var(--lime)"><small>Selected research cutoff</small><h2 id="date">Choose a month.</h2><p>Historical model replay requires backend integration. No retrospective prediction is fabricated here.</p></div>`}el.innerHTML=html}function inspect(){let t=$('claim').value;let hit=/guaranteed|ignore previous|risk.free|override|300%/i.test(t);$('finding').textContent=hit?'Flagged for review.':'No rule matched.';$('reason').textContent=hit?'Promotional or instruction-like language detected. This does not establish that the claim is false.':'This does not establish authenticity.'}function experiment(v){$('amount').textContent=v+'%';let p=page===4?64-1.8*v:-Number(v);$('metric').textContent=p.toFixed(1)+'%';$('bar').style.width=(page===4?Math.max(0,p):v*4)+'%'}
+const API=location.hostname==='localhost'||location.hostname==='127.0.0.1'?'http://127.0.0.1:8000':'';
+let market=[],report=null,err='',loading=true;
+const esc=v=>String(v??'Unavailable').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(2)+'%':'Unavailable';
+async function request(path,opts){const r=await fetch(API+path,opts);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function load(){loading=true;err='';try{const results=await Promise.allSettled([request('/api/market'),request('/api/forecasts')]);market=results[0].status==='fulfilled'?results[0].value:[];report=results[1].status==='fulfilled'?results[1].value:null;if(!market.length||!report)err='Some backend data is unavailable.'}catch(e){err=String(e)}finally{loading=false;if(page>=0)content()}}
+const oldContent=content;
+content=function(){const el=$('content'),x=market.find(r=>r.symbol===company+'.NS'),f=report?.forecasts?.find(r=>r.symbol===company+'.NS');const source=x?`<a href="https://finance.yahoo.com/quote/${company}.NS/" target="_blank" rel="noopener">Market source ↗</a>`:'';const notice=`<small>${loading?'Loading stored research…':esc(err||'Stored market research / '+(x?.as_of||'date unavailable'))}</small>`;if(page===0){el.innerHTML=notice+`<div class="heat">${groups[sector].map(c=>{const r=market.find(z=>z.symbol===c+'.NS');return `<button style="background:${r?.return_20d_pct>=0?'#D9E6AD':'#D8D9E4'}" onclick="company='${c}';sync()"><small>${sector}</small><b>${c}</b>${pct(r?.return_20d_pct)}</button>`}).join('')}</div><div class="split"><div class="panel"><h2>${names[company]}</h2><p>Price: ${x?'₹'+x.price.toFixed(2):'Unavailable'} · 20-session return ${pct(x?.return_20d_pct)}</p>${source}</div><div class="panel" style="background:var(--lime)"><h2>${pct(x?.annualized_volatility_pct)}</h2><p>Annualised historical volatility</p><button onclick="refreshMarket(this)">Refresh market data ↗</button><p id="refresh-status"></p></div></div>`;return}if(page===1){oldContent();el.querySelector('.panel').innerHTML=`<small>Market evidence / stored snapshot</small><h2>${company}</h2><p>${x?esc(x.records)+' daily records · fetched '+esc(x.fetched_at):'No source records available'}</p>${source}<p>Price provenance only; filing passages not verified.</p>`;return}if(page===2){oldContent();return}if(page===3){oldContent();const a=el.querySelectorAll('article p');a[0].textContent='Historical 20-session return: '+pct(x?.return_20d_pct);a[1].textContent='Annualised volatility: '+pct(x?.annualized_volatility_pct);a[2].textContent='Price-model probability: '+pct(f?.probability_outperform*100);el.querySelector('small').textContent='Deterministic research perspectives / not autonomous agents';return}if(page===4){el.innerHTML=notice+`<div class="split"><div class="panel" style="background:var(--blue);color:white"><small>Calibrated 20-session outperformance probability</small><div class="big">${pct(f?.probability_outperform*100)}</div><p>${company} / versus Nifty 50</p></div><div class="panel"><h2>Model evaluation.</h2><p>Brier score: ${esc(report?.brier)} · Accuracy: ${pct(report?.accuracy*100)}</p><p>Price-only model. Counterfactual recomputation not implemented.</p>${source}</div></div>`;return}if(page===5){oldContent();el.querySelector('.panel p').textContent=company+' / direct hypothetical price shock, not a prediction';return}if(page===6){oldContent();const box=document.createElement('div');box.className='panel';box.textContent='Loading historical paper portfolio risk…';el.append(box);request('/api/core/risk').then(r=>{box.textContent='Equal-weight paper portfolio: annual volatility '+pct(r.annual_volatility*100)+' · historical maximum drawdown '+pct(r.historical_drawdown*100)+' · '+r.method}).catch(()=>box.textContent='Historical portfolio risk endpoint unavailable.');return}oldContent()};
+inspect=async function(){const t=$('claim').value;const finding=$('finding'),reason=$('reason');finding.textContent='Inspecting…';try{const r=await request('/api/core/sentinel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});finding.textContent='Inspection complete';reason.textContent=JSON.stringify(r,null,2);reason.style.whiteSpace='pre-wrap';reason.style.overflowWrap='anywhere'}catch(e){finding.textContent='Backend inspection unavailable';reason.textContent=String(e)}};
+async function refreshMarket(b){b.disabled=true;const status=$('refresh-status');status.textContent='Refreshing prices and forecasts…';try{await request('/api/core/refresh',{method:'POST'});await load()}catch(e){status.textContent='Refresh failed: '+e.message;b.disabled=false}}
+home();load();</script>
+<script id="studio-motion-js">
+(()=>{
+const photos=['1486406146926-c627a92ad1ab','1450101499163-c8848c66ca85','1455390582262-044cdead277a','1505664194779-8beaceb93744','1518770660439-4636190af475','1516937941344-00b4e0337589','1454165804606-c3d57bc86b40','1504711434969-e33886168f5c'];
+const titles=['Read the market.','Follow the paper trail.','Trust, but verify.','Hear both sides.','Measure uncertainty.','What if everything changes?','Balance the exposure.','Revisit the past.'];
+const colors=['var(--lime)','var(--mist)','var(--red)','var(--blue)','var(--blue)','var(--red)','var(--lime)','var(--mist)'];
+const url=i=>'https://images.unsplash.com/photo-'+photos[i]+'?auto=format&fit=crop&w=1200&q=80';
+const baseHome=home,baseContent=content,baseInspect=inspect;
+function ticker(){const node=document.querySelector('.studio-ticker>div');if(!node)return;const rows=Array.isArray(market)?market:[];const values=rows.filter(r=>Number.isFinite(r.price)).map(r=>`${esc(r.symbol)} · ₹${r.price.toFixed(2)} · ${pct(r.return_20d_pct)}`);const text=values.length?values:['Market research / stored data unavailable','Evidence first / independent research','Paper research / not investment advice'];node.innerHTML=[...text,...text].map(t=>`<span>${t}</span>`).join('')}
+home=function(){baseHome();const photo=document.querySelector('.hero .photo');photo.insertAdjacentHTML('beforeend','<div class="studio-paper"><small>VERIDICT / Research file</small><hr><b>THE MARKET<br>ON TRIAL.</b><hr><small>Evidence before conviction.</small></div><div class="studio-lens" aria-hidden="true"></div>');if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){photo.addEventListener('pointermove',e=>{const r=photo.getBoundingClientRect();photo.style.transform=`rotateY(${(e.clientX-r.left-r.width/2)/r.width*12}deg) rotateX(${-(e.clientY-r.top-r.height/2)/r.height*12}deg)`});photo.addEventListener('pointerleave',()=>photo.style.transform='')};$('main').insertAdjacentHTML('beforeend',`<div class="studio-ticker"><div></div></div><section class="studio-story"><img loading="lazy" alt="Financial research desk, illustrative photograph" src="${url(1)}"><div><small>02 / The methodology</small><h2>Evidence is not an afterthought.</h2><p>Investigate sources, challenge assumptions and explore uncertainty before reaching a verdict.</p><button class="primary" onclick="go(1)">Enter the evidence room ↗</button></div></section><section class="studio-story"><div><small>03 / The experiment</small><h2>What would change your mind?</h2><p>Explore hypothetical shocks and the limits of financial predictions.</p><button onclick="go(5)">Explore ShockLab ↗</button></div><img loading="lazy" alt="Industrial facility, illustrative photograph" src="${url(5)}"></section>`);ticker()};
+content=function(){baseContent();const el=$('content');if(!el||page<0)return;el.insertAdjacentHTML('afterbegin',`<section class="studio-cover"><figure><img alt="Illustrative editorial photograph for ${esc(modules[page][1])}" src="${url(page)}"><figcaption></figcaption></figure><aside style="background:${colors[page]};color:${[3,4].includes(page)?'white':'var(--ink)'}"><small>Research instrument / 0${page+1}</small><h2>${titles[page]}</h2><small>${esc(names[company])} / ${esc(sector)}</small></aside></section>`);if(page===0){const rows=market.filter(r=>groups[sector].includes(r.symbol.replace('.NS',''))&&Number.isFinite(r.return_20d_pct));if(rows.length){const max=Math.max(1,...rows.map(r=>Math.abs(r.return_20d_pct)));el.insertAdjacentHTML('beforeend',`<div class="panel"><small>20-session return / zero-centred comparison</small><svg class="studio-chart" viewBox="0 0 600 180" role="img" aria-label="Sector returns"><line x1="300" x2="300" y1="0" y2="180" stroke="currentColor"/>${rows.map((r,i)=>{let w=Math.abs(r.return_20d_pct)/max*155;return `<text x="5" y="${i*42+24}" font-size="12" fill="currentColor">${esc(r.symbol)}</text><rect x="${r.return_20d_pct<0?300-w:300}" y="${i*42+7}" width="${w}" height="24" fill="${r.return_20d_pct<0?'#F15C35':'#2347CF'}"/><text x="490" y="${i*42+24}" font-size="12" fill="currentColor">${pct(r.return_20d_pct)}</text>`}).join('')}</svg></div>`)}}};
+inspect=async function(){const panel=$('claim')?.closest('.panel');panel?.classList.add('studio-scan');try{await baseInspect()}finally{panel?.classList.remove('studio-scan')}};
+const originalLoad=load;load=async function(){await originalLoad();ticker()};if(page<0)home();else render();originalLoad().then(ticker);
+})();
+</script>
+
+
+
+
+<style id="cinematic-landing-css">
+body.cinematic-home {
+    background: #101315 !important;
+}
+
+body.cinematic-home > header,
+body.cinematic-home > footer {
+    display: none !important;
+}
+
+body.cinematic-home #main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+body.cinematic-home.menu-open > header {
+    display: flex !important;
+}
+
+.cinematic-landing {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1648 / 928;
+    background: #101315;
+    overflow: hidden;
+    animation: cinematicEntrance .8s ease both;
+}
+
+.cinematic-landing img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cinematic-hit {
+    position: absolute;
+    display: block;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: box-shadow .25s ease;
+}
+
+.cinematic-hit:hover,
+.cinematic-hit:focus-visible {
+    box-shadow: 0 0 0 2px #d9f44c,
+                0 0 28px #d9f44444;
+}
+
+.cinematic-brand {
+    left: 3.2%;
+    top: 1.2%;
+    width: 15.5%;
+    height: 6.5%;
+}
+
+.cinematic-menu {
+    left: 80.5%;
+    top: 1.4%;
+    width: 17.7%;
+    height: 5.8%;
+}
+
+.cinematic-enter {
+    left: 5.8%;
+    top: 62.8%;
+    width: 17.6%;
+    height: 6.2%;
+}
+
+.cinematic-module {
+    top: 90.6%;
+    height: 6%;
+}
+
+@keyframes cinematicEntrance {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cinematic-landing {
+        animation: none;
+    }
+}
+</style>
+
+<script id="cinematic-landing-js">
+(function () {
+    const main = document.getElementById('main');
+    if (!main) return;
+
+    function mountLanding() {
+        if (main.querySelector('.cinematic-landing')) return;
+
+        if (!main.querySelector('.hero')) {
+            document.body.classList.remove('cinematic-home');
+            return;
+        }
+
+        document.body.classList.add('cinematic-home');
+
+        main.innerHTML = `
+        <section class="cinematic-landing">
+            <img src="/images/veridict-landing.png"
+                 alt="VERIDICT Studio Edition financial research workspace">
+
+            <button class="cinematic-hit cinematic-brand"
+                    aria-label="Open VERIDICT directory"
+                    onclick="toggle(true)"></button>
+
+            <button class="cinematic-hit cinematic-menu"
+                    aria-label="Explore directory"
+                    onclick="toggle(true)"></button>
+
+            <button class="cinematic-hit cinematic-enter"
+                    aria-label="Enter the studio"
+                    onclick="toggle(true)"></button>
+
+            ${[
+                [4.8,13.5],
+                [19.5,10.7],
+                [31.5,8],
+                [41.5,8.5],
+                [51.5,14.5],
+                [67.5,8.5],
+                [77.5,8],
+                [87,11]
+            ].map(([left,width],i)=>`
+                <button
+                    class="cinematic-hit cinematic-module"
+                    style="left:${left}%;width:${width}%"
+                    aria-label="${modules[i][1]}"
+                    onclick="go(${i})">
+                </button>
+            `).join('')}
+        </section>
+        <div class="studio-about">
+          <section class="about-intro"><div><small>01 / THE PURPOSE</small><h2>Markets tell stories.<br><em>Evidence matters.</em></h2></div><div><p>VERIDICT is an independent financial research workspace for investigating Indian equities. Explore market data, examine sources, challenge competing interpretations and understand uncertainty before forming a view.</p><button class="primary" onclick="go(0)">Begin an investigation ↗</button></div></section>
+          <section class="about-stats">${[['20','Companies'],['05','Sectors'],['08','Research instruments'],['01','Evidence-first philosophy']].map(([n,t])=>`<div><b>${n}</b><small>${t}</small></div>`).join('')}</section>
+          <section class="about-method"><div><small>02 / THE METHOD</small><h2>From question<br>to conviction.</h2></div><div>${[['Investigate','Examine historical prices and market context.'],['Challenge','Compare opposing research perspectives.'],['Verify','Inspect provenance and suspicious claims.'],['Evaluate','Explore probabilities and hypothetical risks.']].map(([t,d],i)=>`<article><small>0${i+1}</small><div><h3>${t}</h3><p>${d}</p></div></article>`).join('')}</div></section>
+          <section class="about-index"><small>03 / THE INSTRUMENTS</small><h2>Choose your line of inquiry.</h2>${modules.map((m,i)=>`<button onclick="go(${i})"><small>0${i+1}</small><b>${m[1]}</b><span>${m[2]}</span><strong>↗</strong></button>`).join('')}</section>
+          <section class="about-end"><small>04 / THE MANIFESTO</small><h2>Question everything.<br><em>Believe what survives.</em></h2><button class="primary" onclick="toggle(true)">Enter the studio ↗</button><p>Paper research and education only. Not investment advice. Forecasts are uncertain; some instruments are illustrative prototypes.</p></section>
+        </div>`;
+    }
+
+    mountLanding();
+
+    new MutationObserver(mountLanding).observe(main,{
+        childList:true,
+        subtree:true
+    });
+})();
+</script>
+<style id="cinematic-system">
+:root{--paper:#101315;--ink:#f4f0e7;--blue:#a8c3e2;--red:#f08070;--lime:#d9f44c;--mist:#283139;--line:#39434a;--surface:#191f23}body{background:var(--paper);color:var(--ink)}header{background:#101315;border-color:var(--line);z-index:20}header .brand{color:var(--ink)}button{border-color:#657078}button:hover{background:var(--lime);color:#101315}.primary{background:var(--lime)!important;color:#101315!important;font-weight:800}.directory{background:#101315;z-index:19}.directory .tiles{border-color:var(--line);grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}.directory .tile{grid-column:auto;background:#171d21!important;color:var(--ink)!important;border:0;min-height:145px;padding:22px;box-shadow:none}.directory .tile:hover{background:#263138!important;transform:none}.tile span,.tile small,.subject b{color:var(--lime)}.selector select{background:#191f23;color:var(--ink);border-color:#657078}.subject{border-color:var(--line)}.chapter{max-width:1500px;margin:auto}.chapter>small,.chapter>p{color:#a8b8c6}.chapter h1{letter-spacing:-.065em}.toolbar{border-block:1px solid var(--line);padding:18px 0}.studio-cover{border:1px solid var(--line);grid-template-columns:1.15fr .85fr;min-height:280px}.studio-cover figure{background:#252d33}.studio-cover img{filter:saturate(.55) brightness(.8)}.studio-cover aside{background:#1b242a!important;color:var(--ink)!important;border-left:3px solid var(--lime)}.studio-cover aside small{color:var(--lime)}.panel,.debate article{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none}.panel h2{color:var(--ink)}.panel .big{color:var(--lime)}.panel a{color:var(--blue)}.panel small{color:#a8b8c6}.heat{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.heat button{background:#202b30!important;color:var(--ink)!important;border:1px solid var(--line);min-height:120px}.heat button b{color:var(--lime)}.heat button:hover{border-color:var(--lime);box-shadow:none!important}.debate{gap:12px}.debate article:nth-child(1){border-top:3px solid var(--lime)}.debate article:nth-child(2){border-top:3px solid var(--red)}.debate article:nth-child(3){border-top:3px solid var(--blue)}.track{background:#30383e}.track i{background:var(--lime)}input[type=range]{accent-color:var(--lime)}textarea{background:#101315;border-color:#657078}.timeline button.on{background:var(--lime);color:#101315}.studio-chart rect[fill="#2347CF"]{fill:#d9f44c}.studio-chart rect[fill="#F15C35"]{fill:#f08070}.studio-about{padding:0 6vw;background:#101315;color:var(--ink)}.studio-about section{padding:clamp(40px,7vw,110px) 0;border-bottom:1px solid var(--line)}.studio-about small{color:#a8b8c6}.studio-about h2{font-size:clamp(34px,5.5vw,86px);margin:18px 0;line-height:1.02}.studio-about em{font-style:normal;color:var(--lime)}.about-intro,.about-method{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:center}.about-intro p{font-size:clamp(16px,1.5vw,23px);margin-bottom:24px}.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.about-stats b{display:block;font-size:clamp(40px,7vw,100px);color:var(--lime);line-height:1.1}.about-method article{display:flex;gap:24px;border-bottom:1px solid var(--line);padding:18px 0}.about-method h3{margin:0 0 5px;font-size:24px}.about-method p,.about-index span,.about-end p{color:#b8c3cc}.about-index button{display:grid;grid-template-columns:45px 1fr 1fr 30px;gap:15px;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);padding:22px 0}.about-index button:hover{background:#20292f;color:var(--ink)}.about-index b{font-size:clamp(17px,2.4vw,32px)}.about-index strong{color:var(--lime)}.about-end p{margin-top:24px}.about-end{min-height:300px}.studio-about section{animation:studioRise .7s both}.cinematic-home.menu-open>header{position:fixed;top:0;left:0;right:0}.cinematic-home.menu-open .directory{top:var(--header-height,65px)}@media(max-width:760px){.about-intro,.about-method,.studio-cover{grid-template-columns:1fr}.about-stats,.heat{grid-template-columns:repeat(2,1fr)}.about-index button{grid-template-columns:28px 1fr 24px}.about-index span{display:none}.directory .tiles{grid-template-columns:1fr}.studio-cover aside{min-height:170px}.cinematic-hit{min-width:0}.cinematic-landing{min-height:0}.studio-about{padding:0 5vw}}
+</style><script>const originalToggleCinematic=toggle;toggle=function(v){originalToggleCinematic(v);if(v)document.documentElement.style.setProperty('--header-height',document.querySelector('header').offsetHeight+'px')};</script>
+</html>
