@@ -1,0 +1,142 @@
+﻿.risk-v18 {
+    margin:30px 0;
+    padding:clamp(20px,4vw,42px);
+    background:#101315;
+    color:#F4F0E7;
+    border:1px solid #30383E;
+}
+
+.risk-v18 h2 {
+    font-size:clamp(30px,4vw,58px);
+    line-height:1.05;
+    letter-spacing:-.045em;
+    margin:18px 0;
+}
+
+.risk-v18 h3 {
+    margin:32px 0 16px;
+}
+
+.r18-kicker {
+    color:#D9F44C;
+    letter-spacing:.16em;
+    font-size:11px;
+}
+
+.r18-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:20px 0;
+}
+
+.risk-v18 label {
+    color:#8495AA;
+    font-size:12px;
+}
+
+.risk-v18 input {
+    box-sizing:border-box;
+    width:100%;
+    padding:14px;
+    margin-top:8px;
+    color:#F4F0E7;
+    background:#171C20;
+    border:1px solid #30383E;
+}
+
+.risk-v18 button {
+    background:#D9F44C;
+    color:#101315;
+    border:0;
+    padding:15px 22px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.risk-v18 button:disabled {
+    opacity:.5;
+    cursor:wait;
+}
+
+#r18-output {
+    margin-top:25px;
+}
+
+.r18-metric {
+    background:#171C20;
+    border:1px solid #30383E;
+    padding:18px;
+}
+
+.r18-metric small {
+    display:block;
+    color:#8495AA;
+    margin-bottom:12px;
+}
+
+.r18-metric strong {
+    font-size:22px;
+    overflow-wrap:anywhere;
+}
+
+.r18-chart {
+    width:100%;
+    background:#171C20;
+    border:1px solid #30383E;
+}
+
+.r18-warning {
+    border-left:3px solid #D9F44C;
+    padding:14px;
+    background:#171C20;
+}
+
+.r18-table {
+    overflow-x:auto;
+}
+
+.risk-v18 table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+.risk-v18 td,.risk-v18 th {
+    padding:13px;
+    border-bottom:1px solid #30383E;
+    text-align:left;
+}
+
+.r18-bar {
+    display:grid;
+    grid-template-columns:120px 1fr 65px;
+    gap:12px;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #30383E;
+    font-size:12px;
+}
+
+.r18-bar div {
+    height:8px;
+    background:#30383E;
+}
+
+.r18-bar i {
+    display:block;
+    height:100%;
+    background:#D9F44C;
+}
+
+.risk-v18 li,.risk-v18 p {
+    color:#8495AA;
+    line-height:1.7;
+    font-size:13px;
+}
+
+@media(max-width:600px) {
+    .r18-bar {
+        grid-template-columns:90px 1fr 55px;
+    }
+}

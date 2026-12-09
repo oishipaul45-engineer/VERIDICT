@@ -109,3 +109,15 @@ app.include_router(evidence_v162_router)
 # VERIDICT_SHOCKLAB_V17
 from backend.shocklab_v17 import router as shocklab_v17_router
 app.include_router(shocklab_v17_router)
+
+# VERIDICT_RISK_V18
+from backend.risk_v18 import router as risk_v18_router
+app.include_router(risk_v18_router)
+
+# VERIDICT_SECURITY_V20
+from backend.security_v20 import router as security_v20_router
+app.include_router(security_v20_router)
+
+# VERIDICT_FORECAST_V21
+from backend.forecast_v21 import router as forecast_v21_router
+app.include_router(forecast_v21_router)

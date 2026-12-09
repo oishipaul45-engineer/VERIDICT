@@ -1,0 +1,98 @@
+﻿.forecast-v21{
+    margin:30px 0;
+    padding:clamp(20px,4vw,42px);
+    background:#101315;
+    color:#F4F0E7;
+    border:1px solid #30383E;
+}
+.forecast-v21 h2{
+    font-size:clamp(30px,4vw,58px);
+    letter-spacing:-.045em;
+    line-height:1.05;
+    margin:18px 0;
+}
+.forecast-v21 h3{
+    margin:28px 0 16px;
+}
+.f21-kicker{
+    color:#D9F44C;
+    font-size:11px;
+    letter-spacing:.16em;
+}
+.forecast-v21 p,.forecast-v21 li,.forecast-v21 label{
+    color:#8495AA;
+    font-size:13px;
+    line-height:1.7;
+}
+.forecast-v21 label{
+    display:block;
+    margin:16px 0 8px;
+}
+.forecast-v21 input,.forecast-v21 textarea{
+    box-sizing:border-box;
+    width:100%;
+    background:#171C20;
+    color:#F4F0E7;
+    border:1px solid #30383E;
+    padding:14px;
+    font:inherit;
+}
+.forecast-v21 textarea{
+    min-height:110px;
+    resize:vertical;
+}
+.forecast-v21 button{
+    background:#D9F44C;
+    color:#101315;
+    border:0;
+    padding:15px 22px;
+    margin:18px 0;
+    font-weight:700;
+    cursor:pointer;
+}
+.forecast-v21 button:disabled{
+    opacity:.5;
+    cursor:wait;
+}
+.f21-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:20px 0;
+}
+.f21-metric{
+    background:#171C20;
+    border:1px solid #30383E;
+    padding:18px;
+    overflow-wrap:anywhere;
+}
+.f21-metric small{
+    display:block;
+    color:#8495AA;
+    margin-bottom:10px;
+}
+.f21-metric strong{
+    font-size:21px;
+}
+.f21-track{
+    height:10px;
+    background:#30383E;
+}
+.f21-track i{
+    display:block;
+    height:100%;
+    background:#D9F44C;
+}
+.f21-table{
+    overflow-x:auto;
+}
+.forecast-v21 table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+.forecast-v21 th,.forecast-v21 td{
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid #30383E;
+}
