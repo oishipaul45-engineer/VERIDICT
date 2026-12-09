@@ -1,0 +1,49 @@
+﻿.studio-record{
+    border-top:1px solid #30383e;
+    padding:24px 0;
+    overflow-wrap:anywhere;
+}
+.studio-record blockquote{
+    margin:16px 0;
+    padding:20px;
+    background:#101315;
+    border-left:3px solid #d9f44c;
+    white-space:pre-wrap;
+    line-height:1.7;
+}
+.studio-agents{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin:24px 0;
+}
+.studio-agents article{
+    background:#101315;
+    padding:24px;
+    border-top:2px solid #8495aa;
+}
+.studio-agents article:first-child{
+    border-color:#d9f44c;
+}
+.studio-agents article:nth-child(2){
+    border-color:#f15c35;
+}
+.studio-await{
+    padding:32px;
+    border:1px dashed #8495aa;
+    margin-top:24px;
+}
+.competition-panel .studio-verdict{
+    font-size:clamp(28px,4vw,64px);
+    overflow-wrap:anywhere;
+}
+#studio-result{
+    margin-top:32px;
+}
+#studio-result pre{
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+    .studio-agents{grid-template-columns:1fr}
+}

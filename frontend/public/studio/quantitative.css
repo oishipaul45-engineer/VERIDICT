@@ -1,0 +1,28 @@
+﻿.quantitative-panel label{
+    display:block;
+    margin:18px 0 8px;
+    color:#8495aa;
+}
+.quantitative-panel input{
+    display:block;
+    background:#101315;
+    color:#f4f0e7;
+    border:1px solid #30383e;
+    padding:14px;
+    width:100%;
+    max-width:320px;
+    margin-bottom:12px;
+}
+.quantitative-panel #q-result{
+    margin:30px 0;
+    overflow-wrap:anywhere;
+}
+.q-bar{
+    height:6px;
+    background:#30383e;
+}
+.q-bar i{
+    display:block;
+    height:100%;
+    background:#d9f44c;
+}

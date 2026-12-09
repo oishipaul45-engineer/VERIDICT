@@ -1,0 +1,316 @@
+{
+  "model": "Histogram Gradient Boosting + sigmoid calibration",
+  "target": "20-session relative adjusted-price return vs Nifty 50",
+  "train_rows": 2920,
+  "calibration_rows": 1260,
+  "validation_rows": 1260,
+  "test_rows": 1660,
+  "calibration_start": "2025-11-06",
+  "validation_start": "2026-03-09",
+  "test_start": "2026-07-13",
+  "validation_leaderboard": {
+    "Logistic Regression": {
+      "brier": 0.2550487471031586,
+      "log_loss": 0.7032638096328326,
+      "roc_auc": 0.442525720164609,
+      "accuracy": 0.4261904761904762,
+      "calibration_error": 0.09591244348332395
+    },
+    "Random Forest": {
+      "brier": 0.25759372559803134,
+      "log_loss": 0.7085772586870068,
+      "roc_auc": 0.5328343621399176,
+      "accuracy": 0.4785714285714286,
+      "calibration_error": 0.12308447828747317
+    },
+    "Extra Trees": {
+      "brier": 0.2610893442924165,
+      "log_loss": 0.7160114015806469,
+      "roc_auc": 0.5449909979423868,
+      "accuracy": 0.46984126984126984,
+      "calibration_error": 0.13539229690358728
+    },
+    "Histogram Gradient Boosting": {
+      "brier": 0.25369451558893685,
+      "log_loss": 0.7005729335645214,
+      "roc_auc": 0.5466358024691358,
+      "accuracy": 0.46825396825396826,
+      "calibration_error": 0.10011914622971087
+    },
+    "Equal Weight Ensemble": {
+      "brier": 0.2557667947480796,
+      "log_loss": 0.704753251096509,
+      "roc_auc": 0.5345267489711935,
+      "accuracy": 0.44841269841269843,
+      "calibration_error": 0.1052924535014453
+    }
+  },
+  "held_out_metrics": {
+    "brier": 0.2519891659182224,
+    "log_loss": 0.6971223948900904,
+    "roc_auc": 0.5384076982673616,
+    "accuracy": 0.44096385542168676,
+    "calibration_error": 0.08429782207459433
+  },
+  "held_out_logistic": {
+    "brier": 0.2542783778542258,
+    "log_loss": 0.7017118546174745,
+    "roc_auc": 0.48937643799596187,
+    "accuracy": 0.4150602409638554,
+    "calibration_error": 0.10888342088392086
+  },
+  "held_out_baseline": {
+    "brier": 0.24732131189422726,
+    "log_loss": 0.6877802798657835,
+    "roc_auc": 0.5,
+    "accuracy": 0.5518072289156627,
+    "calibration_error": 0.002302360125433389
+  },
+  "brier": 0.2519891659182224,
+  "baseline_brier": 0.24732131189422726,
+  "accuracy": 0.44096385542168676,
+  "beats_constant_baseline": false,
+  "limitations": "Selected current universe; overlapping outcomes; historical data revisions; price-only model. Existing data has previously been evaluated, so this is not a fresh independent external test.",
+  "forecasts": [
+    {
+      "symbol": "AXISBANK.NS",
+      "sector": "Financials",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5367797811866233,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/AXISBANK.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:38.131297+00:00",
+      "relative_return_20d": 0.04380431240926834
+    },
+    {
+      "symbol": "BRITANNIA.NS",
+      "sector": "Consumer",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5431992468736163,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BRITANNIA.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:41.032042+00:00",
+      "relative_return_20d": -0.0043717728107786225
+    },
+    {
+      "symbol": "CIPLA.NS",
+      "sector": "Healthcare",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5252558069335319,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CIPLA.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:39.654986+00:00",
+      "relative_return_20d": 0.021786046170730145
+    },
+    {
+      "symbol": "DIVISLAB.NS",
+      "sector": "Healthcare",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5529861082769976,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DIVISLAB.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:40.174266+00:00",
+      "relative_return_20d": 0.05323288955464027
+    },
+    {
+      "symbol": "DRREDDY.NS",
+      "sector": "Healthcare",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5805002946260167,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DRREDDY.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:39.582209+00:00",
+      "relative_return_20d": 0.005707460991745532
+    },
+    {
+      "symbol": "HCLTECH.NS",
+      "sector": "Technology",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5417379971896589,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HCLTECH.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:36.767874+00:00",
+      "relative_return_20d": 0.10008675547136713
+    },
+    {
+      "symbol": "HDFCBANK.NS",
+      "sector": "Financials",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5602786684303542,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HDFCBANK.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:37.437780+00:00",
+      "relative_return_20d": 0.047220868346538394
+    },
+    {
+      "symbol": "HINDUNILVR.NS",
+      "sector": "Consumer",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5328542129879964,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HINDUNILVR.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:40.348125+00:00",
+      "relative_return_20d": 0.09279950990220123
+    },
+    {
+      "symbol": "ICICIBANK.NS",
+      "sector": "Financials",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5317255600551085,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ICICIBANK.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:37.469702+00:00",
+      "relative_return_20d": 0.010934108629646971
+    },
+    {
+      "symbol": "INFY.NS",
+      "sector": "Technology",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5470070621544192,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/INFY.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:36.801030+00:00",
+      "relative_return_20d": 0.04711066261376589
+    },
+    {
+      "symbol": "ITC.NS",
+      "sector": "Consumer",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5135518999895469,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ITC.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:40.388233+00:00",
+      "relative_return_20d": 0.03969505435210798
+    },
+    {
+      "symbol": "NESTLEIND.NS",
+      "sector": "Consumer",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5204502936504173,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NESTLEIND.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:40.815920+00:00",
+      "relative_return_20d": -0.03597911645692904
+    },
+    {
+      "symbol": "NTPC.NS",
+      "sector": "Energy",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.530428838728907,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NTPC.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:38.833018+00:00",
+      "relative_return_20d": -0.06751389976161079
+    },
+    {
+      "symbol": "ONGC.NS",
+      "sector": "Energy",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5267480674175891,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ONGC.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:38.660362+00:00",
+      "relative_return_20d": -0.05229634909244039
+    },
+    {
+      "symbol": "POWERGRID.NS",
+      "sector": "Energy",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5311046013544564,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/POWERGRID.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:38.823732+00:00",
+      "relative_return_20d": 0.005937456132593785
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "sector": "Energy",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5240832771427785,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RELIANCE.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:38.122440+00:00",
+      "relative_return_20d": -0.03502029359017146
+    },
+    {
+      "symbol": "SBIN.NS",
+      "sector": "Financials",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5214207446858375,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SBIN.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:38.026557+00:00",
+      "relative_return_20d": 0.04839452410717692
+    },
+    {
+      "symbol": "SUNPHARMA.NS",
+      "sector": "Healthcare",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5106988109928489,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SUNPHARMA.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:39.357826+00:00",
+      "relative_return_20d": -0.018872811472470222
+    },
+    {
+      "symbol": "TCS.NS",
+      "sector": "Technology",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5157554690455403,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TCS.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:36.800029+00:00",
+      "relative_return_20d": 0.049410091289294245
+    },
+    {
+      "symbol": "WIPRO.NS",
+      "sector": "Technology",
+      "as_of": "2026-12-09",
+      "horizon_sessions": 20,
+      "probability_outperform": 0.5515055308013246,
+      "direction": "outperform",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/WIPRO.NS?range=2y&interval=1d",
+      "benchmark_source": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI?range=2y&interval=1d",
+      "fetched_at": "2026-12-09T15:57:37.393098+00:00",
+      "relative_return_20d": -0.009742204517960033
+    }
+  ]
+}

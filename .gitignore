@@ -38,3 +38,44 @@ outputs/
 # System
 .DS_Store
 Thumbs.db
+
+/data/official/*
+!/data/official/.gitkeep
+
+/outputs/
+/data/official/*
+!/data/official/.gitkeep
+
+.env
+.env.*
+
+.env
+.env.*
+
+.env
+.env.*
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Generated files
+dist/
+outputs/
+*.sqlite
+*.sqlite3
+*.db
+*.joblib
+*.pkl
+*.bak
+data/quant_v3_cache/
+data/official/

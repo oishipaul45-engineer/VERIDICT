@@ -1,0 +1,59 @@
+﻿.competition-panel{
+    background:#171c20;
+    color:#f4f0e7;
+    border:1px solid #30383e;
+    padding:clamp(24px,5vw,64px);
+    margin:24px 0;
+}
+.competition-panel h2{
+    font-size:clamp(32px,5vw,72px);
+    letter-spacing:-.055em;
+    line-height:1;
+}
+.competition-panel textarea{
+    width:100%;
+    min-height:150px;
+    padding:20px;
+    background:#101315;
+    color:#f4f0e7;
+    border:1px solid #8495aa;
+    box-sizing:border-box;
+}
+.competition-tags,.competition-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:24px 0;
+}
+.competition-tags span{
+    padding:10px 16px;
+    border:1px solid #30383e;
+    color:#d9f44c;
+    font:12px monospace;
+}
+.competition-result{
+    border-top:1px solid #8495aa;
+    padding-top:32px;
+}
+.competition-metrics{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:24px 0;
+}
+.competition-metrics div{
+    padding:20px;
+    background:#101315;
+}
+.competition-metrics strong{
+    display:block;
+    color:#d9f44c;
+    font-size:42px;
+}
+.competition-result article{
+    border-top:1px solid #30383e;
+    padding:18px 0;
+}
+@media(max-width:600px){
+    .competition-metrics{grid-template-columns:1fr}
+}

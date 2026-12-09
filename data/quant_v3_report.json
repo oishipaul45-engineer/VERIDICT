@@ -1,0 +1,223 @@
+{
+  "model": "LightGBM",
+  "symbols": 21,
+  "training_examples": 44920,
+  "features": 51,
+  "history_start": "2017-09-28",
+  "history_end": "2026-11-09",
+  "walk_forward_folds": [
+    {
+      "winner": "Extra Trees",
+      "train_rows": 15320,
+      "calibration_rows": 4080,
+      "validation_rows": 4100,
+      "test_rows": 6360,
+      "test_start": "2022-10-04",
+      "test_end": "2024-02-15",
+      "validation": {
+        "Logistic Regression": {
+          "brier": 0.2536001415659114,
+          "log_loss": 0.7003718831974655,
+          "roc_auc": 0.42252034123923626,
+          "accuracy": 0.48341463414634145,
+          "calibration_error": 0.05504700086988529
+        },
+        "Random Forest": {
+          "brier": 0.25425783594936546,
+          "log_loss": 0.7017026990052626,
+          "roc_auc": 0.5293569891059192,
+          "accuracy": 0.48341463414634145,
+          "calibration_error": 0.0755393131638704
+        },
+        "Extra Trees": {
+          "brier": 0.25063337316149037,
+          "log_loss": 0.6943307638401292,
+          "roc_auc": 0.5488975853503056,
+          "accuracy": 0.5080487804878049,
+          "calibration_error": 0.06367823203734838
+        },
+        "Histogram Gradient Boosting": {
+          "brier": 0.253658103547805,
+          "log_loss": 0.7004869049843144,
+          "roc_auc": 0.5380685375175446,
+          "accuracy": 0.47780487804878047,
+          "calibration_error": 0.07850693931676278
+        },
+        "LightGBM": {
+          "brier": 0.25292248672418216,
+          "log_loss": 0.6990362780786824,
+          "roc_auc": 0.5255960395209388,
+          "accuracy": 0.49,
+          "calibration_error": 0.05928357981880334
+        },
+        "Ensemble": {
+          "brier": 0.25238606270156916,
+          "log_loss": 0.6979066046624903,
+          "roc_auc": 0.5361547125260488,
+          "accuracy": 0.4775609756097561,
+          "calibration_error": 0.07756613253090233
+        }
+      },
+      "test": {
+        "brier": 0.2520628206309839,
+        "log_loss": 0.6973185412771555,
+        "roc_auc": 0.4887443242365522,
+        "accuracy": 0.495125786163522,
+        "calibration_error": 0.04854367006635137
+      },
+      "baseline": {
+        "brier": 0.2491669727682118,
+        "log_loss": 0.6914809126248876,
+        "roc_auc": 0.5,
+        "accuracy": 0.5462264150943397,
+        "calibration_error": 0.03610892162175483
+      }
+    },
+    {
+      "winner": "Histogram Gradient Boosting",
+      "train_rows": 22060,
+      "calibration_rows": 4080,
+      "validation_rows": 4100,
+      "test_rows": 6360,
+      "test_start": "2024-02-15",
+      "test_end": "2025-06-30",
+      "validation": {
+        "Logistic Regression": {
+          "brier": 0.24939990402471787,
+          "log_loss": 0.6919516082212814,
+          "roc_auc": 0.48678708386381214,
+          "accuracy": 0.5302439024390244,
+          "calibration_error": 0.018309509698594007
+        },
+        "Random Forest": {
+          "brier": 0.2527841135396404,
+          "log_loss": 0.6989061660550121,
+          "roc_auc": 0.46206454801761226,
+          "accuracy": 0.5158536585365854,
+          "calibration_error": 0.045832256796040055
+        },
+        "Extra Trees": {
+          "brier": 0.2525693289960751,
+          "log_loss": 0.6984641135555097,
+          "roc_auc": 0.4847816516643526,
+          "accuracy": 0.5109756097560976,
+          "calibration_error": 0.03677164990111062
+        },
+        "Histogram Gradient Boosting": {
+          "brier": 0.24840878387500614,
+          "log_loss": 0.6899632564946108,
+          "roc_auc": 0.5492667443381365,
+          "accuracy": 0.5446341463414635,
+          "calibration_error": 0.03371501815267024
+        },
+        "LightGBM": {
+          "brier": 0.2504324137401031,
+          "log_loss": 0.6940312364354982,
+          "roc_auc": 0.44710990801190575,
+          "accuracy": 0.5382926829268293,
+          "calibration_error": 0.019285375829925646
+        },
+        "Ensemble": {
+          "brier": 0.25017767150475834,
+          "log_loss": 0.693522042710058,
+          "roc_auc": 0.4711531187112588,
+          "accuracy": 0.5204878048780488,
+          "calibration_error": 0.01968650658632722
+        }
+      },
+      "test": {
+        "brier": 0.25106295618442476,
+        "log_loss": 0.6952746588282084,
+        "roc_auc": 0.4896294011681644,
+        "accuracy": 0.4808176100628931,
+        "calibration_error": 0.03647470128939888
+      },
+      "baseline": {
+        "brier": 0.25014837498294246,
+        "log_loss": 0.6934439354099927,
+        "roc_auc": 0.5,
+        "accuracy": 0.480188679245283,
+        "calibration_error": 0.023256470346738556
+      }
+    },
+    {
+      "winner": "LightGBM",
+      "train_rows": 28780,
+      "calibration_rows": 4100,
+      "validation_rows": 4100,
+      "test_rows": 6340,
+      "test_start": "2025-06-30",
+      "test_end": "2026-11-09",
+      "validation": {
+        "Logistic Regression": {
+          "brier": 0.25137029629737195,
+          "log_loss": 0.69589070127335,
+          "roc_auc": 0.478795652928108,
+          "accuracy": 0.4717073170731707,
+          "calibration_error": 0.044789646513250465
+        },
+        "Random Forest": {
+          "brier": 0.25123466095219565,
+          "log_loss": 0.6956198427411617,
+          "roc_auc": 0.49237196111428855,
+          "accuracy": 0.48048780487804876,
+          "calibration_error": 0.04005808138799221
+        },
+        "Extra Trees": {
+          "brier": 0.25094437774115513,
+          "log_loss": 0.6950384043945821,
+          "roc_auc": 0.496578781790057,
+          "accuracy": 0.4873170731707317,
+          "calibration_error": 0.03708932068125516
+        },
+        "Histogram Gradient Boosting": {
+          "brier": 0.2510094608075515,
+          "log_loss": 0.6951679023438013,
+          "roc_auc": 0.503654095356988,
+          "accuracy": 0.47536585365853656,
+          "calibration_error": 0.04044081298619067
+        },
+        "LightGBM": {
+          "brier": 0.2508532801876823,
+          "log_loss": 0.6948543236489254,
+          "roc_auc": 0.4966863920291116,
+          "accuracy": 0.4751219512195122,
+          "calibration_error": 0.038504256262782234
+        },
+        "Ensemble": {
+          "brier": 0.2509662402308225,
+          "log_loss": 0.695080487415858,
+          "roc_auc": 0.47742415923833903,
+          "accuracy": 0.47585365853658534,
+          "calibration_error": 0.03800196874777714
+        }
+      },
+      "test": {
+        "brier": 0.25078210705414233,
+        "log_loss": 0.6947121475530313,
+        "roc_auc": 0.4937200400674281,
+        "accuracy": 0.4805993690851735,
+        "calibration_error": 0.036403132495272036
+      },
+      "baseline": {
+        "brier": 0.2506801154274802,
+        "log_loss": 0.6945076747270347,
+        "roc_auc": 0.5,
+        "accuracy": 0.47618296529968457,
+        "calibration_error": 0.035318077090864264
+      }
+    }
+  ],
+  "mean_brier": 0.251302627956517,
+  "mean_baseline_brier": 0.2499984877262115,
+  "mean_accuracy": 0.48551425510386287,
+  "brier_skill_score": -0.005216592476886106,
+  "beats_baseline": false,
+  "production_model_changed": false,
+  "limitations": [
+    "Current-company universe introduces survivorship bias.",
+    "Overlapping 20-session outcomes are correlated.",
+    "Previously examined historical data is not an independent external test.",
+    "Price and volume features do not capture all market events."
+  ]
+}

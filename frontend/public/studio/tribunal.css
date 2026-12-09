@@ -1,0 +1,25 @@
+﻿.tribunal-room{margin-top:32px;color:#f4f0e7}
+.tribunal-intro{padding:clamp(24px,5vw,70px);background:#171c20;border:1px solid #30383e}
+.tribunal-intro h2{font-size:clamp(48px,8vw,112px);line-height:.9;letter-spacing:-.07em;margin:24px 0}
+.tribunal-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px 0;font:11px monospace;color:#8495aa}
+.tribunal-agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tribunal-agent{padding:28px;background:#171c20;border:1px solid #30383e;animation:tribunal-in .5s both}
+.tribunal-agent h2{font-size:clamp(28px,4vw,54px);margin:16px 0}
+.tribunal-agent p{line-height:1.6}
+.agent-0{border-top:4px solid #d9f44c}
+.agent-1{border-top:4px solid #f15c35;animation-delay:.12s}
+.agent-2{border-top:4px solid #8495aa;animation-delay:.24s}
+.tribunal-judge,.tribunal-evidence,.tribunal-survival{padding:clamp(20px,4vw,48px);margin-top:18px;background:#171c20;border:1px solid #30383e}
+.tribunal-judge{border-left:5px solid #d9f44c}
+.tribunal-prob{font-size:clamp(48px,10vw,120px);font-weight:800;letter-spacing:-.08em;color:#d9f44c;line-height:1.1}
+.tribunal-evidence article,.tribunal-survival article{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid #30383e;flex-wrap:wrap}
+.tribunal-evidence article div{flex:1;min-width:180px}
+.tribunal-evidence a{color:#d9f44c;margin-right:18px}
+.tribunal-room small{font-family:monospace;color:#a5b2c0}
+.survived{color:#d9f44c}
+.fractured{color:#f15c35}
+.tribunal-loading{padding:40px;animation:tribunal-pulse 1.4s infinite}
+@keyframes tribunal-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tribunal-pulse{50%{opacity:.4}}
+@media(max-width:760px){.tribunal-agents{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tribunal-room *{animation:none!important}}
