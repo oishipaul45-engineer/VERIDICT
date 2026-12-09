@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="docs/assets/veridict-logo.png" alt="VERIDICT — Market Intelligence" width="100%" />
+<img src="docs/assets/veridict-studio-premium.png" alt="VERIDICT — Market Intelligence" width="100%" />
 
 # VERIDICT · Studio Edition
 
@@ -237,7 +237,7 @@ VERIDICT/
 │   └── public/studio/         # Studio scripts and styles
 ├── data/                      # Runtime caches and forecast artefacts
 ├── outputs/                   # Local reports and audit artefacts
-├── docs/assets/veridict-logo.png
+├── docs/assets/veridict-studio-premium.png
 ├── docs/assets/veridict-banner.svg
 ├── render_app.py
 ├── requirements.txt
@@ -384,3 +384,4 @@ Built for PromptWaves 2026. Repository owner: [Oishi Paul](https://github.com/oi
 [Enter the studio](https://veridict-ufj2.onrender.com/) · [Explore the source](https://github.com/oishipaul45-engineer/VERIDICT)
 
 </div>
+
