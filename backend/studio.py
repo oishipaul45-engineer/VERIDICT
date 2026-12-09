@@ -1,18 +1,18 @@
 ﻿import csv
+import hashlib
+import io
 import json
 import re
-import hashlib
 import sqlite3
 import unicodedata
 import zipfile
-import io
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException
+from openpyxl import load_workbook
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
-from openpyxl import load_workbook
 from rank_bm25 import BM25Okapi
 
 from backend.security.sentinel import inspect
@@ -39,7 +39,7 @@ RULES = {
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def digest(data):
@@ -496,7 +496,8 @@ def audits():
         for r in rows
     ]
 
-from backend.ai_tribunal import run_tribunal, MODEL
+from backend.ai_tribunal import MODEL, run_tribunal
+
 
 @router.post("/ai-analyse")
 def ai_analyse():

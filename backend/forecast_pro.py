@@ -1,27 +1,22 @@
-﻿import json
+﻿import datetime as dt
+import json
+import logging
 import sqlite3
-import datetime as dt
-from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-import numpy as np
 import httpx
 import joblib
-
+import numpy as np
+from sklearn.ensemble import (
+    ExtraTreesClassifier,
+    HistGradientBoostingClassifier,
+    RandomForestClassifier,
+)
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import (
-    HistGradientBoostingClassifier,
-    ExtraTreesClassifier,
-    RandomForestClassifier
-)
-from sklearn.metrics import (
-    brier_score_loss,
-    accuracy_score,
-    roc_auc_score,
-    log_loss
-)
 
 from backend.market import DB
 
@@ -45,8 +40,8 @@ def fetch(symbol):
             rows=json.loads(path.read_text())
             if len(rows)>250:
                 return symbol,rows
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError) as exc:
+            logging.getLogger(__name__).warning("Ignoring invalid cache for %s: %s", symbol, type(exc).__name__)
 
     try:
         url=(
@@ -84,7 +79,7 @@ def fetch(symbol):
                 continue
 
             day=dt.datetime.fromtimestamp(
-                t,dt.timezone.utc
+                t,dt.UTC
             ).date().isoformat()
 
             rows.append([day,float(p),float(v or 0)])
@@ -108,7 +103,7 @@ def fetch(symbol):
     rows=[
         [
             dt.datetime.fromtimestamp(
-                t,dt.timezone.utc
+                t,dt.UTC
             ).date().isoformat(),
             float(p),
             float(v or 0)

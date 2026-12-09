@@ -1,15 +1,14 @@
 import hashlib
 import io
-import json
 import re
-from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from pypdf import PdfReader
 
-from backend.official_v16 import (
-    db, STORE, retrieve, normalize, chunks
-)
+from backend import official_v16
+from backend.official_v16 import STORE, db, normalize, retrieve
+
+chunks = official_v16.chunks  # Compatibility export for existing integrations.
 
 router = APIRouter(
     prefix="/api/evidence-v162",
@@ -113,16 +112,20 @@ def collect_verified(symbol, limit=8):
 
     return evidence
 
+class EvidenceFormatError(TypeError, RuntimeError):
+    """Malformed evidence data; retains the historical RuntimeError contract."""
+
+
 def integrate(payload, symbol):
     official = collect_verified(symbol)
 
     if not isinstance(payload, dict):
-        raise RuntimeError("Unexpected Tribunal evidence format")
+        raise EvidenceFormatError("Unexpected Tribunal evidence format")
 
     existing = payload.get("evidence")
 
     if not isinstance(existing, list):
-        raise RuntimeError("Tribunal evidence list unavailable")
+        raise EvidenceFormatError("Tribunal evidence list unavailable")
 
     known = {
         r.get("id",r.get("evidence_id"))

@@ -1,26 +1,24 @@
-﻿import json
-import time
-import sqlite3
 import datetime as dt
-import numpy as np
-import httpx
-import joblib
-
+import json
+import logging
+import sqlite3
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
+import httpx
+import joblib
+import numpy as np
 from sklearn.ensemble import (
-    RandomForestClassifier,
     ExtraTreesClassifier,
-    HistGradientBoostingClassifier
+    HistGradientBoostingClassifier,
+    RandomForestClassifier,
 )
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
-from backend.championship import (
-    metrics, raw_probability, calibrated
-)
+from backend.championship import calibrated, metrics, raw_probability
 from backend.market import DB
 
 ROOT = Path(__file__).resolve().parents[1] / "data"
@@ -45,8 +43,8 @@ def download(symbol):
             cached = json.loads(path.read_text())
             if len(cached) >= 250:
                 return symbol,cached
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError) as exc:
+            logging.getLogger(__name__).warning("Ignoring invalid cache for %s: %s", symbol, type(exc).__name__)
 
     url = (
         "https://query1.finance.yahoo.com/v8/finance/chart/"
@@ -85,7 +83,7 @@ def download(symbol):
                     continue
 
                 day = dt.datetime.fromtimestamp(
-                    t,dt.timezone.utc
+                    t,dt.UTC
                 ).date().isoformat()
 
                 records.append([
@@ -282,7 +280,7 @@ def candidates():
             random_state=42
         )
 
-    except Exception:
+    except (ImportError, OSError):
         print("XGBoost unavailable")
 
     try:
@@ -300,7 +298,7 @@ def candidates():
             random_state=42
         )
 
-    except Exception:
+    except (ImportError, OSError):
         print("LightGBM unavailable")
 
     return models

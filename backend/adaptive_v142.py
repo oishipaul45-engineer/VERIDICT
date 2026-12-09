@@ -1,24 +1,14 @@
 ﻿import json
 from pathlib import Path
 
-import numpy as np
 import joblib
-
-from sklearn.linear_model import LogisticRegression
+import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import (
-    brier_score_loss,
-    accuracy_score,
-    roc_auc_score,
-    log_loss
-)
 
-from backend.forecast_pro import (
-    universe,
-    dataset,
-    CACHE
-)
+from backend.forecast_pro import CACHE, dataset, universe
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -137,10 +127,7 @@ def fit_model(name, train, calibration):
     elif name == "Adaptive logistic 180D":
         weights = recency_weights(train, 180)
 
-    elif name == "Adaptive logistic 365D":
-        weights = recency_weights(train, 365)
-
-    elif name == "Adaptive boosting 365D":
+    elif name == "Adaptive logistic 365D" or name == "Adaptive boosting 365D":
         weights = recency_weights(train, 365)
 
     else:
@@ -316,8 +303,8 @@ def evaluate(rows):
         if min(map(len, [train,cal,val,test])) < 100:
             continue
 
-        xt, yt = xy(train)
-        xc, yc = xy(cal)
+        _xt, yt = xy(train)
+        _xc, yc = xy(cal)
         xv, yv = xy(val)
         xs, ys = xy(test)
 

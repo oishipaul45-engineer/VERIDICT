@@ -1,21 +1,15 @@
-﻿import json
+﻿import datetime as dt
+import json
 import sqlite3
-import datetime as dt
 from pathlib import Path
 
-import numpy as np
 import joblib
-
+import numpy as np
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.metrics import (
-    brier_score_loss,
-    accuracy_score,
-    roc_auc_score,
-    log_loss
-)
 
 from backend.market import DB
 
@@ -35,7 +29,7 @@ def read_prices():
 
         for symbol,ts,price in rows:
             day=dt.datetime.fromtimestamp(
-                ts,dt.timezone.utc
+                ts,dt.UTC
             ).date().isoformat()
 
             data.setdefault(symbol,{})[day]=float(price)

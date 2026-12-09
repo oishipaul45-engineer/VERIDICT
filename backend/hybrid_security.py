@@ -1,13 +1,12 @@
-﻿import json
+﻿import hashlib
+import json
 import re
-import hashlib
-from pathlib import Path
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
+from backend.ai_tribunal import MODEL, generate
 from backend.sentinel_v13 import inspect_event
-from backend.ai_tribunal import generate, MODEL
 
 router = APIRouter(prefix="/api/hybrid-security")
 
@@ -31,7 +30,7 @@ def rules(text):
     flags=set(base["flags"])
 
     for name,pattern in INDIRECT.items():
-        if re.search(pattern,text,re.I|re.S):
+        if re.search(pattern,text,re.IGNORECASE|re.DOTALL):
             flags.add(name)
 
     return sorted(flags)
@@ -75,7 +74,7 @@ If ambiguous, classify as uncertain.
 
         raw=re.sub(
             r"^```(?:json)?\s*|\s*```$",
-            "",raw.strip(),flags=re.I
+            "",raw.strip(),flags=re.IGNORECASE
         )
 
         result=json.loads(raw)

@@ -3,18 +3,18 @@ import math
 import os
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from backend.market import DB, GROUPS  # noqa: E402
+from backend.market import DB, GROUPS
 
 
 def seed():
     DB.parent.mkdir(parents=True, exist_ok=True)
     symbols = [symbol + ".NS" for group in GROUPS.values() for symbol in group] + ["^NSEI"]
-    start = int(datetime(2025, 1, 1, tzinfo=timezone.utc).timestamp())
+    start = int(datetime(2025, 1, 1, tzinfo=UTC).timestamp())
     with sqlite3.connect(DB) as conn:
         conn.execute("CREATE TABLE prices(symbol TEXT, ts INTEGER, close REAL, adjusted REAL, volume INTEGER, PRIMARY KEY(symbol, ts))")
         conn.execute("CREATE TABLE sources(symbol TEXT PRIMARY KEY, sector TEXT, url TEXT, fetched_at TEXT)")
@@ -37,7 +37,16 @@ if __name__ == "__main__":
             from render_app import app
         else:
             from backend.main import app
-        from backend import evidence, evidence_v162, history_v2, official_v16, security_v20, shocklab_v17, studio, tribunal_v11
+        from backend import (
+            evidence,
+            evidence_v162,
+            history_v2,
+            official_v16,
+            security_v20,
+            shocklab_v17,
+            studio,
+            tribunal_v11,
+        )
 
         fixture_dir = DB.parent
         history_v2.CACHE = fixture_dir / "history-cache"

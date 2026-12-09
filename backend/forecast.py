@@ -1,11 +1,15 @@
-﻿import sqlite3, json, datetime as dt
-from pathlib import Path
+﻿import datetime as dt
+import json
+import sqlite3
+
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
 from sklearn.metrics import brier_score_loss
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
 from .market import DB
+
 H=20
 
 def run():
@@ -15,7 +19,7 @@ def run():
         for s,t,c,a in db.execute('SELECT symbol,ts,close,adjusted FROM prices ORDER BY ts'):
             p=a if a is not None and a>0 else c
             if p>0 and np.isfinite(p):
-                series.setdefault(s,{})[dt.datetime.fromtimestamp(t,dt.timezone.utc).date().isoformat()]=p
+                series.setdefault(s,{})[dt.datetime.fromtimestamp(t,dt.UTC).date().isoformat()]=p
     benchmark=series['^NSEI']; rows=[]; latest=[]
     for s,prices in series.items():
         if s=='^NSEI': continue
@@ -34,8 +38,8 @@ def run():
     Xt,yt=xy(test); probs=predict(Xt); base=float(np.mean(y)); forecasts=[]
     for s,d,x in latest:
         prob=float(predict([x])[0]); sector,url,stamp=sources[s]
-        forecasts.append(dict(symbol=s,sector=sector,as_of=d,horizon_sessions=H,probability_outperform=prob,direction='outperform' if prob>=.5 else 'underperform',source=url,benchmark_source=sources['^NSEI'][1],fetched_at=stamp,relative_return_20d=float(np.expm1(x[1]))))
-    return dict(model='Pooled logistic regression + chronological sigmoid calibration',target='20-session relative adjusted-price return vs Nifty 50',train_rows=len(train),calibration_rows=len(cal),test_rows=len(test),calibration_start=cut1,test_start=cut2,brier=float(brier_score_loss(yt,probs)),baseline_brier=float(np.mean((yt-base)**2)),accuracy=float(np.mean((probs>=.5)==yt)),limitations='Overlapping outcomes; selected current universe; historical adjusted data may be revised; price-only model, not investment advice.',forecasts=sorted(forecasts,key=lambda r:r['symbol']))
+        forecasts.append({'symbol': s,'sector': sector,'as_of': d,'horizon_sessions': H,'probability_outperform': prob,'direction': 'outperform' if prob>=.5 else 'underperform','source': url,'benchmark_source': sources['^NSEI'][1],'fetched_at': stamp,'relative_return_20d': float(np.expm1(x[1]))})
+    return {'model': 'Pooled logistic regression + chronological sigmoid calibration','target': '20-session relative adjusted-price return vs Nifty 50','train_rows': len(train),'calibration_rows': len(cal),'test_rows': len(test),'calibration_start': cut1,'test_start': cut2,'brier': float(brier_score_loss(yt,probs)),'baseline_brier': float(np.mean((yt-base)**2)),'accuracy': float(np.mean((probs>=.5)==yt)),'limitations': 'Overlapping outcomes; selected current universe; historical adjusted data may be revised; price-only model, not investment advice.','forecasts': sorted(forecasts,key=lambda r:r['symbol'])}
 
 if __name__=='__main__':
     result=run(); path=DB.parent/'forecasts.json'; path.write_text(json.dumps(result,indent=2),encoding='utf-8'); print(json.dumps({k:v for k,v in result.items() if k!='forecasts'},indent=2)); print('FORECASTS:',len(result['forecasts']))

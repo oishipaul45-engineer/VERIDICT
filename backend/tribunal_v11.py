@@ -1,22 +1,21 @@
-import json
-import re
-import hashlib
 import datetime as dt
+import hashlib
+import json
+import logging
+import re
 import time
 import xml.etree.ElementTree as ET
-
-from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
 
 import httpx
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+from backend.ai_tribunal import MODEL, generate
 from backend.market import UNIVERSE, snapshot
-from backend.ai_tribunal import generate, MODEL
-from backend.studio import RULES, connect
 from backend.security.sentinel import RULES as SECURITY_RULES
+from backend.studio import RULES, connect
 
 router = APIRouter(prefix="/api/tribunal-v11")
 
@@ -39,7 +38,7 @@ BANK_NAMES = {
 
 def timestamp():
     return dt.datetime.now(
-        dt.timezone.utc
+        dt.UTC
     ).isoformat()
 
 
@@ -74,7 +73,7 @@ def screen(text):
     for name, pattern in {
         **SECURITY_RULES, **RULES
     }.items():
-        if re.search(pattern,clean,re.I):
+        if re.search(pattern,clean,re.IGNORECASE):
             flags.append(name)
 
     return sorted(set(flags))
@@ -128,34 +127,32 @@ def news(symbol):
         with httpx.Client(
             timeout=20,
             follow_redirects=False
-        ) as client:
+        ) as client, client.stream(
+            "GET",
+            "https://news.google.com/rss/search",
+            params={
+                "q":query,
+                "hl":"en-IN",
+                "gl":"IN",
+                "ceid":"IN:en"
+            },
+            headers={
+                "User-Agent":"VERIDICT Research"
+            }
+        ) as response:
 
-            with client.stream(
-                "GET",
-                "https://news.google.com/rss/search",
-                params={
-                    "q":query,
-                    "hl":"en-IN",
-                    "gl":"IN",
-                    "ceid":"IN:en"
-                },
-                headers={
-                    "User-Agent":"VERIDICT Research"
-                }
-            ) as response:
+            response.raise_for_status()
 
-                response.raise_for_status()
+            chunks = []
+            size = 0
 
-                chunks = []
-                size = 0
+            for chunk in response.iter_bytes():
+                size += len(chunk)
 
-                for chunk in response.iter_bytes():
-                    size += len(chunk)
+                if size > 2_000_000:
+                    raise ValueError("Feed too large")
 
-                    if size > 2_000_000:
-                        raise ValueError("Feed too large")
-
-                    chunks.append(chunk)
+                chunks.append(chunk)
 
         root = ET.fromstring(b"".join(chunks))
 
@@ -292,8 +289,8 @@ def collect(symbol):
                 "status":"unverified_document"
             })
 
-    except Exception:
-        pass
+    except Exception as exc:
+        logging.getLogger(__name__).warning("Uploaded evidence unavailable for %s: %s", symbol, type(exc).__name__)
 
     return evidence,feed
 
@@ -327,20 +324,20 @@ def validate(raw,evidence):
 
         raw = re.sub(
             r"^```(?:json)?\s*|\s*```$",
-            "",raw,flags=re.I
+            "",raw,flags=re.IGNORECASE
         )
 
         parsed = json.loads(raw)
 
         if not isinstance(parsed,dict):
-            raise ValueError("Expected object")
+            raise TypeError("Expected object")
 
         claims = parsed.get("claims",[])
 
         if not isinstance(claims,list):
-            raise ValueError("Expected claims")
+            raise TypeError("Expected claims")
 
-    except Exception:
+    except (ValueError, TypeError, AttributeError):
         return {
             "status":"abstained",
             "claims":[],

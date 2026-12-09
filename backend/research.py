@@ -1,12 +1,11 @@
 import json
 import sqlite3
-import hashlib
-import numpy as np
+from datetime import UTC, datetime
 
-from datetime import datetime, timezone
-from scipy.optimize import minimize
+import numpy as np
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from scipy.optimize import minimize
 
 from backend.market import DB, ROOT, snapshot
 
@@ -51,7 +50,7 @@ def aligned(symbols):
 
 
 def date(ts):
-    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+    return datetime.fromtimestamp(ts, UTC).strftime("%Y-%m-%d")
 
 
 def forecast(symbol):
@@ -76,10 +75,9 @@ def company(symbol: str):
     row = market[symbol]
     dates, prices, returns = aligned([symbol, "^NSEI"])
 
-    beta = float(
-        np.cov(returns[:,0], returns[:,1])[0,1] /
-        np.var(returns[:,1], ddof=1)
-    )
+    market_variance = float(np.var(returns[:, 1], ddof=1))
+    beta = (float(np.cov(returns[:, 0], returns[:, 1])[0, 1] / market_variance)
+            if market_variance > 1e-12 else 0.0)
 
     relative = float(
         (prices[-1,0]/prices[-21,0] -
@@ -178,7 +176,7 @@ def portfolio(body: Portfolio):
     symbols = [r["symbol"] for r in rows]
     sectors = sorted({r["sector"] for r in rows})
 
-    dates, prices, returns = aligned(symbols)
+    _dates, _prices, returns = aligned(symbols)
 
     n = len(symbols)
     equity = 1-body.cash_fraction
@@ -265,7 +263,7 @@ def portfolio(body: Portfolio):
 
 @router.get("/replay/{symbol}")
 def replay(symbol: str):
-    dates, prices, returns = aligned([symbol,"^NSEI"])
+    dates, prices, _returns = aligned([symbol,"^NSEI"])
 
     normalized = prices/prices[0]
     drawdown = normalized/np.maximum.accumulate(normalized,axis=0)-1

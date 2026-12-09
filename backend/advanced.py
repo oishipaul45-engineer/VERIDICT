@@ -1,12 +1,9 @@
-﻿import re
-import json
-import math
-import unicodedata
 import datetime as dt
+import re
+import unicodedata
 import xml.etree.ElementTree as ET
-
-from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
 
 import httpx
 from fastapi import APIRouter, HTTPException
@@ -14,8 +11,8 @@ from pydantic import BaseModel, Field
 
 from backend.market import UNIVERSE
 from backend.research import company
-from backend.studio import RULES as STUDIO_RULES
 from backend.security.sentinel import RULES as SENTINEL_RULES
+from backend.studio import RULES as STUDIO_RULES
 
 router = APIRouter(prefix="/api/advanced")
 
@@ -101,7 +98,7 @@ def inspect_text(text):
     flags = []
 
     for name,pattern in rules.items():
-        if re.search(pattern,clean,re.I|re.S):
+        if re.search(pattern,clean,re.IGNORECASE|re.DOTALL):
             flags.append(name)
 
     if hidden:
@@ -142,30 +139,28 @@ def rss_search(query):
         timeout=15,
         follow_redirects=False,
         headers={"User-Agent":"Mozilla/5.0"}
-    ) as client:
+    ) as client, client.stream(
+        "GET",url,
+        params={
+            "q":query,
+            "hl":"en-IN",
+            "gl":"IN",
+            "ceid":"IN:en"
+        }
+    ) as response:
 
-        with client.stream(
-            "GET",url,
-            params={
-                "q":query,
-                "hl":"en-IN",
-                "gl":"IN",
-                "ceid":"IN:en"
-            }
-        ) as response:
+        response.raise_for_status()
 
-            response.raise_for_status()
+        chunks = []
+        total = 0
 
-            chunks = []
-            total = 0
+        for chunk in response.iter_bytes():
+            total += len(chunk)
 
-            for chunk in response.iter_bytes():
-                total += len(chunk)
+            if total>2_000_000:
+                raise ValueError("Feed too large")
 
-                if total>2_000_000:
-                    raise ValueError("Feed too large")
-
-                chunks.append(chunk)
+            chunks.append(chunk)
 
     root = ET.fromstring(b"".join(chunks))
     items = []
@@ -229,7 +224,7 @@ def news(symbol:str):
     def fetch(query):
         try:
             return rss_search(query),None
-        except Exception as exc:
+        except (httpx.HTTPError, ET.ParseError, ValueError, OSError) as exc:
             return [],type(exc).__name__
 
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -274,7 +269,7 @@ def news(symbol:str):
         "source":"Google News RSS",
         "status":"available" if items else "unavailable",
         "fetched_at":dt.datetime.now(
-            dt.timezone.utc
+            dt.UTC
         ).isoformat(),
         "forecast_changed":False,
         "limitations":(

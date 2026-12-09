@@ -1,9 +1,11 @@
-﻿import math
-import numpy as np
+import logging
+import math
+import sqlite3
 
-from scipy.optimize import minimize
+import numpy as np
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from scipy.optimize import minimize
 
 from backend.market import UNIVERSE
 from backend.research import history
@@ -64,8 +66,8 @@ def historical_matrix():
                 if float(v)>0 and math.isfinite(float(v))
             }
 
-        except Exception:
-            continue
+        except (HTTPException, OSError, ValueError, TypeError, sqlite3.Error) as exc:
+            logging.getLogger(__name__).warning("Skipping unavailable history for %s: %s", symbol, type(exc).__name__)
 
     if len(histories)<5:
         raise HTTPException(
@@ -114,13 +116,13 @@ def risk_scale(returns,limit):
 
 @router.post("/optimize")
 def optimize(body:Portfolio):
-    symbols,dates,R = historical_matrix()
+    symbols,_dates,R = historical_matrix()
 
     n = len(symbols)
 
-    sectors = sorted(set(
+    sectors = sorted({
         UNIVERSE[s] for s in symbols
-    ))
+    })
 
     sector_indices = {
         sector:np.array([

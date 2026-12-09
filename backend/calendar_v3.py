@@ -1,6 +1,7 @@
 ﻿import datetime as dt
 
 from fastapi import APIRouter, HTTPException
+
 from backend.history_v2 import long_history
 from backend.market import UNIVERSE
 
@@ -26,20 +27,20 @@ def records(symbol):
 
 @router.get("/available/{symbol}")
 def available(symbol:str):
-    stock,market,dates,ss,ms = records(symbol)
+    _, _, dates, _, _ = records(symbol)
 
     return {
         "start":dates[0],
         "end":dates[-1],
-        "years":sorted(set(d[:4] for d in dates)),
-        "months":sorted(set(d[:7] for d in dates)),
+        "years":sorted({d[:4] for d in dates}),
+        "months":sorted({d[:7] for d in dates}),
         "sessions":len(dates)
     }
 
 
 @router.get("/day/{symbol}")
 def day(symbol:str,date:dt.date):
-    stock,market,dates,ss,ms = records(symbol)
+    stock, market, dates, _, _ = records(symbol)
 
     requested = date.isoformat()
 

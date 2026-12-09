@@ -1,15 +1,19 @@
-import json
 import hmac
+import json
+import logging
 import os
 import re
 import threading
+from contextlib import asynccontextmanager
+
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
-from backend.competition import app
-from backend.studio import router as studio_router
-from backend.market import snapshot, refresh, ROOT
-from backend.core2 import router as core_router
+
 from backend import browser_auth
+from backend.competition import app
+from backend.core2 import router as core_router
+from backend.market import ROOT, refresh, snapshot
+from backend.studio import router as studio_router
 
 disabled = {
     "/health",
@@ -30,7 +34,6 @@ app.router.routes[:] = [
 app.title = "VERIDICT Live Research Studio"
 
 
-@app.on_event("startup")
 def bootstrap_market_on_render():
     """Populate ephemeral Render instances without delaying the HTTP server."""
     if not os.getenv("RENDER"):
@@ -41,11 +44,19 @@ def bootstrap_market_on_render():
             try:
                 refresh()
             except Exception:
-                import logging
-                logging.exception("Market refresh failed; will retry")
+                logging.getLogger(__name__).exception("Market refresh failed; will retry")
             threading.Event().wait(3600)
 
     threading.Thread(target=worker, name="market-bootstrap", daemon=True).start()
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    bootstrap_market_on_render()
+    yield
+
+
+app.router.lifespan_context = lifespan
 
 
 # Only these method/route pairs are public. Path parameters are single segments.
@@ -163,64 +174,82 @@ def research_status():
     }
 
 from backend.research import router as research_router
+
 app.include_router(research_router)
 
 from backend.intelligence import router as intelligence_router
+
 app.include_router(intelligence_router)
 
 from backend.evidence import router as evidence_router
+
 app.include_router(evidence_router)
 
 from backend.adversarial_v4 import router as adversarial_v4_router
+
 app.include_router(adversarial_v4_router)
 
 from backend.advanced import router as advanced_router
+
 app.include_router(advanced_router)
 
 from backend.history_v2 import router as history_v2_router
+
 app.include_router(history_v2_router)
 
 from backend.calendar_v3 import router as calendar_router
+
 app.include_router(calendar_router)
 
 
 from backend.risk_v8 import router as risk_v8_router
+
 app.include_router(risk_v8_router)
 
 
 from backend.tribunal_v11 import router as tribunal_v11_router
+
 app.include_router(tribunal_v11_router)
 
 
 from backend.sentinel_v13 import router as sentinel_v13_router
+
 app.include_router(sentinel_v13_router)
 
 from backend.hybrid_security import router as hybrid_security_router
+
 app.include_router(hybrid_security_router)
 
 from backend.accessibility_v15 import router as accessibility_v15_router
+
 app.include_router(accessibility_v15_router)
 
 # VERIDICT_OFFICIAL_V16
 from backend.official_v16 import router as official_v16_router
+
 app.include_router(official_v16_router)
 
 # VERIDICT_EVIDENCE_V162
 from backend.evidence_v162 import router as evidence_v162_router
+
 app.include_router(evidence_v162_router)
 
 # VERIDICT_SHOCKLAB_V17
 from backend.shocklab_v17 import router as shocklab_v17_router
+
 app.include_router(shocklab_v17_router)
 
 # VERIDICT_RISK_V18
 from backend.risk_v18 import router as risk_v18_router
+
 app.include_router(risk_v18_router)
 
 # VERIDICT_SECURITY_V20
 from backend.security_v20 import router as security_v20_router
+
 app.include_router(security_v20_router)
 
 # VERIDICT_FORECAST_V21
 from backend.forecast_v21 import router as forecast_v21_router
+
 app.include_router(forecast_v21_router)

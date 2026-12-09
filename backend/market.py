@@ -1,7 +1,11 @@
 import concurrent.futures as cf
 import datetime as dt
-import json, sqlite3, time, math, os
+import json
+import math
+import os
+import sqlite3
 from pathlib import Path
+
 import httpx
 import numpy as np
 
@@ -27,7 +31,7 @@ def fetch(symbol):
         a = adj[i] if i < len(adj) else None
         rows.append((symbol,t,c,a,q['volume'][i]))
     if not rows: raise ValueError('No usable prices')
-    return rows, str(r.url), dt.datetime.now(dt.timezone.utc).isoformat()
+    return rows, str(r.url), dt.datetime.now(dt.UTC).isoformat()
 
 def refresh():
     DB.parent.mkdir(parents=True, exist_ok=True)
@@ -57,7 +61,7 @@ def snapshot():
                 if len(rows)<2: continue
                 p=np.array([r[2] if r[2] is not None and r[2]>0 else r[1] for r in rows])
                 ret=np.diff(np.log(p))
-                out.append(dict(symbol=s,sector=sector,price=rows[-1][1],currency='INR' if s!='^NSEI' else 'index points',as_of=dt.datetime.fromtimestamp(rows[-1][0],dt.timezone.utc).isoformat(),fetched_at=stamp,source=url,records=len(rows),return_20d_pct=float((p[-1]/p[-21]-1)*100) if len(p)>20 else None,annualized_volatility_pct=float(np.std(ret[-60:])*np.sqrt(252)*100)))
+                out.append({'symbol': s,'sector': sector,'price': rows[-1][1],'currency': 'INR' if s!='^NSEI' else 'index points','as_of': dt.datetime.fromtimestamp(rows[-1][0],dt.UTC).isoformat(),'fetched_at': stamp,'source': url,'records': len(rows),'return_20d_pct': float((p[-1]/p[-21]-1)*100) if len(p)>20 else None,'annualized_volatility_pct': float(np.std(ret[-60:])*np.sqrt(252)*100)})
         except sqlite3.OperationalError as exc:
             if 'no such table' not in str(exc): raise
             return []
@@ -66,8 +70,12 @@ def snapshot():
 # VERIDICT_EXPANDED_UNIVERSE_V9
 UNIVERSE.update({'APOLLOTYRE.NS': 'Automobile', 'ASHOKLEY.NS': 'Automobile', 'BAJAJ-AUTO.NS': 'Automobile', 'BALKRISIND.NS': 'Automobile', 'BOSCHLTD.NS': 'Automobile', 'EICHERMOT.NS': 'Automobile', 'EXIDEIND.NS': 'Automobile', 'HEROMOTOCO.NS': 'Automobile', 'HYUNDAI.NS': 'Automobile', 'M&M.NS': 'Automobile', 'MARUTI.NS': 'Automobile', 'MOTHERSON.NS': 'Automobile', 'MRF.NS': 'Automobile', 'TVSMOTOR.NS': 'Automobile', 'AXISBANK.NS': 'Banking', 'BANDHANBNK.NS': 'Banking', 'BANKBARODA.NS': 'Banking', 'BANKINDIA.NS': 'Banking', 'CANBK.NS': 'Banking', 'CENTRALBK.NS': 'Banking', 'FEDERALBNK.NS': 'Banking', 'HDFCBANK.NS': 'Banking', 'ICICIBANK.NS': 'Banking', 'IDFCFIRSTB.NS': 'Banking', 'INDIANB.NS': 'Banking', 'INDUSINDBK.NS': 'Banking', 'IOB.NS': 'Banking', 'KARURVYSYA.NS': 'Banking', 'KOTAKBANK.NS': 'Banking', 'MAHABANK.NS': 'Banking', 'PNB.NS': 'Banking', 'PSB.NS': 'Banking', 'RBLBANK.NS': 'Banking', 'SBIN.NS': 'Banking', 'SOUTHBANK.NS': 'Banking', 'UCOBANK.NS': 'Banking', 'UNIONBANK.NS': 'Banking', 'YESBANK.NS': 'Banking', 'BRITANNIA.NS': 'Consumer', 'COLPAL.NS': 'Consumer', 'DABUR.NS': 'Consumer', 'EMAMILTD.NS': 'Consumer', 'GODREJCP.NS': 'Consumer', 'HINDUNILVR.NS': 'Consumer', 'ITC.NS': 'Consumer', 'MARICO.NS': 'Consumer', 'NESTLEIND.NS': 'Consumer', 'RADICO.NS': 'Consumer', 'TATACONSUM.NS': 'Consumer', 'VBL.NS': 'Consumer', 'AMBER.NS': 'Consumer durables', 'BLUESTARCO.NS': 'Consumer durables', 'CROMPTON.NS': 'Consumer durables', 'DIXON.NS': 'Consumer durables', 'HAVELLS.NS': 'Consumer durables', 'KAJARIACER.NS': 'Consumer durables', 'TITAN.NS': 'Consumer durables', 'VGUARD.NS': 'Consumer durables', 'VOLTAS.NS': 'Consumer durables', 'WHIRLPOOL.NS': 'Consumer durables', 'ADANIPOWER.NS': 'Energy', 'BPCL.NS': 'Energy', 'GAIL.NS': 'Energy', 'HINDPETRO.NS': 'Energy', 'IOC.NS': 'Energy', 'JSWENERGY.NS': 'Energy', 'NHPC.NS': 'Energy', 'NTPC.NS': 'Energy', 'ONGC.NS': 'Energy', 'POWERGRID.NS': 'Energy', 'RELIANCE.NS': 'Energy', 'TATAPOWER.NS': 'Energy', 'BAJAJFINSV.NS': 'Financial services', 'BAJFINANCE.NS': 'Financial services', 'CHOLAFIN.NS': 'Financial services', 'HDFCAMC.NS': 'Financial services', 'HDFCLIFE.NS': 'Financial services', 'JIOFIN.NS': 'Financial services', 'LICHSGFIN.NS': 'Financial services', 'LICI.NS': 'Financial services', 'MANAPPURAM.NS': 'Financial services', 'MUTHOOTFIN.NS': 'Financial services', 'PFC.NS': 'Financial services', 'RECLTD.NS': 'Financial services', 'SBILIFE.NS': 'Financial services', 'SHRIRAMFIN.NS': 'Financial services', 'ALKEM.NS': 'Healthcare', 'APOLLOHOSP.NS': 'Healthcare', 'AUROPHARMA.NS': 'Healthcare', 'BIOCON.NS': 'Healthcare', 'CIPLA.NS': 'Healthcare', 'DIVISLAB.NS': 'Healthcare', 'DRREDDY.NS': 'Healthcare', 'FORTIS.NS': 'Healthcare', 'GLENMARK.NS': 'Healthcare', 'LAURUSLABS.NS': 'Healthcare', 'LUPIN.NS': 'Healthcare', 'MAXHEALTH.NS': 'Healthcare', 'SUNPHARMA.NS': 'Healthcare', 'TORNTPHARM.NS': 'Healthcare', 'ZYDUSLIFE.NS': 'Healthcare', 'ADANIPORTS.NS': 'Infrastructure', 'GRINFRA.NS': 'Infrastructure', 'IRB.NS': 'Infrastructure', 'IRCON.NS': 'Infrastructure', 'KEC.NS': 'Infrastructure', 'KPIL.NS': 'Infrastructure', 'LT.NS': 'Infrastructure', 'NBCC.NS': 'Infrastructure', 'NCC.NS': 'Infrastructure', 'RITES.NS': 'Infrastructure', 'RVNL.NS': 'Infrastructure', 'COALINDIA.NS': 'Metals and mining', 'HINDALCO.NS': 'Metals and mining', 'HINDZINC.NS': 'Metals and mining', 'JINDALSTEL.NS': 'Metals and mining', 'JSWSTEEL.NS': 'Metals and mining', 'MOIL.NS': 'Metals and mining', 'NATIONALUM.NS': 'Metals and mining', 'NMDC.NS': 'Metals and mining', 'RATNAMANI.NS': 'Metals and mining', 'SAIL.NS': 'Metals and mining', 'TATASTEEL.NS': 'Metals and mining', 'VEDL.NS': 'Metals and mining', 'ANANTRAJ.NS': 'Real estate', 'BRIGADE.NS': 'Real estate', 'DLF.NS': 'Real estate', 'GODREJPROP.NS': 'Real estate', 'LODHA.NS': 'Real estate', 'OBEROIRLTY.NS': 'Real estate', 'PHOENIXLTD.NS': 'Real estate', 'PRESTIGE.NS': 'Real estate', 'SOBHA.NS': 'Real estate', 'SUNTECK.NS': 'Real estate', 'BSOFT.NS': 'Technology', 'COFORGE.NS': 'Technology', 'HCLTECH.NS': 'Technology', 'INFY.NS': 'Technology', 'KPITTECH.NS': 'Technology', 'LTTS.NS': 'Technology', 'MPHASIS.NS': 'Technology', 'OFSS.NS': 'Technology', 'PERSISTENT.NS': 'Technology', 'SONATSOFTW.NS': 'Technology', 'TATAELXSI.NS': 'Technology', 'TCS.NS': 'Technology', 'TECHM.NS': 'Technology', 'WIPRO.NS': 'Technology', 'BHARTIARTL.NS': 'Telecommunications', 'IDEA.NS': 'Telecommunications', 'INDUSTOWER.NS': 'Telecommunications', 'RAILTEL.NS': 'Telecommunications'})
 
-if __name__ == '__main__':
+def main():
     refresh()
     rows = snapshot()
     print(json.dumps(rows, indent=2))
     print('MARKET SNAPSHOT:', len(rows), 'symbols')
+
+
+if __name__ == '__main__':
+    main()

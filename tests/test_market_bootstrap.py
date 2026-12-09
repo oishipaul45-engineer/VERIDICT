@@ -1,8 +1,8 @@
-import runpy
 import sqlite3
 
 import httpx
 
+from backend import market
 from backend.market import UNIVERSE
 
 
@@ -28,7 +28,7 @@ def test_render_startup_schedules_background_refresh(monkeypatch):
 
 def test_cli_bootstraps_every_expanded_symbol_without_network(tmp_path, monkeypatch, capsys):
     database = tmp_path / "fresh-market.sqlite3"
-    monkeypatch.setenv("VERIDICT_MARKET_DB", str(database))
+    monkeypatch.setattr(market, "DB", database)
     requested = []
 
     class Response:
@@ -60,7 +60,7 @@ def test_cli_bootstraps_every_expanded_symbol_without_network(tmp_path, monkeypa
             return Response(url)
 
     monkeypatch.setattr(httpx, "Client", Client)
-    runpy.run_module("backend.market", run_name="__main__")
+    market.main()
     capsys.readouterr()
 
     assert len(UNIVERSE) == 153

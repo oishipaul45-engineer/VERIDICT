@@ -1,6 +1,16 @@
 from fastapi.testclient import TestClient
 
-from backend import main, market, research, core2, studio, official_v16, history_v2, tribunal_v11, shocklab_v17
+from backend import (
+    core2,
+    history_v2,
+    main,
+    market,
+    official_v16,
+    research,
+    shocklab_v17,
+    studio,
+    tribunal_v11,
+)
 
 
 def test_fresh_install_reports_unavailable_market_data(tmp_path, monkeypatch):

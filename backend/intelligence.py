@@ -4,10 +4,10 @@ import re
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from backend.ai_tribunal import MODEL, generate
+from backend.evidence import normalize, retrieve
 from backend.research import company
-from backend.evidence import retrieve, normalize
-from backend.ai_tribunal import generate, MODEL
-from backend.studio import connect, now, digest
+from backend.studio import connect, digest, now
 
 router = APIRouter(prefix="/api/intelligence")
 
@@ -24,12 +24,12 @@ def parse_finding(raw, allowed):
         result = json.loads(raw)
 
         if not isinstance(result, dict):
-            raise ValueError("Invalid response")
+            raise TypeError("Invalid response")
 
         claims = result.get("claims", [])
 
         if not isinstance(claims, list):
-            raise ValueError("Invalid claims")
+            raise TypeError("Invalid claims")
 
         accepted = []
         rejected = []
@@ -79,7 +79,7 @@ def parse_finding(raw, allowed):
             "status": "completed" if accepted else "abstained"
         }
 
-    except Exception:
+    except (ValueError, TypeError, AttributeError):
         return {
             "claims": [],
             "rejected_count": 1,

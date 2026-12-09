@@ -1,21 +1,21 @@
-﻿import json
 import hashlib
+import json
+import logging
 import re
 import sqlite3
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 import numpy as np
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from backend.evidence_v162 import collect_verified
+from backend.hybrid_security import inspect
 from backend.market import UNIVERSE
 from backend.research import history
-from backend.hybrid_security import inspect
 from backend.sentinel_v13 import forecast_snapshot
-from backend.evidence_v162 import collect_verified
 
 router = APIRouter(prefix="/api/shocklab-v17")
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,7 +144,7 @@ def sensitivity(stock, market):
 
 def date_label(value):
     return datetime.fromtimestamp(
-        int(value), timezone.utc
+        int(value), UTC
     ).strftime("%Y-%m-%d")
 
 
@@ -154,7 +154,9 @@ def scenario(stock, market, shock, horizon):
 
     beta = sensitivity(stock, market)
 
-    correlation = float(np.corrcoef(stock, market)[0, 1])
+    correlation = (float(np.corrcoef(stock, market)[0, 1])
+                   if np.std(stock) > 1e-12 and np.std(market) > 1e-12
+                   else 0.0)
 
     if not np.isfinite(correlation):
         correlation = 0.0
@@ -267,8 +269,8 @@ def sector_propagation(shock):
 
             groups.setdefault(sector, []).append(beta)
 
-        except Exception:
-            continue
+        except (HTTPException, OSError, ValueError, TypeError, sqlite3.Error) as exc:
+            logging.getLogger(__name__).warning("Skipping unavailable history for %s: %s", symbol, type(exc).__name__)
 
     output = []
 
@@ -324,7 +326,7 @@ def save_audit(result):
             "INSERT OR REPLACE INTO shock_audits VALUES (?, ?, ?)",
             (
                 audit_id,
-                datetime.now(timezone.utc).isoformat(),
+                datetime.now(UTC).isoformat(),
                 payload
             )
         )
@@ -353,7 +355,7 @@ def analyse(body: Shock):
         "forecast_after": original,
         "forecast_changed": False,
         "market_shock_pct": body.market_shock_pct,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "paper_only": True
     }
 

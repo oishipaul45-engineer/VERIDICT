@@ -1,23 +1,19 @@
-﻿import json
+﻿import datetime as dt
+import json
 import sqlite3
-import datetime as dt
-import numpy as np
-import joblib
 
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
+import joblib
+import numpy as np
 from sklearn.ensemble import (
-    RandomForestClassifier,
     ExtraTreesClassifier,
-    HistGradientBoostingClassifier
+    HistGradientBoostingClassifier,
+    RandomForestClassifier,
 )
-from sklearn.metrics import (
-    brier_score_loss,
-    log_loss,
-    roc_auc_score,
-    accuracy_score
-)
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
 from backend.market import DB
 
 H = 20
@@ -47,7 +43,7 @@ def dataset():
 
             if p and p>0 and np.isfinite(p):
                 day = dt.datetime.fromtimestamp(
-                    t,dt.timezone.utc
+                    t,dt.UTC
                 ).date().isoformat()
 
                 series.setdefault(s,{})[day] = p

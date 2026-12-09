@@ -1,8 +1,10 @@
-﻿import json
-import hashlib
-from datetime import datetime, timezone
+﻿import hashlib
+import json
+from datetime import UTC, datetime
+
 from fastapi import APIRouter, HTTPException
-from backend.market import snapshot, ROOT, UNIVERSE
+
+from backend.market import ROOT, UNIVERSE, snapshot
 
 router = APIRouter(prefix="/api/tribunal")
 
@@ -187,6 +189,6 @@ def tribunal(symbol: str):
         json.dumps(result, sort_keys=True).encode()
     ).hexdigest()[:16]
 
-    result["generated_at"] = datetime.now(timezone.utc).isoformat()
+    result["generated_at"] = datetime.now(UTC).isoformat()
 
     return result

@@ -12,7 +12,7 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(studio, "OFFICIAL", tmp_path / "official")
     studio.OFFICIAL.mkdir()
     monkeypatch.setattr(evidence, "STORE", tmp_path)
-    monkeypatch.setattr(tribunal_v11, "snapshot", lambda: [])
+    monkeypatch.setattr(tribunal_v11, "snapshot", list)
     monkeypatch.setattr(tribunal_v11, "news", lambda symbol: {
         "items": [], "quarantined": [], "status": "unavailable"})
     return tmp_path

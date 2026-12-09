@@ -1,5 +1,7 @@
 ﻿from pathlib import Path
+
 from fastapi.staticfiles import StaticFiles
+
 from backend.main import app
 
 ROOT = Path(__file__).resolve().parent

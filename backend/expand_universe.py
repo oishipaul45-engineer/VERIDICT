@@ -1,9 +1,9 @@
 ﻿import json
 import sqlite3
-from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 
-from backend.market import fetch, DB, UNIVERSE
+from backend.market import DB, UNIVERSE, fetch
 
 GROUPS = {
     "Banking": """

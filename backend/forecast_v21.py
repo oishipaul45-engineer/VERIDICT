@@ -1,17 +1,15 @@
 import json
 import math
-
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 import numpy as np
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from backend.market import UNIVERSE
+from backend.security_v20 import Event, inspect_event
 from backend.shocklab_v17 import aligned, scenario
-from backend.security_v20 import inspect_event, Event
 
 router = APIRouter(prefix="/api/forecast-v21")
 
@@ -28,7 +26,7 @@ def load_report():
 
 def date_label(value):
     return datetime.fromtimestamp(
-        int(value), timezone.utc
+        int(value), UTC
     ).strftime("%Y-%m-%d")
 
 
@@ -207,14 +205,15 @@ def explain(symbol: str):
             forecast_date = str(as_of)[:10]
 
         age = (
-            datetime.now(timezone.utc).date()
+            datetime.now(UTC).date()
             - datetime.fromisoformat(forecast_date).date()
         ).days
 
         stale = age > 7 or age < 0 or forecast_date < latest
 
-    except Exception:
-        pass
+    except (ValueError, TypeError, OverflowError, OSError):
+        # Invalid timestamps remain stale and do not become trusted data.
+        stale = True
 
     context = historical_context(stock, market)
 

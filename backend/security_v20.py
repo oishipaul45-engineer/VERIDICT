@@ -1,10 +1,9 @@
-import re
-import json
 import hashlib
+import json
+import re
 import sqlite3
 import unicodedata
-
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -12,9 +11,9 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
 
-from backend.market import UNIVERSE
-from backend.hybrid_security import inspect
 from backend.evidence_v162 import collect_verified
+from backend.hybrid_security import inspect
+from backend.market import UNIVERSE
 from backend.official_v16 import STORE
 
 router = APIRouter(prefix="/api/security-v20")
@@ -105,7 +104,7 @@ def deterministic(text):
 
     for name, pattern in RULES.items():
 
-        if re.search(pattern, clean, re.I):
+        if re.search(pattern, clean, re.IGNORECASE):
             flags.append(name)
 
     return sorted(set(flags))
@@ -160,7 +159,7 @@ def audit(payload):
     )
 
     payload["timestamp"] = datetime.now(
-        timezone.utc
+        UTC
     ).isoformat()
 
     raw = json.dumps(

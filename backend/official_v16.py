@@ -1,10 +1,10 @@
-﻿import hashlib
+import hashlib
 import io
 import json
 import re
 import sqlite3
 import unicodedata
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -14,8 +14,8 @@ from pydantic import BaseModel, Field
 from pypdf import PdfReader
 from rank_bm25 import BM25Okapi
 
-from backend.market import UNIVERSE
 from backend.hybrid_security import inspect
+from backend.market import UNIVERSE
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "data" / "official_evidence"
@@ -57,7 +57,7 @@ KEYWORDS = {
 }
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 def normalize(text):
     return " ".join(
@@ -118,22 +118,21 @@ def fetch_pdf(url):
             "User-Agent": "VERIDICT Educational Research/1.0",
             "Accept": "application/pdf"
         }
-    ) as client:
-        with client.stream("GET",url) as response:
+    ) as client, client.stream("GET",url) as response:
 
-            if response.status_code != 200:
-                raise RuntimeError(
-                    "Official source returned HTTP "
-                    + str(response.status_code)
-                )
+        if response.status_code != 200:
+            raise RuntimeError(
+                "Official source returned HTTP "
+                + str(response.status_code)
+            )
 
-            raw = bytearray()
+        raw = bytearray()
 
-            for chunk in response.iter_bytes():
-                raw.extend(chunk)
+        for chunk in response.iter_bytes():
+            raw.extend(chunk)
 
-                if len(raw) > MAX_BYTES:
-                    raise RuntimeError("Document exceeds 20 MB")
+            if len(raw) > MAX_BYTES:
+                raise RuntimeError("Document exceeds 20 MB")
 
     if not raw.startswith(b"%PDF-"):
         raise RuntimeError("Source did not return a PDF")
@@ -143,7 +142,7 @@ def fetch_pdf(url):
 def topics(text):
     return [
         name for name,pattern in KEYWORDS.items()
-        if re.search(pattern,text,re.I)
+        if re.search(pattern,text,re.IGNORECASE)
     ]
 
 def chunks(text,size=1400,overlap=200):
@@ -194,7 +193,7 @@ def import_document(body: ImportRequest):
 
     try:
         raw,publisher = fetch_pdf(body.url)
-    except Exception as exc:
+    except (httpx.HTTPError, ValueError, RuntimeError, OSError) as exc:
         raise HTTPException(422,str(exc))
 
     sha = hashlib.sha256(raw).hexdigest()
@@ -459,7 +458,7 @@ def self_test():
         try:
             validate_url(url)
             actual = True
-        except Exception:
+        except (ValueError, TypeError):
             actual = False
 
         results.append({

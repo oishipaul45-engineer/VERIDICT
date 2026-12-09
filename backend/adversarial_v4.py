@@ -1,4 +1,5 @@
 ﻿import json
+import logging
 import re
 import unicodedata
 from pathlib import Path
@@ -6,10 +7,12 @@ from pathlib import Path
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
+from backend import market
+from backend.ai_tribunal import MODEL, generate
 from backend.research import company
-from backend.ai_tribunal import generate, MODEL
-from backend.studio import connect, now, digest
-from backend.market import DB
+from backend.studio import connect, digest, now
+
+DB = market.DB  # Compatibility export for integrations that patch this module.
 
 router = APIRouter(prefix="/api/v4")
 
@@ -50,7 +53,7 @@ def validate(raw,evidence):
         claims = obj["claims"]
 
         if not isinstance(claims,list):
-            raise ValueError("Invalid claims")
+            raise TypeError("Invalid claims")
 
         for claim in claims[:3]:
             if not isinstance(claim,dict):
@@ -101,7 +104,7 @@ def validate(raw,evidence):
             "status":"completed" if accepted else "abstained"
         }
 
-    except Exception:
+    except (ValueError, TypeError, KeyError, AttributeError):
         return {
             "claims":[],
             "rejected_count":1,
@@ -196,8 +199,8 @@ def collect_evidence(symbol):
 
         document_status = "retrieved_unverified"
 
-    except Exception:
-        pass
+    except Exception as exc:
+        logging.getLogger(__name__).warning("Uploaded evidence unavailable for %s: %s", symbol, type(exc).__name__)
 
     return research,evidence,document_status
 

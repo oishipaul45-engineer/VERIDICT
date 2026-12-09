@@ -1,6 +1,6 @@
 import json
 import sqlite3
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 import pytest
@@ -47,12 +47,12 @@ def test_missing_forecast_abstains(monkeypatch):
 
 
 def test_forecast_explanation_marks_old_prediction_stale(monkeypatch):
-    as_of = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
+    as_of = (datetime.now(UTC) - timedelta(days=30)).strftime("%Y-%m-%d")
     monkeypatch.setattr(forecast_v21, "load_report", lambda: {
         "forecasts": [{"symbol": "HDFCBANK.NS", "probability_outperform": 0.7,
                        "as_of": as_of, "horizon_sessions": 20}],
         "brier": 0.2, "baseline_brier": 0.25})
-    dates = [int(datetime.now(timezone.utc).timestamp())]
+    dates = [int(datetime.now(UTC).timestamp())]
     stock = np.linspace(-0.02, 0.02, 240)
     market = np.linspace(-0.01, 0.01, 240)
     monkeypatch.setattr(forecast_v21, "aligned", lambda symbol: (dates, stock, market))

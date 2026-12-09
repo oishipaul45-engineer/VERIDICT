@@ -1,11 +1,11 @@
-import json
-import math
 import datetime as dt
+import json
+import logging
+import math
 from pathlib import Path
 
 import httpx
 import numpy as np
-
 from fastapi import APIRouter, HTTPException, Query
 
 from backend.market import UNIVERSE
@@ -30,7 +30,7 @@ PERIODS = {
 def date_string(value):
     if isinstance(value,(int,float)):
         return dt.datetime.fromtimestamp(
-            value,dt.timezone.utc
+            value,dt.UTC
         ).date().isoformat()
 
     return dt.date.fromisoformat(
@@ -157,8 +157,8 @@ def long_history(symbol):
                 if len(data)>=60:
                     return data,"V3 historical cache"
 
-            except Exception:
-                continue
+            except (OSError, ValueError, TypeError) as exc:
+                logging.getLogger(__name__).warning("Ignoring invalid history cache %s: %s", path.name, type(exc).__name__)
 
     try:
         return fetch_long_history(symbol),"Yahoo Finance"
@@ -173,8 +173,8 @@ def long_history(symbol):
             if recent:
                 return recent,"Recent database fallback"
 
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, HTTPException) as exc:
+            logging.getLogger(__name__).warning("Recent history fallback unavailable for %s: %s", symbol, type(exc).__name__)
 
     raise HTTPException(
         503,"Historical data unavailable for "+symbol

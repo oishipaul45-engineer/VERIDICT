@@ -1,20 +1,20 @@
-﻿import re
-import json
-import base64
-import unicodedata
+﻿import base64
 import hashlib
 import io
-
+import json
+import re
+import unicodedata
 from pathlib import Path
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from pypdf import PdfReader
+from rank_bm25 import BM25Okapi
 
-from backend.studio import connect, now, digest, extract, RULES
-from backend.security.sentinel import RULES as SECURITY_RULES
 from backend.market import UNIVERSE
 from backend.research import company
-from rank_bm25 import BM25Okapi
-from pypdf import PdfReader
+from backend.security.sentinel import RULES as SECURITY_RULES
+from backend.studio import RULES, connect, digest, extract, now
 
 router = APIRouter(prefix="/api/evidence")
 
@@ -74,7 +74,7 @@ def security_flags(text):
     flags = [
         name for name, pattern in
         {**SECURITY_RULES, **RULES}.items()
-        if re.search(pattern, clean, re.I)
+        if re.search(pattern, clean, re.IGNORECASE)
     ]
 
     if hidden:
@@ -142,7 +142,7 @@ def inspect_document(body: Document):
         raise HTTPException(413, "Inspection is limited to 1 MB")
     try:
         raw = base64.b64decode(body.content_base64, validate=True)
-    except Exception:
+    except (ValueError, TypeError):
         raise HTTPException(400, "Invalid file encoding")
     if not raw or len(raw) > 1024 * 1024:
         raise HTTPException(413, "Inspection is limited to 1 MB")
@@ -172,7 +172,7 @@ def upload(body: Document):
             body.content_base64,
             validate=True
         )
-    except Exception:
+    except (ValueError, TypeError):
         raise HTTPException(400, "Invalid file encoding")
 
     if not raw or len(raw) > 20*1024*1024:

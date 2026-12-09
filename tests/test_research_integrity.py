@@ -2,15 +2,14 @@
 
 import numpy as np
 import pytest
-
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from reportlab.pdfgen import canvas
 
-from backend import security_v20 as security
-from backend import forecast_v21 as forecast
 from backend import evidence_v162 as evidence
+from backend import forecast_v21 as forecast
 from backend import official_v16 as official
+from backend import security_v20 as security
 
 
 @pytest.mark.parametrize("text,expected", [

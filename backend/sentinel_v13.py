@@ -1,16 +1,16 @@
-import re
-import json
-import hashlib
-import unicodedata
 import datetime as dt
+import hashlib
+import json
+import re
+import unicodedata
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from backend.market import UNIVERSE
-from backend.tribunal_v11 import screen
 from backend.studio import connect
+from backend.tribunal_v11 import screen
 
 router = APIRouter(prefix="/api/sentinel-v13")
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,7 +37,7 @@ PATTERNS = {
 }
 
 def now():
-    return dt.datetime.now(dt.timezone.utc).isoformat()
+    return dt.datetime.now(dt.UTC).isoformat()
 
 def inspect_event(text):
     normalized = unicodedata.normalize("NFKC",text)
@@ -60,7 +60,7 @@ def inspect_event(text):
         flags.add("hidden_format_characters")
 
     for name,pattern in PATTERNS.items():
-        if re.search(pattern,clean,re.I):
+        if re.search(pattern,clean,re.IGNORECASE):
             flags.add(name)
 
     return {

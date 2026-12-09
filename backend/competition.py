@@ -1,7 +1,7 @@
 ﻿import hashlib
 import json
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -112,7 +112,7 @@ def inject(item: FeedItem):
             "text": item.text,
             "inspection": result,
             "verified": False,
-            "timestamp": datetime.now(timezone.utc).isoformat()
+            "timestamp": datetime.now(UTC).isoformat()
         }
         feed.append(record)
         return record

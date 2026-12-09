@@ -1,23 +1,17 @@
-﻿import json
+﻿import bisect
 import csv
-import bisect
 import datetime as dt
-from pathlib import Path
+import json
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-import numpy as np
 import httpx
 import joblib
-
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
+import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.metrics import (
-    brier_score_loss,
-    accuracy_score,
-    roc_auc_score,
-    log_loss
-)
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
+from sklearn.preprocessing import StandardScaler
 
 from backend.adaptive_v142 import load_cached
 from backend.forecast_pro import dataset
@@ -74,7 +68,7 @@ def download_macro(item):
                     continue
 
                 date = dt.datetime.fromtimestamp(
-                    ts, dt.timezone.utc
+                    ts, dt.UTC
                 ).date().isoformat()
 
                 rows.append([date, float(price)])
@@ -155,7 +149,7 @@ def fundamentals():
         for row in csv.DictReader(f):
             try:
                 published = dt.datetime.fromisoformat(
-                    row["published_at"].replace("Z", "+00:00")
+                    row["published_at"]
                 ).date()
 
                 period = dt.date.fromisoformat(
@@ -290,7 +284,7 @@ def fundamental_features(records, symbol, day):
     if not eligible:
         return None
 
-    date, values, source = eligible[-1]
+    date, values, _source = eligible[-1]
 
     age = (
         dt.date.fromisoformat(day)
@@ -307,7 +301,7 @@ def fundamental_features(records, symbol, day):
 
 def prepare():
     sectors, stocks = load_cached()
-    rows, latest = dataset(sectors, stocks)
+    rows, _latest = dataset(sectors, stocks)
 
     macro = macro_data()
     prepared = prepare_macro(macro)

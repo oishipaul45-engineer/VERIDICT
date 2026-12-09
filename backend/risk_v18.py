@@ -1,11 +1,11 @@
-﻿from datetime import datetime, timezone
+import logging
+import sqlite3
+from datetime import UTC, datetime
 
 import numpy as np
-
-from scipy.optimize import minimize
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from scipy.optimize import minimize
 
 from backend.market import UNIVERSE
 from backend.research import history
@@ -25,7 +25,7 @@ class Settings(BaseModel):
 
 def label(ts):
     return datetime.fromtimestamp(
-        int(ts), timezone.utc
+        int(ts), UTC
     ).strftime("%Y-%m-%d")
 
 
@@ -74,8 +74,8 @@ def load_data():
             symbols.append(symbol)
             sectors.append(sector)
 
-        except Exception:
-            continue
+        except (HTTPException, OSError, ValueError, TypeError, sqlite3.Error) as exc:
+            logging.getLogger(__name__).warning("Skipping unavailable history for %s: %s", symbol, type(exc).__name__)
 
     if len(symbols) < 10:
         raise ValueError("Insufficient complete company histories")
