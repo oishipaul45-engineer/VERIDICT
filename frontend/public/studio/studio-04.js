@@ -1,0 +1,1 @@
+const originalToggleCinematic=toggle;toggle=function(v){originalToggleCinematic(v);if(v)document.documentElement.style.setProperty('--header-height',document.querySelector('header').offsetHeight+'px')};
