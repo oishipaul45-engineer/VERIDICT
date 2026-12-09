@@ -1,0 +1,13 @@
+*.py linguist-detectable=true
+*.js linguist-detectable=true
+*.ts linguist-detectable=true
+*.tsx linguist-detectable=true
+*.css linguist-detectable=true
+*.html linguist-detectable=true
+
+backend/** linguist-vendored=false
+frontend/src/** linguist-vendored=false
+frontend/public/studio/** linguist-vendored=false
+
+*.json linguist-generated=true
+*.svg linguist-generated=true
