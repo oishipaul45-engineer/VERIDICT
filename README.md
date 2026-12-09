@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/veridict-logo.png" alt="VERIDICT — Market Intelligence" width="420" />
+<img src="docs/assets/veridict-logo.png" alt="VERIDICT — Market Intelligence" width="100%" />
 
 # VERIDICT · Studio Edition
 
@@ -238,6 +238,7 @@ VERIDICT/
 ├── data/                      # Runtime caches and forecast artefacts
 ├── outputs/                   # Local reports and audit artefacts
 ├── docs/assets/veridict-logo.png
+├── docs/assets/veridict-banner.svg
 ├── render_app.py
 ├── requirements.txt
 └── README.md
