@@ -1,0 +1,89 @@
+{
+  "companies": 152,
+  "labeled_examples": 53960,
+  "features": 36,
+  "horizon_sessions": 20,
+  "folds": [
+    {
+      "fold": 1,
+      "winner": "Histogram gradient boosting",
+      "train_rows": 15808,
+      "calibration_rows": 2280,
+      "validation_rows": 2432,
+      "test_rows": 5168,
+      "test_start": "2026-03-17",
+      "test_end": "2026-06-08",
+      "validation_brier": 0.2425059374082057,
+      "test": {
+        "brier": 0.2306940518311749,
+        "accuracy": 0.6193885448916409,
+        "auc": 0.615095975186961,
+        "log_loss": 0.6533556513320116
+      },
+      "baseline": {
+        "brier": 0.2522580745078113,
+        "accuracy": 0.38061145510835914,
+        "auc": 0.5,
+        "log_loss": 0.6976638385224284
+      }
+    },
+    {
+      "fold": 2,
+      "winner": "Histogram gradient boosting",
+      "train_rows": 23864,
+      "calibration_rows": 2432,
+      "validation_rows": 2280,
+      "test_rows": 5168,
+      "test_start": "2026-06-08",
+      "test_end": "2026-08-21",
+      "validation_brier": 0.24402046866424593,
+      "test": {
+        "brier": 0.25698275907880286,
+        "accuracy": 0.48993808049535603,
+        "auc": 0.4828531382851745,
+        "log_loss": 0.7075160183991871
+      },
+      "baseline": {
+        "brier": 0.24985711686357046,
+        "accuracy": 0.5121904024767802,
+        "auc": 0.5,
+        "log_loss": 0.6928613935564693
+      }
+    },
+    {
+      "fold": 3,
+      "winner": "Histogram gradient boosting",
+      "train_rows": 31920,
+      "calibration_rows": 2432,
+      "validation_rows": 2280,
+      "test_rows": 5168,
+      "test_start": "2026-08-21",
+      "test_end": "2026-11-09",
+      "validation_brier": 0.2504284633496817,
+      "test": {
+        "brier": 0.2524904054224196,
+        "accuracy": 0.43363003095975233,
+        "auc": 0.4508148612391752,
+        "log_loss": 0.698134825201677
+      },
+      "baseline": {
+        "brier": 0.2538400238327095,
+        "accuracy": 0.3602941176470588,
+        "auc": 0.5,
+        "log_loss": 0.7008290329954007
+      }
+    }
+  ],
+  "mean_brier": 0.24672240544413246,
+  "baseline_brier": 0.25198507173469703,
+  "brier_skill": 0.020884833590877894,
+  "beats_baseline": true,
+  "production_model_changed": false,
+  "limitations": [
+    "Current-universe survivorship bias.",
+    "Historical daily price data only.",
+    "Overlapping forecast outcomes.",
+    "No independent external validation.",
+    "Experimental model not deployed."
+  ]
+}

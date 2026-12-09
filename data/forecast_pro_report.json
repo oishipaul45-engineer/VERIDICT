@@ -1,0 +1,152 @@
+{
+  "version": "Forecasting Pro V14.1",
+  "companies": 152,
+  "labeled_examples": 65846,
+  "features": 64,
+  "first_observation": "2017-09-28",
+  "last_observation": "2026-11-09",
+  "horizon_sessions": 20,
+  "folds": [
+    {
+      "fold": 1,
+      "winner": "Logistic Regression",
+      "members": [
+        "Logistic Regression"
+      ],
+      "train_rows": 27269,
+      "calibration_rows": 5604,
+      "validation_rows": 5674,
+      "test_rows": 8864,
+      "test_start": "2023-06-12",
+      "test_end": "2024-09-23",
+      "validation_leaderboard": {
+        "Logistic Regression": 0.2511933743953705,
+        "Histogram Gradient Boosting": 0.25149324865864553,
+        "Extra Trees": 0.2517735329966117,
+        "Random Forest": 0.25190632631162885,
+        "Top-two ensemble": 0.2513361377527986,
+        "Constant baseline": 0.2522473028318234,
+        "Recent prevalence": 0.2512095441045037
+      },
+      "test": {
+        "brier": 0.2520799934864044,
+        "accuracy": 0.4368231046931408,
+        "auc": 0.4855096925742345,
+        "log_loss": 0.6973084211349487
+      },
+      "baseline": {
+        "brier": 0.25366642691675984,
+        "accuracy": 0.4368231046931408,
+        "auc": 0.5,
+        "log_loss": 0.7004862992065305
+      },
+      "recent_baseline": {
+        "brier": 0.2520629671797198,
+        "accuracy": 0.4368231046931408,
+        "auc": 0.5,
+        "log_loss": 0.6972743545463116
+      },
+      "confidence_threshold": 0.5,
+      "selective_coverage": 1.0,
+      "selective_accuracy": 0.4368231046931408
+    },
+    {
+      "fold": 2,
+      "winner": "Histogram Gradient Boosting",
+      "members": [
+        "Histogram Gradient Boosting"
+      ],
+      "train_rows": 36586,
+      "calibration_rows": 5695,
+      "validation_rows": 5710,
+      "test_rows": 5876,
+      "test_start": "2024-09-23",
+      "test_end": "2025-07-29",
+      "validation_leaderboard": {
+        "Logistic Regression": 0.2520151734352112,
+        "Histogram Gradient Boosting": 0.2513723168852591,
+        "Extra Trees": 0.2517646110738427,
+        "Random Forest": 0.2515341744894912,
+        "Top-two ensemble": 0.251416708412497,
+        "Constant baseline": 0.2516306233549229,
+        "Recent prevalence": 0.2514847039404284
+      },
+      "test": {
+        "brier": 0.26115644857694814,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.5148776240014862,
+        "log_loss": 0.7157496338250688
+      },
+      "baseline": {
+        "brier": 0.24946644098128656,
+        "accuracy": 0.5234853641933288,
+        "auc": 0.5,
+        "log_loss": 0.6920797182426185
+      },
+      "recent_baseline": {
+        "brier": 0.26085554592819743,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.5,
+        "log_loss": 0.7151283617081235
+      },
+      "confidence_threshold": 0.58,
+      "selective_coverage": 0.9196732471068755,
+      "selective_accuracy": 0.47520355292376015
+    },
+    {
+      "fold": 3,
+      "winner": "Constant baseline",
+      "members": [],
+      "train_rows": 42877,
+      "calibration_rows": 5710,
+      "validation_rows": 5742,
+      "test_rows": 9101,
+      "test_start": "2025-07-29",
+      "test_end": "2026-11-09",
+      "validation_leaderboard": {
+        "Logistic Regression": 0.25370198488235474,
+        "Histogram Gradient Boosting": 0.2530797847063068,
+        "Extra Trees": 0.25108973196108786,
+        "Random Forest": 0.2515270019132662,
+        "Top-two ensemble": 0.25109543923587,
+        "Constant baseline": 0.24982204381879047,
+        "Recent prevalence": 0.2526923310458299
+      },
+      "test": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "baseline": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "recent_baseline": {
+        "brier": 0.25144317495018614,
+        "accuracy": 0.49434128117789256,
+        "auc": 0.5,
+        "log_loss": 0.6960392077823281
+      },
+      "confidence_threshold": 0.5,
+      "selective_coverage": 1.0,
+      "selective_accuracy": 0.5056587188221074
+    }
+  ],
+  "mean_brier": 0.2544024970512515,
+  "baseline_brier": 0.2510346389961495,
+  "brier_skill": -0.013415909726919084,
+  "mean_accuracy": 0.4729988197739732,
+  "mean_auc": 0.5001291055252403,
+  "beats_baseline": false,
+  "production_model_changed": false,
+  "limitations": [
+    "Current-universe survivorship bias.",
+    "Five-session sampling still permits overlapping outcomes.",
+    "Historical data availability varies by company.",
+    "Previously examined historical periods are not independent external validation.",
+    "Experimental model is not deployed."
+  ]
+}

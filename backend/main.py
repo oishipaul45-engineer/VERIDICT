@@ -1,4 +1,4 @@
-﻿import json
+import json
 from fastapi import HTTPException
 from backend.competition import app
 from backend.studio import router as studio_router
@@ -70,3 +70,38 @@ app.include_router(evidence_router)
 
 from backend.adversarial_v4 import router as adversarial_v4_router
 app.include_router(adversarial_v4_router)
+
+from backend.advanced import router as advanced_router
+app.include_router(advanced_router)
+
+from backend.history_v2 import router as history_v2_router
+app.include_router(history_v2_router)
+
+from backend.calendar_v3 import router as calendar_router
+app.include_router(calendar_router)
+
+
+from backend.risk_v8 import router as risk_v8_router
+app.include_router(risk_v8_router)
+
+
+from backend.tribunal_v11 import router as tribunal_v11_router
+app.include_router(tribunal_v11_router)
+
+
+from backend.sentinel_v13 import router as sentinel_v13_router
+app.include_router(sentinel_v13_router)
+
+from backend.hybrid_security import router as hybrid_security_router
+app.include_router(hybrid_security_router)
+
+from backend.accessibility_v15 import router as accessibility_v15_router
+app.include_router(accessibility_v15_router)
+
+# VERIDICT_OFFICIAL_V16
+from backend.official_v16 import router as official_v16_router
+app.include_router(official_v16_router)
+
+# VERIDICT_EVIDENCE_V162
+from backend.evidence_v162 import router as evidence_v162_router
+app.include_router(evidence_v162_router)

@@ -1,0 +1,203 @@
+{
+  "version": "V14.3 Macro Intelligence",
+  "companies": 152,
+  "labeled_examples": 65846,
+  "technical_features": 64,
+  "macro_features_total": 105,
+  "macro_sources": {
+    "oil": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F?range=10y&interval=1d",
+    "gold": "https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=10y&interval=1d",
+    "usd_inr": "https://query1.finance.yahoo.com/v8/finance/chart/INR=X?range=10y&interval=1d",
+    "sp500": "https://query1.finance.yahoo.com/v8/finance/chart/^GSPC?range=10y&interval=1d",
+    "vix": "https://query1.finance.yahoo.com/v8/finance/chart/^VIX?range=10y&interval=1d",
+    "us_yield": "https://query1.finance.yahoo.com/v8/finance/chart/^TNX?range=10y&interval=1d"
+  },
+  "fundamental_records_available": 0,
+  "fundamentals_used_in_training": false,
+  "technical_brier": 0.2551488108176952,
+  "macro_brier": 0.2543399930000305,
+  "baseline_brier": 0.24999034969680065,
+  "constant_brier": 0.2510346389961495,
+  "macro_accuracy": 0.4754688195002698,
+  "macro_auc": 0.5053473068519934,
+  "macro_skill": -0.01316692396355612,
+  "macro_improvement_over_technical": 0.0031699846653119312,
+  "macro_wins": 2,
+  "baseline_wins": 0,
+  "screening_passed": false,
+  "promotion_approved": false,
+  "production_model_changed": false,
+  "folds": [
+    {
+      "fold": 1,
+      "winner": "neutral",
+      "technical_winner": "technical_logistic",
+      "macro_winner": "macro_logistic",
+      "baseline_winner": "neutral",
+      "test_start": "2023-06-12",
+      "test_end": "2024-09-23",
+      "test_rows": 8864,
+      "validation_scores": {
+        "technical_logistic": 0.25145554542541504,
+        "technical_boosting": 0.25164436073996443,
+        "macro_logistic": 0.2510159909725189,
+        "macro_boosting": 0.252012377574898,
+        "technical_ensemble": 0.25147255989749406,
+        "macro_ensemble": 0.2514000603843591,
+        "constant": 0.2522473028318234,
+        "recent": 0.2512095441045037,
+        "neutral": 0.25
+      },
+      "technical_test": {
+        "brier": 0.2519327402114868,
+        "accuracy": 0.44584837545126355,
+        "auc": 0.5173610679980531,
+        "log_loss": 0.6970152854919434
+      },
+      "macro_test": {
+        "brier": 0.25199878215789795,
+        "accuracy": 0.45555054151624547,
+        "auc": 0.48354389233517425,
+        "log_loss": 0.6971482634544373
+      },
+      "baseline_test": {
+        "brier": 0.25,
+        "accuracy": 0.5631768953068592,
+        "auc": 0.5,
+        "log_loss": 0.6931471805599453
+      },
+      "constant_test": {
+        "brier": 0.25366642691675984,
+        "accuracy": 0.4368231046931408,
+        "auc": 0.5,
+        "log_loss": 0.7004862992065305
+      },
+      "selected_test": {
+        "brier": 0.25,
+        "accuracy": 0.5631768953068592,
+        "auc": 0.5,
+        "log_loss": 0.6931471805599453
+      },
+      "confidence_threshold": null,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    {
+      "fold": 2,
+      "winner": "neutral",
+      "technical_winner": "technical_logistic",
+      "macro_winner": "macro_logistic",
+      "baseline_winner": "neutral",
+      "test_start": "2024-09-23",
+      "test_end": "2025-07-29",
+      "test_rows": 5876,
+      "validation_scores": {
+        "technical_logistic": 0.2514876127243042,
+        "technical_boosting": 0.2517353089994535,
+        "macro_logistic": 0.25149092078208923,
+        "macro_boosting": 0.2519022066784508,
+        "technical_ensemble": 0.25156275045104903,
+        "macro_ensemble": 0.2516592898761354,
+        "constant": 0.2516306233549229,
+        "recent": 0.2514847039404284,
+        "neutral": 0.25
+      },
+      "technical_test": {
+        "brier": 0.26083076000213623,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.523246621307821,
+        "log_loss": 0.7150774002075195
+      },
+      "macro_test": {
+        "brier": 0.25980690121650696,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.5060547092699239,
+        "log_loss": 0.7129865288734436
+      },
+      "baseline_test": {
+        "brier": 0.25,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.5,
+        "log_loss": 0.6931471805599453
+      },
+      "constant_test": {
+        "brier": 0.24946644098128656,
+        "accuracy": 0.5234853641933288,
+        "auc": 0.5,
+        "log_loss": 0.6920797182426185
+      },
+      "selected_test": {
+        "brier": 0.25,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.5,
+        "log_loss": 0.6931471805599453
+      },
+      "confidence_threshold": null,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    {
+      "fold": 3,
+      "winner": "constant",
+      "technical_winner": "technical_boosting",
+      "macro_winner": "macro_logistic",
+      "baseline_winner": "constant",
+      "test_start": "2025-07-29",
+      "test_end": "2026-11-09",
+      "test_rows": 9101,
+      "validation_scores": {
+        "technical_logistic": 0.2526729106903076,
+        "technical_boosting": 0.2516425136170526,
+        "macro_logistic": 0.25265181064605713,
+        "macro_boosting": 0.2535272176539122,
+        "technical_ensemble": 0.2518283704899934,
+        "macro_ensemble": 0.2529653308219997,
+        "constant": 0.24982204381879047,
+        "recent": 0.2526923310458299,
+        "neutral": 0.25
+      },
+      "technical_test": {
+        "brier": 0.2526829322394626,
+        "accuracy": 0.5021426216899242,
+        "auc": 0.4883401826027494,
+        "log_loss": 0.6985609179277811
+      },
+      "macro_test": {
+        "brier": 0.25121429562568665,
+        "accuracy": 0.49434128117789256,
+        "auc": 0.5264433189508819,
+        "log_loss": 0.6955804824829102
+      },
+      "baseline_test": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "constant_test": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "selected_test": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "confidence_threshold": null,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    }
+  ],
+  "limitations": [
+    "Macro market proxies are not complete economic fundamentals.",
+    "US Treasury yield proxy is not the RBI policy rate.",
+    "Fundamental CSV records require source authentication.",
+    "Current-universe survivorship bias.",
+    "Historical evaluation periods reused.",
+    "Overlapping outcome windows.",
+    "Independent prospective validation required."
+  ]
+}

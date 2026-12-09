@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
     const original = content;
 
     content = function(){

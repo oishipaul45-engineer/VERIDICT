@@ -1,0 +1,947 @@
+{
+  "requested": 157,
+  "verified": 152,
+  "unavailable": 5,
+  "companies": [
+    {
+      "symbol": "APOLLOTYRE.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/APOLLOTYRE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ASHOKLEY.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ASHOKLEY.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BAJAJ-AUTO.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BAJAJ-AUTO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BALKRISIND.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BALKRISIND.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BOSCHLTD.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BOSCHLTD.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "EICHERMOT.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/EICHERMOT.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "EXIDEIND.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/EXIDEIND.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HEROMOTOCO.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HEROMOTOCO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HYUNDAI.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HYUNDAI.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "M&M.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/M&M.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MARUTI.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MARUTI.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MOTHERSON.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MOTHERSON.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MRF.NS",
+      "sector": "Automobile",
+      "records": 495,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MRF.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TVSMOTOR.NS",
+      "sector": "Automobile",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TVSMOTOR.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "AXISBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/AXISBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BANDHANBNK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BANDHANBNK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BANKBARODA.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BANKBARODA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BANKINDIA.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BANKINDIA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "CANBK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CANBK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "CENTRALBK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CENTRALBK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "FEDERALBNK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/FEDERALBNK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HDFCBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HDFCBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ICICIBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ICICIBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "IDFCFIRSTB.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IDFCFIRSTB.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "INDIANB.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/INDIANB.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "INDUSINDBK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/INDUSINDBK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "IOB.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IOB.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "KARURVYSYA.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/KARURVYSYA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "KOTAKBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/KOTAKBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MAHABANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MAHABANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "PNB.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/PNB.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "PSB.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/PSB.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RBLBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RBLBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SBIN.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SBIN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SOUTHBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SOUTHBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "UCOBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/UCOBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "UNIONBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/UNIONBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "YESBANK.NS",
+      "sector": "Banking",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/YESBANK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BRITANNIA.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BRITANNIA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "COLPAL.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/COLPAL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "DABUR.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DABUR.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "EMAMILTD.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/EMAMILTD.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "GODREJCP.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/GODREJCP.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HINDUNILVR.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HINDUNILVR.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ITC.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ITC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MARICO.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MARICO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "NESTLEIND.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NESTLEIND.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RADICO.NS",
+      "sector": "Consumer",
+      "records": 495,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RADICO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TATACONSUM.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TATACONSUM.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "VBL.NS",
+      "sector": "Consumer",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/VBL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "AMBER.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/AMBER.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BLUESTARCO.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BLUESTARCO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "CROMPTON.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CROMPTON.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "DIXON.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DIXON.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HAVELLS.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HAVELLS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "KAJARIACER.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/KAJARIACER.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TITAN.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TITAN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "VGUARD.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/VGUARD.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "VOLTAS.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/VOLTAS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "WHIRLPOOL.NS",
+      "sector": "Consumer durables",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/WHIRLPOOL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ADANIPOWER.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ADANIPOWER.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BPCL.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BPCL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "GAIL.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/GAIL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HINDPETRO.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HINDPETRO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "IOC.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IOC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "JSWENERGY.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/JSWENERGY.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "NHPC.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NHPC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "NTPC.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NTPC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ONGC.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ONGC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "POWERGRID.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/POWERGRID.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RELIANCE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TATAPOWER.NS",
+      "sector": "Energy",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TATAPOWER.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BAJAJFINSV.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BAJAJFINSV.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BAJFINANCE.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BAJFINANCE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "CHOLAFIN.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CHOLAFIN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HDFCAMC.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HDFCAMC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HDFCLIFE.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HDFCLIFE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "JIOFIN.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/JIOFIN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "LICHSGFIN.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/LICHSGFIN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "LICI.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/LICI.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MANAPPURAM.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MANAPPURAM.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MUTHOOTFIN.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MUTHOOTFIN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "PFC.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/PFC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RECLTD.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RECLTD.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SBILIFE.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SBILIFE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SHRIRAMFIN.NS",
+      "sector": "Financial services",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SHRIRAMFIN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ALKEM.NS",
+      "sector": "Healthcare",
+      "records": 495,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ALKEM.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "APOLLOHOSP.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/APOLLOHOSP.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "AUROPHARMA.NS",
+      "sector": "Healthcare",
+      "records": 495,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/AUROPHARMA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BIOCON.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BIOCON.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "CIPLA.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CIPLA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "DIVISLAB.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DIVISLAB.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "DRREDDY.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DRREDDY.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "FORTIS.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/FORTIS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "GLENMARK.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/GLENMARK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "LAURUSLABS.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/LAURUSLABS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "LUPIN.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/LUPIN.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MAXHEALTH.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MAXHEALTH.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SUNPHARMA.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SUNPHARMA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TORNTPHARM.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TORNTPHARM.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ZYDUSLIFE.NS",
+      "sector": "Healthcare",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ZYDUSLIFE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ADANIPORTS.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ADANIPORTS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "GRINFRA.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/GRINFRA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "IRB.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IRB.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "IRCON.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IRCON.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "KEC.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/KEC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "KPIL.NS",
+      "sector": "Infrastructure",
+      "records": 495,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/KPIL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "LT.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/LT.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "NBCC.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NBCC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "NCC.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NCC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RITES.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RITES.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RVNL.NS",
+      "sector": "Infrastructure",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RVNL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "COALINDIA.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/COALINDIA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HINDALCO.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HINDALCO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HINDZINC.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HINDZINC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "JINDALSTEL.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/JINDALSTEL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "JSWSTEEL.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/JSWSTEEL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MOIL.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MOIL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "NATIONALUM.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NATIONALUM.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "NMDC.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NMDC.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RATNAMANI.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RATNAMANI.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SAIL.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SAIL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TATASTEEL.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TATASTEEL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "VEDL.NS",
+      "sector": "Metals and mining",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/VEDL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "ANANTRAJ.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/ANANTRAJ.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BRIGADE.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BRIGADE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "DLF.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DLF.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "GODREJPROP.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/GODREJPROP.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "LODHA.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/LODHA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "OBEROIRLTY.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/OBEROIRLTY.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "PHOENIXLTD.NS",
+      "sector": "Real estate",
+      "records": 495,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/PHOENIXLTD.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "PRESTIGE.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/PRESTIGE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SOBHA.NS",
+      "sector": "Real estate",
+      "records": 495,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SOBHA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SUNTECK.NS",
+      "sector": "Real estate",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SUNTECK.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BSOFT.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BSOFT.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "COFORGE.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/COFORGE.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "HCLTECH.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/HCLTECH.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "INFY.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/INFY.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "KPITTECH.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/KPITTECH.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "LTTS.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/LTTS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "MPHASIS.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MPHASIS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "OFSS.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/OFSS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "PERSISTENT.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/PERSISTENT.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "SONATSOFTW.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SONATSOFTW.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TATAELXSI.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TATAELXSI.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TCS.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TCS.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "TECHM.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TECHM.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "WIPRO.NS",
+      "sector": "Technology",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/WIPRO.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "BHARTIARTL.NS",
+      "sector": "Telecommunications",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BHARTIARTL.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "IDEA.NS",
+      "sector": "Telecommunications",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IDEA.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "INDUSTOWER.NS",
+      "sector": "Telecommunications",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/INDUSTOWER.NS?range=2y&interval=1d"
+    },
+    {
+      "symbol": "RAILTEL.NS",
+      "sector": "Telecommunications",
+      "records": 496,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RAILTEL.NS?range=2y&interval=1d"
+    }
+  ],
+  "failed": [
+    {
+      "symbol": "ICICIPRULI.NS",
+      "sector": "Financial services",
+      "error": "Insufficient trading history"
+    },
+    {
+      "symbol": "LTIM.NS",
+      "sector": "Technology",
+      "error": "Client error '404 Not Found' for url 'https://query1.finance.yahoo.com/v8/finance/chart/LTIM.NS?range=2y&interval=1d'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    },
+    {
+      "symbol": "TATAMOTORS.NS",
+      "sector": "Automobile",
+      "error": "Client error '404 Not Found' for url 'https://query1.finance.yahoo.com/v8/finance/chart/TATAMOTORS.NS?range=2y&interval=1d'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    },
+    {
+      "symbol": "GMRINFRA.NS",
+      "sector": "Infrastructure",
+      "error": "Client error '404 Not Found' for url 'https://query1.finance.yahoo.com/v8/finance/chart/GMRINFRA.NS?range=2y&interval=1d'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    },
+    {
+      "symbol": "TATACOM.NS",
+      "sector": "Telecommunications",
+      "error": "Client error '404 Not Found' for url 'https://query1.finance.yahoo.com/v8/finance/chart/TATACOM.NS?range=2y&interval=1d'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    }
+  ],
+  "production_model_changed": false
+}

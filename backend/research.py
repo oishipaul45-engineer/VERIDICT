@@ -1,4 +1,4 @@
-﻿import json
+import json
 import sqlite3
 import hashlib
 import numpy as np
@@ -277,6 +277,6 @@ def replay(symbol: str):
             }
             for i,t in enumerate(dates)
         ],
-        "method": "Historical buy-and-hold comparison",
+        "method": "See how your INR 100 would have grown or fallen over time",
         "disclosure": DISCLAIMER
     }

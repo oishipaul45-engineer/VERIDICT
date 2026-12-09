@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
     const oldContent = content;
 
     const titles = [

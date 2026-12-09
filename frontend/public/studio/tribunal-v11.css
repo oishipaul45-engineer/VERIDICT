@@ -1,0 +1,102 @@
+﻿.tribunal-v11 {
+    background:#101315;
+    color:#f4f0e7;
+    padding:clamp(20px,4vw,44px);
+    border:1px solid #30383e;
+    min-width:0;
+}
+
+.tribunal-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:24px 0;
+}
+
+.v11-grid,
+.v11-summary {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+    margin:20px 0;
+}
+
+.v11-agent,
+.v11-evidence-card,
+.v11-summary article {
+    background:#181d20;
+    border:1px solid #30383e;
+    padding:22px;
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+.v11-summary h2 {
+    color:#D9F44C;
+    font-size:42px;
+}
+
+.v11-agent h3,
+.v11-evidence-card h3 {
+    font-size:20px;
+    line-height:1.4;
+}
+
+.v11-section {
+    border-top:1px solid #30383e;
+    padding:28px 0;
+    margin-top:20px;
+}
+
+.v11-section > h3 {
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.v11-claim {
+    padding:16px 0;
+    border-top:1px solid #30383e;
+}
+
+.v11-claim blockquote {
+    margin:12px 0;
+    padding:12px;
+    border-left:2px solid #D9F44C;
+    background:#101315;
+    line-height:1.6;
+}
+
+.v11-verdict {
+    border-top:3px solid #D9F44C;
+}
+
+.tribunal-v11 a {
+    color:#D9F44C;
+}
+
+.tribunal-v11 p,
+.tribunal-v11 small {
+    white-space:normal;
+    overflow-wrap:anywhere;
+}
+
+.v11-loading {
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:24px 0;
+}
+
+.v11-loading span {
+    width:24px;
+    height:24px;
+    border:2px solid #30383e;
+    border-top-color:#D9F44C;
+    border-radius:50%;
+    animation:v11spin 1s linear infinite;
+    flex-shrink:0;
+}
+
+@keyframes v11spin {
+    to {transform:rotate(360deg)}
+}

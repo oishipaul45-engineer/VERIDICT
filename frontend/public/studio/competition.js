@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
     const previousContent = content;
 
     Object.keys(groups).forEach(k => delete groups[k]);

@@ -1,0 +1,195 @@
+﻿{
+    "capital":  100000.0,
+    "cash_pct":  10.00000000000002,
+    "cash_amount":  10000.00000000002,
+    "before":  {
+                   "annualized_volatility_pct":  9.94293332894554,
+                   "maximum_drawdown_pct":  10.578911094236842,
+                   "historical_return_pct":  5.049398274435957,
+                   "daily_var_95_pct":  1.0247001988057067,
+                   "daily_expected_shortfall_pct":  1.3462461943380868
+               },
+    "after":  {
+                  "annualized_volatility_pct":  9.94293332894554,
+                  "maximum_drawdown_pct":  10.578911094236842,
+                  "historical_return_pct":  5.049398274435957,
+                  "daily_var_95_pct":  1.0247001988057067,
+                  "daily_expected_shortfall_pct":  1.3462461943380868
+              },
+    "risk_reduction_pct":  0.0,
+    "allocation":  [
+                       {
+                           "symbol":  "ICICIBANK.NS",
+                           "sector":  "Financials",
+                           "weight_pct":  10.0,
+                           "amount":  10000.0
+                       },
+                       {
+                           "symbol":  "ONGC.NS",
+                           "sector":  "Energy",
+                           "weight_pct":  10.0,
+                           "amount":  10000.0
+                       },
+                       {
+                           "symbol":  "SUNPHARMA.NS",
+                           "sector":  "Healthcare",
+                           "weight_pct":  9.311738126114443,
+                           "amount":  9311.738126114444
+                       },
+                       {
+                           "symbol":  "BRITANNIA.NS",
+                           "sector":  "Consumer",
+                           "weight_pct":  8.250378684253757,
+                           "amount":  8250.378684253756
+                       },
+                       {
+                           "symbol":  "ITC.NS",
+                           "sector":  "Consumer",
+                           "weight_pct":  7.911178813867475,
+                           "amount":  7911.178813867476
+                       },
+                       {
+                           "symbol":  "DRREDDY.NS",
+                           "sector":  "Healthcare",
+                           "weight_pct":  7.492472239607814,
+                           "amount":  7492.472239607814
+                       },
+                       {
+                           "symbol":  "HINDUNILVR.NS",
+                           "sector":  "Consumer",
+                           "weight_pct":  4.69164654728294,
+                           "amount":  4691.64654728294
+                       },
+                       {
+                           "symbol":  "NESTLEIND.NS",
+                           "sector":  "Consumer",
+                           "weight_pct":  4.146795954595827,
+                           "amount":  4146.795954595827
+                       },
+                       {
+                           "symbol":  "CIPLA.NS",
+                           "sector":  "Healthcare",
+                           "weight_pct":  4.044199812957819,
+                           "amount":  4044.1998129578196
+                       },
+                       {
+                           "symbol":  "HDFCBANK.NS",
+                           "sector":  "Financials",
+                           "weight_pct":  3.4658131419296327,
+                           "amount":  3465.813141929633
+                       },
+                       {
+                           "symbol":  "TCS.NS",
+                           "sector":  "Technology",
+                           "weight_pct":  3.415715248951998,
+                           "amount":  3415.7152489519985
+                       },
+                       {
+                           "symbol":  "POWERGRID.NS",
+                           "sector":  "Energy",
+                           "weight_pct":  3.0886956821665157,
+                           "amount":  3088.695682166516
+                       },
+                       {
+                           "symbol":  "WIPRO.NS",
+                           "sector":  "Technology",
+                           "weight_pct":  2.9655856214008893,
+                           "amount":  2965.5856214008895
+                       },
+                       {
+                           "symbol":  "SBIN.NS",
+                           "sector":  "Financials",
+                           "weight_pct":  2.6384807343360213,
+                           "amount":  2638.480734336021
+                       },
+                       {
+                           "symbol":  "NTPC.NS",
+                           "sector":  "Energy",
+                           "weight_pct":  2.6214849477355453,
+                           "amount":  2621.484947735545
+                       },
+                       {
+                           "symbol":  "DIVISLAB.NS",
+                           "sector":  "Healthcare",
+                           "weight_pct":  2.188879077287893,
+                           "amount":  2188.879077287893
+                       },
+                       {
+                           "symbol":  "INFY.NS",
+                           "sector":  "Technology",
+                           "weight_pct":  1.447703310677964,
+                           "amount":  1447.703310677964
+                       },
+                       {
+                           "symbol":  "RELIANCE.NS",
+                           "sector":  "Energy",
+                           "weight_pct":  1.3964579002361173,
+                           "amount":  1396.4579002361174
+                       },
+                       {
+                           "symbol":  "AXISBANK.NS",
+                           "sector":  "Financials",
+                           "weight_pct":  0.8844366718603993,
+                           "amount":  884.4366718603993
+                       },
+                       {
+                           "symbol":  "HCLTECH.NS",
+                           "sector":  "Technology",
+                           "weight_pct":  0.03833748473694161,
+                           "amount":  38.33748473694161
+                       }
+                   ],
+    "sector_exposure_pct":  {
+                                "Consumer":  25.0,
+                                "Energy":  17.106638530138177,
+                                "Financials":  16.988730548126053,
+                                "Healthcare":  23.03728925596797,
+                                "Technology":  7.8673416657677935
+                            },
+    "checks":  {
+                   "company_limit":  true,
+                   "sector_limit":  true,
+                   "cash_limit":  true,
+                   "historical_drawdown_limit":  true,
+                   "allocation_total":  true
+               },
+    "stress_tests":  [
+                         {
+                             "name":  "Broad market decline",
+                             "portfolio_change_pct":  -9.0,
+                             "estimated_loss":  9000.0,
+                             "remaining_value":  91000.0
+                         },
+                         {
+                             "name":  "Severe market crash",
+                             "portfolio_change_pct":  -22.5,
+                             "estimated_loss":  22500.0,
+                             "remaining_value":  77500.0
+                         },
+                         {
+                             "name":  "Financial sector shock",
+                             "portfolio_change_pct":  -7.897746109625211,
+                             "estimated_loss":  7897.746109625211,
+                             "remaining_value":  92102.25389037479
+                         },
+                         {
+                             "name":  "Technology sector shock",
+                             "portfolio_change_pct":  -6.073468333153558,
+                             "estimated_loss":  6073.468333153558,
+                             "remaining_value":  93926.53166684645
+                         },
+                         {
+                             "name":  "Energy sector shock",
+                             "portfolio_change_pct":  -7.921327706027635,
+                             "estimated_loss":  7921.327706027635,
+                             "remaining_value":  92078.67229397237
+                         }
+                     ],
+    "daily_var_amount":  1024.7001988057068,
+    "daily_expected_shortfall_amount":  1346.2461943380868,
+    "historical_sessions":  495,
+    "cash_added_for_risk":  false,
+    "method":  "Long-only minimum variance optimization with covariance shrinkage and historical cash scaling.",
+    "limitations":  "Risk estimates use historical daily returns and constant portfolio weights. Optimization and evaluation use the same historical sample. Future losses may exceed these estimates. Cash interest, fees, taxes and trading costs are excluded.",
+    "disclosure":  "Educational paper portfolio only. Not investment advice."
+}

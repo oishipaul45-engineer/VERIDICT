@@ -79,3 +79,22 @@ outputs/
 *.bak
 data/quant_v3_cache/
 data/official/
+
+# Local secrets and generated data
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+*.joblib
+data/official_evidence/
+data/forecast_pro_cache/
+data/macro_v143_cache/
+outputs/
+frontend/dist/

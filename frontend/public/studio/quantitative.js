@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
     const previous = content;
 
     const num = (v,d=2) => Number(v).toFixed(d);
@@ -19,7 +19,12 @@
             <path d="${path("benchmark")}" stroke="#8495AA" stroke-width="2" fill="none"/>
             <path d="${path("company")}" stroke="#D9F44C" stroke-width="3" fill="none"/>
         </svg>
-        <small>Company: lime / Nifty 50: steel blue / Rebased to 100</small>`;
+        <small>
+<span class="market-legend">
+    <span><i class="legend-dot company-dot"></i>Selected company</span>
+    <span><i class="legend-dot market-dot"></i>Overall market (Nifty 50)</span>
+</span>
+</small>`;
     }
 
     content = function(){
@@ -136,7 +141,7 @@
                     output.innerHTML=`
                         <h3>${esc(symbol)} / ${r.sessions} sessions</h3>
                         ${graph(r.observations)}
-                        <p>${esc(r.method)}. Not a strategy backtest.</p>
+                        <p>${esc(r.method)}. Based on past performance. Future returns may differ.</p>
                     `;
                 }else{
                     const r=await request("/api/research/company/"+encodeURIComponent(symbol));

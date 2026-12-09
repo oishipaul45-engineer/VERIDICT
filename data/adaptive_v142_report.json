@@ -1,0 +1,330 @@
+{
+  "version": "V14.2 Adaptive Forecasting",
+  "companies": 152,
+  "labeled_examples": 65846,
+  "features": 75,
+  "horizon_sessions": 20,
+  "folds": [
+    {
+      "fold": 1,
+      "winner": "Adaptive logistic 365D",
+      "strongest_validation_baseline": "Recent baseline",
+      "train_rows": 27269,
+      "calibration_rows": 5604,
+      "validation_rows": 5674,
+      "test_rows": 8864,
+      "test_start": "2023-06-12",
+      "test_end": "2024-09-23",
+      "validation_leaderboard": {
+        "Constant baseline": 0.2522473028318234,
+        "Recent baseline": 0.2512095441045037,
+        "Sector baseline": 0.2574309287633228,
+        "Unweighted logistic": 0.2515537440776825,
+        "Adaptive logistic 180D": 0.2514628469944,
+        "Adaptive logistic 365D": 0.2510780394077301,
+        "Adaptive boosting 365D": 0.25176676905457834,
+        "Adaptive ensemble": 0.2512505054473877,
+        "Conservative ensemble": 0.25341564147001633
+      },
+      "test": {
+        "brier": 0.2516275942325592,
+        "accuracy": 0.4368231046931408,
+        "auc": 0.4857556439476717,
+        "log_loss": 0.6964032649993896
+      },
+      "constant_baseline": {
+        "brier": 0.25366642691675984,
+        "accuracy": 0.4368231046931408,
+        "auc": 0.5,
+        "log_loss": 0.7004862992065305
+      },
+      "selected_baseline": {
+        "brier": 0.2520629671797198,
+        "accuracy": 0.4368231046931408,
+        "auc": 0.5,
+        "log_loss": 0.6972743545463116
+      },
+      "calibration_error": 0.07418557840133831,
+      "confidence_threshold": 0.5,
+      "selective_coverage": 1.0,
+      "selective_accuracy": 0.4368231046931408,
+      "candidate_test_metrics": {
+        "Constant baseline": {
+          "brier": 0.25366642691675984,
+          "accuracy": 0.4368231046931408,
+          "auc": 0.5,
+          "log_loss": 0.7004862992065305
+        },
+        "Recent baseline": {
+          "brier": 0.2520629671797198,
+          "accuracy": 0.4368231046931408,
+          "auc": 0.5,
+          "log_loss": 0.6972743545463116
+        },
+        "Sector baseline": {
+          "brier": 0.2559146787042521,
+          "accuracy": 0.46705776173285196,
+          "auc": 0.504277686240133,
+          "log_loss": 0.705139886108257
+        },
+        "Unweighted logistic": {
+          "brier": 0.25252556800842285,
+          "accuracy": 0.43704873646209386,
+          "auc": 0.5169993580638111,
+          "log_loss": 0.6982011795043945
+        },
+        "Adaptive logistic 180D": {
+          "brier": 0.2511867582798004,
+          "accuracy": 0.4671705776173285,
+          "auc": 0.492198649036806,
+          "log_loss": 0.6955227255821228
+        },
+        "Adaptive logistic 365D": {
+          "brier": 0.2516275942325592,
+          "accuracy": 0.4368231046931408,
+          "auc": 0.4857556439476717,
+          "log_loss": 0.6964032649993896
+        },
+        "Adaptive boosting 365D": {
+          "brier": 0.253834789418681,
+          "accuracy": 0.4404332129963899,
+          "auc": 0.5132897812119225,
+          "log_loss": 0.7008622919738952
+        },
+        "Adaptive ensemble": {
+          "brier": 0.25138604640960693,
+          "accuracy": 0.45972472924187724,
+          "auc": 0.4902468174285468,
+          "log_loss": 0.695920467376709
+        },
+        "Conservative ensemble": {
+          "brier": 0.2527037969844114,
+          "accuracy": 0.46074007220216606,
+          "auc": 0.5051738256416878,
+          "log_loss": 0.698570088013441
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "winner": "Conservative ensemble",
+      "strongest_validation_baseline": "Recent baseline",
+      "train_rows": 36586,
+      "calibration_rows": 5695,
+      "validation_rows": 5710,
+      "test_rows": 5876,
+      "test_start": "2024-09-23",
+      "test_end": "2025-07-29",
+      "validation_leaderboard": {
+        "Constant baseline": 0.2516306233549229,
+        "Recent baseline": 0.2514847039404284,
+        "Sector baseline": 0.2516686766841517,
+        "Unweighted logistic": 0.25255653262138367,
+        "Adaptive logistic 180D": 0.2515368163585663,
+        "Adaptive logistic 365D": 0.2517014443874359,
+        "Adaptive boosting 365D": 0.25157033648445415,
+        "Adaptive ensemble": 0.25154734494342373,
+        "Conservative ensemble": 0.24860288211858542
+      },
+      "test": {
+        "brier": 0.2529581322925287,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.4964665381757385,
+        "log_loss": 0.6990852914155019
+      },
+      "constant_baseline": {
+        "brier": 0.24946644098128656,
+        "accuracy": 0.5234853641933288,
+        "auc": 0.5,
+        "log_loss": 0.6920797182426185
+      },
+      "selected_baseline": {
+        "brier": 0.26085554592819743,
+        "accuracy": 0.4765146358066712,
+        "auc": 0.5,
+        "log_loss": 0.7151283617081235
+      },
+      "calibration_error": 0.055547203988615235,
+      "confidence_threshold": 0.52,
+      "selective_coverage": 0.7105173587474473,
+      "selective_accuracy": 0.47784431137724553,
+      "candidate_test_metrics": {
+        "Constant baseline": {
+          "brier": 0.24946644098128656,
+          "accuracy": 0.5234853641933288,
+          "auc": 0.5,
+          "log_loss": 0.6920797182426185
+        },
+        "Recent baseline": {
+          "brier": 0.26085554592819743,
+          "accuracy": 0.4765146358066712,
+          "auc": 0.5,
+          "log_loss": 0.7151283617081235
+        },
+        "Sector baseline": {
+          "brier": 0.2510270264123004,
+          "accuracy": 0.5066371681415929,
+          "auc": 0.4941866175924206,
+          "log_loss": 0.6952277384442539
+        },
+        "Unweighted logistic": {
+          "brier": 0.2599465847015381,
+          "accuracy": 0.47668481960517356,
+          "auc": 0.4955083132082482,
+          "log_loss": 0.713287353515625
+        },
+        "Adaptive logistic 180D": {
+          "brier": 0.2607850730419159,
+          "accuracy": 0.4765146358066712,
+          "auc": 0.4592343953185956,
+          "log_loss": 0.7149839401245117
+        },
+        "Adaptive logistic 365D": {
+          "brier": 0.26064544916152954,
+          "accuracy": 0.4765146358066712,
+          "auc": 0.46012620750510863,
+          "log_loss": 0.7147008776664734
+        },
+        "Adaptive boosting 365D": {
+          "brier": 0.26086279008620156,
+          "accuracy": 0.4765146358066712,
+          "auc": 0.5514373374512354,
+          "log_loss": 0.7151442323811318
+        },
+        "Adaptive ensemble": {
+          "brier": 0.26081951422415456,
+          "accuracy": 0.4765146358066712,
+          "auc": 0.5141274614527216,
+          "log_loss": 0.7150545586638006
+        },
+        "Conservative ensemble": {
+          "brier": 0.2529581322925287,
+          "accuracy": 0.4765146358066712,
+          "auc": 0.4964665381757385,
+          "log_loss": 0.6990852914155019
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "winner": "Constant baseline",
+      "strongest_validation_baseline": "Constant baseline",
+      "train_rows": 42877,
+      "calibration_rows": 5710,
+      "validation_rows": 5742,
+      "test_rows": 9101,
+      "test_start": "2025-07-29",
+      "test_end": "2026-11-09",
+      "validation_leaderboard": {
+        "Constant baseline": 0.24982204381879047,
+        "Recent baseline": 0.2526923310458299,
+        "Sector baseline": 0.25116932998369984,
+        "Unweighted logistic": 0.2534938454627991,
+        "Adaptive logistic 180D": 0.25584036111831665,
+        "Adaptive logistic 365D": 0.2534547448158264,
+        "Adaptive boosting 365D": 0.2517074732394866,
+        "Adaptive ensemble": 0.2521796586682619,
+        "Conservative ensemble": 0.2510194534288588
+      },
+      "test": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "constant_baseline": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "selected_baseline": {
+        "brier": 0.24997104909040196,
+        "accuracy": 0.5056587188221074,
+        "auc": 0.5,
+        "log_loss": 0.6930892778730685
+      },
+      "calibration_error": 0.0017521955112415055,
+      "confidence_threshold": 0.5,
+      "selective_coverage": 0.0,
+      "selective_accuracy": null,
+      "candidate_test_metrics": {
+        "Constant baseline": {
+          "brier": 0.24997104909040196,
+          "accuracy": 0.5056587188221074,
+          "auc": 0.5,
+          "log_loss": 0.6930892778730685
+        },
+        "Recent baseline": {
+          "brier": 0.25144317495018614,
+          "accuracy": 0.49434128117789256,
+          "auc": 0.5,
+          "log_loss": 0.6960392077823281
+        },
+        "Sector baseline": {
+          "brier": 0.2525841920368864,
+          "accuracy": 0.48269420942753544,
+          "auc": 0.4685454993668494,
+          "log_loss": 0.6983384546016188
+        },
+        "Unweighted logistic": {
+          "brier": 0.251059353351593,
+          "accuracy": 0.5091748159542907,
+          "auc": 0.505083243666394,
+          "log_loss": 0.6952759027481079
+        },
+        "Adaptive logistic 180D": {
+          "brier": 0.2521088123321533,
+          "accuracy": 0.5123612789803318,
+          "auc": 0.5111256072260589,
+          "log_loss": 0.6974581480026245
+        },
+        "Adaptive logistic 365D": {
+          "brier": 0.2515547275543213,
+          "accuracy": 0.5115921327326668,
+          "auc": 0.5106290702101071,
+          "log_loss": 0.6963024139404297
+        },
+        "Adaptive boosting 365D": {
+          "brier": 0.2531127536466589,
+          "accuracy": 0.5023623777606856,
+          "auc": 0.482555638661892,
+          "log_loss": 0.6994307581053808
+        },
+        "Adaptive ensemble": {
+          "brier": 0.2518354576963293,
+          "accuracy": 0.49950554884078674,
+          "auc": 0.5028043800162652,
+          "log_loss": 0.6968544521203105
+        },
+        "Conservative ensemble": {
+          "brier": 0.25150072906674403,
+          "accuracy": 0.4852214042412922,
+          "auc": 0.4762748474985846,
+          "log_loss": 0.6961565730829039
+        }
+      }
+    }
+  ],
+  "mean_brier": 0.2515189252051633,
+  "constant_baseline_brier": 0.2510346389961495,
+  "selected_baseline_brier": 0.25429652073277303,
+  "brier_skill": -0.001929160895685067,
+  "skill_against_selected_baseline": 0.01092266429601918,
+  "mean_accuracy": 0.4729988197739732,
+  "mean_auc": 0.4940740607078034,
+  "mean_calibration_error": 0.04382832596706502,
+  "folds_beating_selected_baseline": 2,
+  "research_screening_passed": false,
+  "promotion_approved": false,
+  "production_model_changed": false,
+  "decision": "Reject challenger; retain production",
+  "limitations": [
+    "Price and volume features only.",
+    "Current-universe survivorship bias.",
+    "Historical test periods reused during research.",
+    "Cross-sectional ranks use sampled same-day peers.",
+    "No independent prospective validation.",
+    "No automatic production promotion."
+  ]
+}
