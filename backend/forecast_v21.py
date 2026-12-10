@@ -249,6 +249,7 @@ def explain(symbol: str):
             "test_rows": report.get("test_rows"),
             "model": report.get("model")
         },
+        "challenger_benchmark": challenger_benchmark(),
         "historical_context": context,
         "historical_base_rate": historical_base_rate(
             stock, market, horizon
@@ -422,3 +423,39 @@ def self_test():
         "tests": tests,
         "independent_validation": False
     }
+
+
+def challenger_benchmark():
+    """Read-only research artifact, never used as production model weights."""
+    path = ROOT / 'data' / 'challenger_validation.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(data, dict):
+            raise ValueError('Invalid benchmark')
+        if data.get('production_promoted') is not False:
+            raise ValueError('Unverified challenger promotion status')
+        return {
+            'status': 'evaluated',
+            'candidate_passed_baseline_gate': bool(data.get('candidate_passed_baseline_gate', False)),
+            'production_promoted': False,
+            'mean_accuracy': data.get('mean_accuracy'),
+            'mean_auc': data.get('mean_auc'),
+            'mean_model_brier': data.get('mean_model_brier'),
+            'mean_baseline_brier': data.get('mean_baseline_brier'),
+            'mean_brier_skill': data.get('mean_brier_skill'),
+            'folds': data.get('folds', []),
+            'limitations': data.get('limitations', []),
+        }
+    except (OSError, ValueError, TypeError):
+        return {
+            'status': 'unavailable',
+            'production_promoted': False,
+            'limitation': 'Challenger evaluation artifact is not available on this instance.',
+        }
+
+
+@router.get('/challenger-validation')
+def challenger_validation():
+    return challenger_benchmark()
+
+
