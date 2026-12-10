@@ -19,7 +19,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from backend.championship import calibrated, metrics, raw_probability
-from backend.market import DB
+from backend.market import DB, UNIVERSE
 
 ROOT = Path(__file__).resolve().parents[1] / "data"
 CACHE = ROOT / "quant_v3_cache"
@@ -27,11 +27,22 @@ CACHE.mkdir(exist_ok=True)
 
 H = 20
 
-with sqlite3.connect(DB) as c:
-    SYMBOLS = [
-        r[0] for r in
-        c.execute("SELECT symbol FROM sources")
-    ]
+# Import must work before the market database is initialized.
+# CI and fresh installations may not yet contain the sources table.
+SYMBOLS = sorted(UNIVERSE)
+
+if DB.is_file():
+    try:
+        with sqlite3.connect(DB) as c:
+            stored = [
+                row[0] for row in
+                c.execute("SELECT symbol FROM sources")
+            ]
+            if stored:
+                SYMBOLS = stored
+    except sqlite3.OperationalError as exc:
+        if "no such table: sources" not in str(exc):
+            raise
 
 def download(symbol):
     path = CACHE / (
