@@ -1,4 +1,4 @@
-﻿import datetime as dt
+import datetime as dt
 import json
 import sqlite3
 from pathlib import Path
@@ -12,6 +12,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from backend.market import DB
+from backend.research_validation import chronological_tuple_partitions
 
 ROOT=Path(__file__).resolve().parent.parent
 H=20
@@ -186,25 +187,7 @@ def run():
             for f in split
         ]
 
-        train=[
-            r for r in rows
-            if r[1]<a
-        ]
-
-        calibration=[
-            r for r in rows
-            if r[0]>=a and r[1]<b
-        ]
-
-        validation=[
-            r for r in rows
-            if r[0]>=b and r[1]<c
-        ]
-
-        test=[
-            r for r in rows
-            if r[0]>=c and r[1]<=d
-        ]
+        train,calibration,validation,test=chronological_tuple_partitions(rows,a,b,c,d)
 
         if min(map(len,[
             train,calibration,validation,test

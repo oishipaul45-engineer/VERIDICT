@@ -52,7 +52,7 @@
             try{
                 const u=new URL(url);
 
-                if(u.protocol!=="https:") return "";
+                if(u.protocol!=="https:" || u.username || u.password) return "";
 
                 return `
                     <a href="${esc(u.href)}"
@@ -124,7 +124,7 @@
                                 :""
                             }
 
-                            <small>Rejected citations: ${a.rejected}</small>
+                            <small>Rejected citations: ${esc(a.rejected)}</small>
                         </article>
                     `).join("")}
                 </div>
@@ -199,7 +199,7 @@
 
                             ${agentCards([r.judge])}
 
-                            <p>Rejected citations: ${r.rejected_citations}</p>
+                            <p>Rejected citations: ${esc(r.rejected_citations)}</p>
                             <p>Forecast probability unchanged.</p>
                             <small>Audit ID: ${esc(r.audit_id)}</small>
                         </section>

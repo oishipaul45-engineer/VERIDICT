@@ -1,7 +1,8 @@
-﻿import csv
+import csv
 import hashlib
 import io
 import json
+import logging
 import re
 import sqlite3
 import unicodedata
@@ -282,13 +283,15 @@ def index():
                     ))
 
             except Exception as e:
+                logging.getLogger(__name__).warning("Document extraction failed: %s", type(e).__name__)
                 errors.append({
                     "file": filename,
-                    "error": str(e)
+                    "error": "Document extraction failed"
                 })
 
     except Exception as e:
-        raise HTTPException(400, str(e))
+        logging.getLogger(__name__).warning("Document collection failed: %s", type(e).__name__)
+        raise HTTPException(400, "Document collection unavailable") from None
 
     if errors:
         return {

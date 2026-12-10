@@ -97,6 +97,9 @@ def load_data():
 def metrics(returns):
     r = np.asarray(returns, dtype=float)
 
+    if r.ndim != 1 or not r.size or not np.isfinite(r).all() or np.any(r < -1):
+        raise ValueError("Returns must be a nonempty finite series no lower than -100%")
+
     equity = np.r_[1.0, np.cumprod(1 + r)]
 
     peaks = np.maximum.accumulate(equity)
@@ -133,9 +136,14 @@ def metrics(returns):
 
 
 def optimise(train, sectors, settings):
+    train = np.asarray(train, dtype=float)
+    if (train.ndim != 2 or train.shape[0] < 2 or not train.shape[1]
+            or len(sectors) != train.shape[1] or not np.isfinite(train).all()
+            or np.any(train < -1)):
+        raise ValueError("Invalid training return matrix")
     n = train.shape[1]
 
-    covariance = np.cov(train, rowvar=False)
+    covariance = np.atleast_2d(np.cov(train, rowvar=False))
 
     covariance = (
         0.85 * covariance +
@@ -169,14 +177,10 @@ def optimise(train, sectors, settings):
         }
     ]
 
-    for mask in sector_masks:
-
-        constraints.append({
-            "type": "ineq",
-            "fun": lambda w, m=mask:
-                settings.max_sector - float(m @ w),
-            "jac": lambda w, m=mask: -m
-        })
+    constraints.extend(
+        {'type': 'ineq', 'fun': lambda w, m=mask: settings.max_sector - float(m @ w), 'jac': lambda w, m=mask: -m}
+        for mask in sector_masks
+    )
 
     initial = np.zeros(n)
     remaining = target
@@ -300,6 +304,9 @@ def walk_forward(dates, symbols, sectors, matrix, benchmark, settings):
         # Let allocations drift naturally between rebalances.
 
         denominator = 1 + gross
+
+        if denominator <= 0 or not np.isfinite(denominator):
+            raise ValueError("Portfolio value cannot be rebalanced after total loss")
 
         weights = weights * (1 + matrix[i]) / denominator
 
@@ -478,7 +485,7 @@ def analyse(settings: Settings):
                 )
             }
             for symbol, sector, weight in zip(
-                symbols, sectors, weights
+                symbols, sectors, weights, strict=True
             )
             if weight > 1e-6
         ]
@@ -494,7 +501,7 @@ def analyse(settings: Settings):
 
             exposure[sector] = round(
                 float(sum(
-                    w for s, w in zip(sectors, weights)
+                    w for s, w in zip(sectors, weights, strict=True)
                     if s == sector
                 ) * 100), 3
             )
@@ -529,8 +536,8 @@ def analyse(settings: Settings):
             ]
         }
 
-    except ValueError as exc:
-        raise HTTPException(503, str(exc))
+    except ValueError:
+        raise HTTPException(503, "Portfolio risk calculation unavailable") from None
 
 
 @router.get("/self-test")

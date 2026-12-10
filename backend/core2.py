@@ -31,7 +31,7 @@ def risk():
     try:
         with sqlite3.connect(DB) as c: rows=c.execute('SELECT symbol,ts,adjusted FROM prices WHERE adjusted>0 ORDER BY ts').fetchall()
     except sqlite3.OperationalError:
-        raise HTTPException(503,'Market history database is not initialised')
+        raise HTTPException(503,'Market history database is not initialised') from None
     data={}
     for s,t,v in rows: data.setdefault(s,{})[t]=v
     stocks=sorted(s for s in data if s!='^NSEI')

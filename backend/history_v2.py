@@ -112,7 +112,7 @@ def fetch_long_history(symbol):
     rows = []
 
     for i,(timestamp,price) in enumerate(
-        zip(timestamps,adjusted)
+        zip(timestamps,adjusted, strict=False)
     ):
         if price is None:
             continue
@@ -163,7 +163,7 @@ def long_history(symbol):
     try:
         return fetch_long_history(symbol),"Yahoo Finance"
 
-    except Exception:
+    except (httpx.HTTPError, OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, RuntimeError, OverflowError):
         try:
             recent = {
                 date_string(k):float(v)
@@ -180,6 +180,41 @@ def long_history(symbol):
         503,"Historical data unavailable for "+symbol
     )
 
+
+
+def select_replay_dates(dates, period, year, start_date, end_date):
+    end = dt.date.fromisoformat(dates[-1])
+
+    cutoff = (
+        end-dt.timedelta(days=PERIODS[period])
+    ).isoformat()
+
+    dates = [
+        d for d in dates if d>=cutoff
+    ]
+
+    if year is not None:
+        dates=[d for d in dates if d.startswith(str(year)+"-")]
+
+
+    if start_date or end_date:
+        try:
+            first=dt.date.fromisoformat(start_date).isoformat() if start_date else dates[0]
+            last=dt.date.fromisoformat(end_date).isoformat() if end_date else dates[-1]
+        except (ValueError,IndexError):
+            raise HTTPException(422,"Invalid date range") from None
+
+        if first>last:
+            raise HTTPException(422,"Start date must precede end date")
+
+        dates=[d for d in dates if first<=d<=last]
+
+    if len(dates)<2:
+        raise HTTPException(
+            503,"Insufficient data for selected range"
+        )
+
+    return dates
 
 @router.get("/{symbol}")
 def replay(
@@ -216,36 +251,7 @@ def replay(
             503,"Insufficient overlapping history"
         )
 
-    end = dt.date.fromisoformat(dates[-1])
-
-    cutoff = (
-        end-dt.timedelta(days=PERIODS[period])
-    ).isoformat()
-
-    dates = [
-        d for d in dates if d>=cutoff
-    ]
-
-    if year is not None:
-        dates=[d for d in dates if d.startswith(str(year)+"-")]
-
-
-    if start_date or end_date:
-        try:
-            first=dt.date.fromisoformat(start_date).isoformat() if start_date else dates[0]
-            last=dt.date.fromisoformat(end_date).isoformat() if end_date else dates[-1]
-        except (ValueError,IndexError):
-            raise HTTPException(422,"Invalid date range")
-
-        if first>last:
-            raise HTTPException(422,"Start date must precede end date")
-
-        dates=[d for d in dates if first<=d<=last]
-
-    if len(dates)<2:
-        raise HTTPException(
-            503,"Insufficient data for selected range"
-        )
+    dates = select_replay_dates(dates, period, year, start_date, end_date)
 
     s = np.array(
         [stock[d] for d in dates],dtype=float

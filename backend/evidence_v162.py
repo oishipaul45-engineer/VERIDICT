@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException
 from pypdf import PdfReader
 
 from backend import official_v16
+from backend.filing_metadata import inspect_document
 from backend.official_v16 import STORE, db, normalize, retrieve
 
 chunks = official_v16.chunks  # Compatibility export for existing integrations.
@@ -15,7 +16,7 @@ router = APIRouter(
     tags=["Evidence Integrity"]
 )
 
-def verify_passage(row):
+def verify_passage(row, document_cache=None):
     result = {
         "id": row["id"],
         "page": row["page"],
@@ -31,21 +32,28 @@ def verify_passage(row):
             or not isinstance(row["text"], str) or not normalize(row["text"])):
         return result
 
-    path = STORE / (row["sha256"] + ".pdf")
+    sha = row["sha256"]
+    cached = document_cache.get(sha) if document_cache is not None else None
     try:
-        raw = path.read_bytes()
-    except OSError:
-        return result
+        if cached is None:
+            path = STORE / (sha + ".pdf")
+            if path.stat().st_size > official_v16.MAX_BYTES:
+                return result
+            raw = path.read_bytes()
+            if len(raw) > official_v16.MAX_BYTES or hashlib.sha256(raw).hexdigest() != sha:
+                return result
+            result["document_hash_verified"] = True
+            cached = (PdfReader(io.BytesIO(raw)), {})
+            if document_cache is not None:
+                document_cache[sha] = cached
+        else:
+            result["document_hash_verified"] = True
 
-    if hashlib.sha256(raw).hexdigest() != row["sha256"]:
-        return result
-
-    result["document_hash_verified"] = True
-
-    try:
-        reader = PdfReader(io.BytesIO(raw))
-        page = reader.pages[row["page"]-1]
-        original = normalize(page.extract_text() or "")
+        reader, pages = cached
+        page_number = row["page"]
+        if page_number not in pages:
+            pages[page_number] = normalize(reader.pages[page_number-1].extract_text() or "")
+        original = pages[page_number]
 
         result["original_page_verified"] = (
             normalize(row["text"]) in original
@@ -74,9 +82,11 @@ def collect_verified(symbol, limit=8):
 
     evidence = []
     document_checks = {}
+    document_metadata = {}
+    document_cache = {}
 
     for row in rows:
-        check = verify_passage(row)
+        check = verify_passage(row, document_cache)
 
         if not check["usable"]:
             continue
@@ -87,6 +97,16 @@ def collect_verified(symbol, limit=8):
             document_checks[sha] = document_check(sha)
 
         if not document_checks[sha].get("usable", False):
+            continue
+
+        try:
+            official_v16.validate_url(row["url"])
+        except (ValueError, TypeError):
+            continue
+        if sha not in document_metadata:
+            document_metadata[sha] = inspect_document(STORE / (sha + ".pdf"), sha, symbol)
+        metadata = document_metadata[sha]
+        if not metadata or metadata["identity_status"] in ("mismatch", "conflicting"):
             continue
 
         evidence.append({
@@ -104,7 +124,14 @@ def collect_verified(symbol, limit=8):
             "source_status": "official_host_page_verified",
             "document_integrity_verified": True,
             "original_page_verified": True,
-            "company_identity_verified": False,
+            "company_identity_verified": metadata["company_identity_verified"],
+            "identity_verification_scope": metadata["identity_verification_scope"],
+            "identity_status": metadata["identity_status"],
+            "document_date": metadata["document_date"],
+            "document_date_status": metadata["document_date_status"],
+            "reporting_period_end": metadata["reporting_period_end"],
+            "reporting_period_status": metadata["reporting_period_status"],
+            "retrieved_at": row.get("retrieved_at"),
             "publication_date_verified": False,
             "semantic_entailment_verified": False,
             "historical_training_eligible": False

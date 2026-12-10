@@ -124,19 +124,9 @@ EXPENSIVE_ROUTES = {
 _gemini_slots = threading.BoundedSemaphore(2)
 
 
-@app.middleware("http")
-async def protect_resource_operations(request: Request, call_next):
-    path, method = request.url.path, request.method
-    if path == "/api/auth/login" and method == "POST":
-        return await browser_auth.login(request)
-    if path == "/api/auth/session" and method == "GET":
-        session = browser_auth.session_for(request)
-        return browser_auth.response({"authenticated": bool(session), **({"csrf_token": session["csrf"]} if session else {})})
-    if path == "/api/auth/logout" and method == "POST":
-        return browser_auth.logout(request, browser_auth.session_for(request))
-    if not path.startswith("/api/") or method == "OPTIONS":
-        return await call_next(request)
 
+def research_access_error(request):
+    path, method = request.url.path, request.method
     public = any(re.fullmatch(pattern, path) for pattern in PUBLIC_ROUTES.get(method, []))
     configured = os.getenv("VERIDICT_RESOURCE_API_KEY", "")
     supplied = request.headers.get("Authorization", "")
@@ -150,6 +140,24 @@ async def protect_resource_operations(request: Request, call_next):
         return JSONResponse({"detail": "Invalid CSRF token or origin"}, status_code=403)
     if public and not bearer_ok and not session and not browser_auth.rate_allowed(request, "research", browser_auth.REQUEST_LIMIT):
         return JSONResponse({"detail": "Too many research requests"}, status_code=429, headers={"Retry-After": "60"})
+    return None
+
+@app.middleware("http")
+async def protect_resource_operations(request: Request, call_next):
+    path, method = request.url.path, request.method
+    if path == "/api/auth/login" and method == "POST":
+        return await browser_auth.login(request)
+    if path == "/api/auth/session" and method == "GET":
+        session = browser_auth.session_for(request)
+        return browser_auth.response({"authenticated": bool(session), **({"csrf_token": session["csrf"]} if session else {})})
+    if path == "/api/auth/logout" and method == "POST":
+        return browser_auth.logout(request, browser_auth.session_for(request))
+    if not path.startswith("/api/") or method == "OPTIONS":
+        return await call_next(request)
+
+    error = research_access_error(request)
+    if error is not None:
+        return error
     if path in EXPENSIVE_ROUTES:
         if (not browser_auth.rate_allowed(request, "gemini-client", 10)
                 or not browser_auth.rate_allowed(request, "gemini-global", 30, global_limit=True)):

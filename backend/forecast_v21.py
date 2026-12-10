@@ -40,8 +40,12 @@ def probability(value):
 
 
 def brier_skill(model, baseline):
-
-    if baseline <= 0:
+    try:
+        model, baseline = float(model), float(baseline)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not (math.isfinite(model) and math.isfinite(baseline)
+            and 0 <= model <= 1 and 0 < baseline <= 1):
         return None
 
     return 1 - model / baseline
@@ -98,15 +102,10 @@ def historical_base_rate(stock, market, horizon=20):
 
     outcomes = []
 
-    for start in range(
-        len(relative) % horizon,
-        len(relative) - horizon + 1,
-        horizon
-    ):
-
-        outcomes.append(
-            int(relative[start:start+horizon].sum() > 0)
-        )
+    outcomes.extend(
+        int(relative[start:start + horizon].sum() > 0)
+        for start in range(len(relative) % horizon, len(relative) - horizon + 1, horizon)
+    )
 
     n = len(outcomes)
 
@@ -150,7 +149,7 @@ def explain(symbol: str):
     try:
         report = load_report()
     except (OSError, ValueError):
-        raise HTTPException(503, "Production forecast artifact unavailable or invalid")
+        raise HTTPException(503, "Production forecast artifact unavailable or invalid") from None
 
     row = next(
         (
@@ -175,7 +174,7 @@ def explain(symbol: str):
         if not 1 <= horizon <= 504:
             raise ValueError("Invalid forecast horizon")
     except (KeyError, TypeError, ValueError, OverflowError):
-        raise HTTPException(503, "Production forecast data is invalid")
+        raise HTTPException(503, "Production forecast data is invalid") from None
 
     model_brier = report.get("brier")
     baseline_brier = report.get("baseline_brier")
@@ -183,12 +182,16 @@ def explain(symbol: str):
     skill = None
 
     if model_brier is not None and baseline_brier is not None:
-        skill = brier_skill(
-            float(model_brier),
-            float(baseline_brier)
-        )
+        skill = brier_skill(model_brier, baseline_brier)
+    if skill is None:
+        model_brier = baseline_brier = None
 
-    dates, stock, market = aligned(symbol)
+    try:
+        dates, stock, market = aligned(symbol)
+        if not len(dates) or not len(stock) or not len(market):
+            raise ValueError("No aligned market observations")
+    except (HTTPException, ValueError, IndexError):
+        raise HTTPException(503, "Forecast assessment unavailable: missing aligned market data") from None
 
     latest = date_label(dates[-1])
 
@@ -217,7 +220,7 @@ def explain(symbol: str):
 
     context = historical_context(stock, market)
 
-    result = {
+    return {
         "symbol": symbol,
         "status": "available",
         "production_probability": p,
@@ -227,6 +230,14 @@ def explain(symbol: str):
         "forecast_age_days": age,
         "stale": stale,
         "decision": decision(p, skill, stale),
+        "probability_interpretation": (
+            "Estimated probability that the company's return exceeds the Nifty 50 "
+            "over the stated number of trading sessions, not an expected return or guarantee."
+        ),
+        "validation_interpretation": (
+            "Brier score is mean squared probability error (lower is better); "
+            "Brier skill compares that score with the stated baseline (positive is better)."
+        ),
         "signal_distance_from_neutral_pct": round(
             abs(p - 0.5) * 100, 2
         ),
@@ -262,7 +273,6 @@ def explain(symbol: str):
         "paper_only": True
     }
 
-    return result
 
 
 class Reassessment(BaseModel):

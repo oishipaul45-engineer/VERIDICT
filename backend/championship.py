@@ -1,4 +1,4 @@
-﻿import datetime as dt
+import datetime as dt
 import json
 import sqlite3
 
@@ -15,6 +15,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from backend.market import DB
+from backend.research_validation import chronological_tuple_partitions
 
 H = 20
 FEATURES = [
@@ -183,19 +184,7 @@ def run():
 
     a,b,c = cuts
 
-    train = [r for r in rows if r[1]<a]
-
-    cal = [
-        r for r in rows
-        if r[0]>=a and r[1]<b
-    ]
-
-    validation = [
-        r for r in rows
-        if r[0]>=b and r[1]<c
-    ]
-
-    test = [r for r in rows if r[0]>=c]
+    train, cal, validation, test = chronological_tuple_partitions(rows, a, b, c)
 
     for name,part in [
         ("train",train),

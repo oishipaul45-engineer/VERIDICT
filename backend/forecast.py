@@ -1,4 +1,4 @@
-﻿import datetime as dt
+import datetime as dt
 import json
 import sqlite3
 
@@ -12,14 +12,9 @@ from .market import DB
 
 H=20
 
-def run():
-    with sqlite3.connect(DB) as db:
-        sources={s:(sector,url,stamp) for s,sector,url,stamp in db.execute('SELECT * FROM sources')}
-        series={}
-        for s,t,c,a in db.execute('SELECT symbol,ts,close,adjusted FROM prices ORDER BY ts'):
-            p=a if a is not None and a>0 else c
-            if p>0 and np.isfinite(p):
-                series.setdefault(s,{})[dt.datetime.fromtimestamp(t,dt.UTC).date().isoformat()]=p
+
+def prepare_training_rows(series):
+    """Construct features and forward labels on common trading dates."""
     benchmark=series['^NSEI']; rows=[]; latest=[]
     for s,prices in series.items():
         if s=='^NSEI': continue
@@ -29,6 +24,18 @@ def run():
             x=[rel[i]-rel[i-k] for k in (5,20,60)] + [float(np.std(np.diff(np.log(p[i-20:i+1])))),float(np.std(np.diff(rel[i-20:i+1]))),float(np.log(b[i]/b[i-20]))]
             if i+H<len(dates): rows.append((dates[i],dates[i+H],x,int(rel[i+H]>rel[i])))
             if i==len(dates)-1: latest.append((s,dates[i],x))
+    return rows, latest
+
+
+def run():
+    with sqlite3.connect(DB) as db:
+        sources={s:(sector,url,stamp) for s,sector,url,stamp in db.execute('SELECT * FROM sources')}
+        series={}
+        for s,t,c,a in db.execute('SELECT symbol,ts,close,adjusted FROM prices ORDER BY ts'):
+            p=a if a is not None and a>0 else c
+            if p>0 and np.isfinite(p):
+                series.setdefault(s,{})[dt.datetime.fromtimestamp(t,dt.UTC).date().isoformat()]=p
+    rows, latest = prepare_training_rows(series)
     days=sorted({r[0] for r in rows}); cut1=days[int(len(days)*.6)]; cut2=days[int(len(days)*.8)]
     train=[r for r in rows if r[1]<cut1]; cal=[r for r in rows if r[0]>=cut1 and r[1]<cut2]; test=[r for r in rows if r[0]>=cut2]
     def xy(rs): return np.array([r[2] for r in rs]),np.array([r[3] for r in rs])

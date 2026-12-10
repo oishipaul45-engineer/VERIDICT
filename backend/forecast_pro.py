@@ -1,4 +1,4 @@
-﻿import datetime as dt
+import datetime as dt
 import json
 import logging
 import sqlite3
@@ -19,6 +19,10 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from backend.market import DB
+from backend.research_validation import (
+    choose_confidence_threshold,
+    chronological_partitions,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "forecast_pro_cache"
@@ -73,7 +77,7 @@ def fetch(symbol):
         for t,p,v in zip(
             r["timestamp"],
             adjusted,
-            q["volume"]
+            q["volume"], strict=False
         ):
             if p is None or p<=0:
                 continue
@@ -165,12 +169,10 @@ def features(p,b,v,i):
             (p[i]-np.mean(window))/max(np.std(window),1e-8)
         ])
 
-    for w in [10,20,60]:
-        x.append(
-            np.log1p(v[i])-np.log1p(
-                np.mean(v[i-w:i+1])
-            )
-        )
+    x.extend(
+        np.log1p(v[i]) - np.log1p(np.mean(v[i - w:i + 1]))
+        for w in [10, 20, 60]
+    )
 
     r=np.diff(p[i-14:i+1])
     gain=np.mean(np.maximum(r,0))
@@ -273,7 +275,7 @@ def dataset(sectors,data):
 
         center=np.median(values,axis=0)
 
-        for r,val in zip(group,values):
+        for r,val in zip(group,values, strict=False):
             r["x"]=np.concatenate([
                 r["x"],
                 val-center,
@@ -358,7 +360,6 @@ def metrics(y,p):
 
 def evaluate(rows):
     dates=sorted({r["date"] for r in rows})
-
     splits=[
         (0.40,0.50,0.60,0.75),
         (0.55,0.65,0.75,0.85),
@@ -369,30 +370,7 @@ def evaluate(rows):
     bundle=None
 
     for fold,split in enumerate(splits,1):
-        a,b,c,d=[
-            dates[min(
-                len(dates)-1,
-                int(len(dates)*f)
-            )]
-            for f in split
-        ]
-
-        train=[r for r in rows if r["outcome"]<a]
-
-        cal=[
-            r for r in rows
-            if r["date"]>=a and r["outcome"]<b
-        ]
-
-        val=[
-            r for r in rows
-            if r["date"]>=b and r["outcome"]<c
-        ]
-
-        test=[
-            r for r in rows
-            if r["date"]>=c and r["outcome"]<=d
-        ]
+        (_a,_b,c,d),(train,cal,val,test)=chronological_partitions(rows,split,dates)
 
         if min(map(len,[train,cal,val,test]))<100:
             continue
@@ -506,23 +484,7 @@ def evaluate(rows):
 
         # Choose abstention threshold using
         # validation data only.
-        thresholds=[0.50,0.52,0.55,0.58,0.60,0.65]
-        threshold=0.50
-        best=-1
-
-        for t in thresholds:
-            mask=np.maximum(pv,1-pv)>=t
-
-            if np.mean(mask)<0.25:
-                continue
-
-            acc=accuracy_score(
-                yv[mask],pv[mask]>=0.5
-            )
-
-            if acc>best:
-                best=acc
-                threshold=t
+        threshold=choose_confidence_threshold(yv,pv)
 
         mask=np.maximum(ps,1-ps)>=threshold
 

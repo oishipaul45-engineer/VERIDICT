@@ -99,7 +99,7 @@
                     `).join("")}
                 `).join("")}
                 ${!a.claims.length?"<p>Agent abstained.</p>":""}
-                <small>Rejected claims: ${a.rejected_count}</small>
+                <small>Rejected claims: ${esc(a.rejected_count)}</small>
             </article>
         `;
 
@@ -110,7 +110,7 @@
                 const r = await request("/api/v4/self-test");
 
                 out.innerHTML = `
-                    <h2>${r.passed}/${r.total} tests passed</h2>
+                    <h2>${esc(r.passed)}/${esc(r.total)} tests passed</h2>
                     ${Object.entries(r.tests).map(([k,v])=>`
                         <article class="studio-record">
                             ${esc(k.replaceAll("_"," "))}
@@ -167,8 +167,8 @@
                     ${r.survival.map(s=>`
                         <article class="studio-record">
                             <small>Remove ${esc(s.removed_evidence)}</small>
-                            <h3>${s.survival_pct===null?"Unavailable":s.survival_pct+"%"}</h3>
-                            <p>${s.remaining_claims}/${s.total_claims} claims retain all citations</p>
+                            <h3>${s.survival_pct===null?"Unavailable":esc(s.survival_pct)+"%"}</h3>
+                            <p>${esc(s.remaining_claims)}/${esc(s.total_claims)} claims retain all citations</p>
                         </article>
                     `).join("")}
 
@@ -184,8 +184,8 @@
                     `).join("")}
 
                     <h3>06 / Security</h3>
-                    <p>Quarantined: ${r.security.quarantined}</p>
-                    <p>Pending verification: ${r.security.pending}</p>
+                    <p>Quarantined: ${esc(r.security.quarantined)}</p>
+                    <p>Pending verification: ${esc(r.security.pending)}</p>
                     <p>Raw judge feed excluded from model context.</p>
                     <p>Numerical forecast unchanged by feed.</p>
                     <small>AUDIT / ${esc(r.audit_id)}</small>

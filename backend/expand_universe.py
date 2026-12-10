@@ -1,4 +1,4 @@
-﻿import json
+import json
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -74,8 +74,6 @@ universe = {
     for symbol in symbols.split()
 }
 
-print("Candidate companies:", len(universe))
-
 def download(item):
     symbol, sector = item
 
@@ -97,89 +95,56 @@ def download(item):
         return {
             "symbol": symbol,
             "sector": sector,
-            "error": str(exc)
+            "error": f"Provider unavailable ({type(exc).__name__})"
         }
 
-verified = []
-failed = []
 
-with ThreadPoolExecutor(max_workers=3) as pool:
-    jobs = [
-        pool.submit(download, item)
-        for item in universe.items()
-    ]
-
-    for job in as_completed(jobs):
-        result = job.result()
-        symbol = result["symbol"]
-
-        if "error" in result:
-            failed.append(result)
-            print("UNAVAILABLE:", symbol, result["error"])
-            continue
-
-        # Preserve existing production sector labels.
-        database_sector = UNIVERSE.get(
-            symbol, result["sector"]
+def save_company(result):
+    """Atomically persist one successfully downloaded company."""
+    symbol = result["symbol"]
+    database_sector = UNIVERSE.get(symbol, result["sector"])
+    with sqlite3.connect(DB, timeout=30) as conn:
+        conn.executemany(
+            "INSERT OR REPLACE INTO prices (symbol,ts,close,adjusted,volume) VALUES (?,?,?,?,?)",
+            result["rows"],
         )
-
-        with sqlite3.connect(DB, timeout=30) as conn:
-            conn.executemany(
-                """
-                INSERT OR REPLACE INTO prices
-                (symbol,ts,close,adjusted,volume)
-                VALUES (?,?,?,?,?)
-                """,
-                result["rows"]
-            )
-
-            conn.execute(
-                """
-                INSERT OR REPLACE INTO sources
-                (symbol,sector,url,fetched_at)
-                VALUES (?,?,?,?)
-                """,
-                (
-                    symbol,
-                    database_sector,
-                    result["source"],
-                    result["fetched_at"]
-                )
-            )
-
-        verified.append({
-            "symbol": symbol,
-            "sector": result["sector"],
-            "records": len(result["rows"]),
-            "source": result["source"]
-        })
-
-        print(
-            "VERIFIED:",
-            symbol,
-            len(result["rows"]),
-            "records"
+        conn.execute(
+            "INSERT OR REPLACE INTO sources (symbol,sector,url,fetched_at) VALUES (?,?,?,?)",
+            (symbol, database_sector, result["source"], result["fetched_at"]),
         )
+    return {"symbol": symbol, "sector": result["sector"],
+            "records": len(result["rows"]), "source": result["source"]}
 
-report = {
-    "requested": len(universe),
-    "verified": len(verified),
-    "unavailable": len(failed),
-    "companies": sorted(
-        verified,
-        key=lambda r:(r["sector"],r["symbol"])
-    ),
-    "failed": failed,
-    "production_model_changed": False
-}
 
-OUTPUT.write_text(
-    json.dumps(report,indent=2),
-    encoding="utf-8"
-)
+def run():
+    """Refresh the offline universe only when explicitly invoked."""
+    verified, failed = [], []
+    print("Candidate companies:", len(universe))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = [pool.submit(download, item) for item in universe.items()]
+        for job in as_completed(jobs):
+            result = job.result()
+            symbol = result["symbol"]
+            if "error" in result:
+                failed.append(result)
+                print("UNAVAILABLE:", symbol, result["error"])
+                continue
+            verified.append(save_company(result))
+            print("VERIFIED:", symbol, len(result["rows"]), "records")
 
-print("\n=== EXPANSION REPORT ===")
-print("Requested:", len(universe))
-print("Verified:", len(verified))
-print("Unavailable:", len(failed))
-print("Saved:", OUTPUT)
+    report = {
+        "requested": len(universe), "verified": len(verified), "unavailable": len(failed),
+        "companies": sorted(verified, key=lambda r: (r["sector"], r["symbol"])),
+        "failed": failed, "production_model_changed": False,
+    }
+    OUTPUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print("\n=== EXPANSION REPORT ===")
+    print("Requested:", len(universe))
+    print("Verified:", len(verified))
+    print("Unavailable:", len(failed))
+    print("Saved:", OUTPUT)
+    return report
+
+
+if __name__ == "__main__":
+    run()

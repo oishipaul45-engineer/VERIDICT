@@ -42,7 +42,7 @@
             <div class="history-ranges">
                 ${["1M","6M","1Y","3Y","5Y","10Y"].map(p=>`
                     <button data-period="${p}"
-                        class="${p==="10Y"?"active":""}">
+                        class="${p==="10Y"?"active":""}" aria-pressed="${p==="10Y"}">
                         ${p}
                     </button>
                 `).join("")}
@@ -58,6 +58,7 @@
                 <span><i class="market-dot"></i>Overall market (Nifty 50)</span>
             </div>
 
+            <p id="history-status" class="sr-only" role="status"></p>
             <div id="history-chart"></div>
 
             <div id="history-hover"></div>
@@ -121,7 +122,7 @@
             low-=spread*.06;
             high+=spread*.06;
 
-            const x=i=>L+i/(observations.length-1)*(W-L-R);
+            const x=i=>L+i/Math.max(1,observations.length-1)*(W-L-R);
             const y=v=>T+(high-v)/(high-low)*(H-T-B);
 
             const line=key=>observations.map(
@@ -177,32 +178,27 @@
                             r="5" fill="#8495AA"/>
                     </g>
                 </svg>
+                <details class="history-data">
+                    <summary>Explore historical values with keyboard or table</summary>
+                    <label for="history-observation">Historical observation</label>
+                    <input id="history-observation" type="range" min="0"
+                        max="${observations.length-1}" value="0" step="1"
+                        aria-describedby="history-hover">
+                    <table>
+                        <caption>Historical investment comparison in Indian rupees</caption>
+                        <thead><tr><th scope="col">Date</th><th scope="col">Company value</th><th scope="col">Nifty 50 value</th><th scope="col">Adjusted share price</th></tr></thead>
+                        <tbody>${observations.map(o=>`<tr><th scope="row">${esc(readable(o.date))}</th><td>${esc(money(o.company_value))}</td><td>${esc(money(o.market_value))}</td><td>${esc(money(o.adjusted_price))}</td></tr>`).join("")}</tbody>
+                    </table>
+                </details>
             `;
 
             const svg=$("history-svg");
+            const slider=$("history-observation");
 
-            svg.addEventListener("pointermove",e=>{
-                const point=svg.createSVGPoint();
-
-                point.x=e.clientX;
-                point.y=e.clientY;
-
-                const local=point.matrixTransform(
-                    svg.getScreenCTM().inverse()
-                );
-
-                const i=Math.max(
-                    0,
-                    Math.min(
-                        observations.length-1,
-                        Math.round(
-                            (local.x-L)/(W-L-R)
-                            *(observations.length-1)
-                        )
-                    )
-                );
-
+            function showObservation(i){
                 const o=observations[i];
+                slider.value=String(i);
+                slider.setAttribute("aria-valuetext", `${readable(o.date)}; company ${money(o.company_value)}; Nifty 50 ${money(o.market_value)}; adjusted share price ${money(o.adjusted_price)}`);
 
                 $("history-crosshair").setAttribute(
                     "visibility","visible"
@@ -223,6 +219,18 @@
                     <span>Market: ${money(o.market_value)}</span>
                     <span>Adjusted share price: ${money(o.adjusted_price)}</span>
                 `;
+            }
+            slider.addEventListener("input",()=>showObservation(Number(slider.value)));
+            showObservation(0);
+
+            svg.addEventListener("pointermove",e=>{
+                const point=svg.createSVGPoint();
+                point.x=e.clientX;
+                point.y=e.clientY;
+                const local=point.matrixTransform(svg.getScreenCTM().inverse());
+                const i=Math.max(0,Math.min(observations.length-1,
+                    Math.round((local.x-L)/(W-L-R)*(observations.length-1))));
+                showObservation(i);
             });
 
             svg.addEventListener("pointerleave",()=>{
@@ -242,8 +250,15 @@
             if(!Number.isFinite(amount)||amount<1||amount>100000000){
                 $("history-summary").textContent=
                     "Enter a valid investment amount.";
+                $("history-amount").setAttribute("aria-invalid", "true");
+                $("history-amount").setAttribute("aria-describedby", "history-summary");
                 return;
             }
+
+            $("history-amount").removeAttribute("aria-invalid");
+            $("history-amount").removeAttribute("aria-describedby");
+            $("history-chart").setAttribute("aria-busy", "true");
+            $("history-status").textContent="Loading historical market data.";
 
             $("history-chart").textContent=
                 "Loading historical market data...";
@@ -267,7 +282,7 @@
                     ));
 
                     $("history-years").innerHTML=availableYears.map(year=>
-                        `<button data-year="${year}">${year}</button>`
+                        `<button data-year="${year}" aria-pressed="false">${year}</button>`
                     ).join("");
 
                     $("history-years").querySelectorAll("button").forEach(btn=>{
@@ -275,13 +290,15 @@
                             selectedYear=btn.dataset.year;
                             period="10Y";
 
-                            panel.querySelectorAll("[data-period]").forEach(b=>
-                                b.classList.remove("active")
-                            );
+                            panel.querySelectorAll("[data-period]").forEach(b=>{
+                                b.classList.remove("active");
+                                b.setAttribute("aria-pressed", "false");
+                            });
 
-                            $("history-years").querySelectorAll("button").forEach(b=>
-                                b.classList.toggle("active",b===btn)
-                            );
+                            $("history-years").querySelectorAll("button").forEach(b=>{
+                                b.classList.toggle("active",b===btn);
+                                b.setAttribute("aria-pressed", String(b===btn));
+                            });
 
                             loadHistory();
                         };
@@ -297,6 +314,8 @@
                     data.sessions+" trading days";
 
                 drawChart();
+                $("history-chart").setAttribute("aria-busy", "false");
+                $("history-status").textContent=`Historical data loaded: ${data.sessions} trading days.`;
 
                 const decline=data.largest_decline;
 
@@ -347,6 +366,8 @@
 
             }catch(e){
                 if(run!==generation || !panel.isConnected) return;
+                $("history-chart").setAttribute("aria-busy", "false");
+                $("history-status").textContent="Historical data unavailable: "+e.message;
                 $("history-chart").textContent=e.message;
             }
         }
@@ -354,13 +375,17 @@
         panel.querySelectorAll("[data-period]").forEach(btn=>{
             btn.onclick=()=>{
                 selectedYear=null;
-                $("history-years").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+                $("history-years").querySelectorAll("button").forEach(b=>{
+                    b.classList.remove("active");
+                    b.setAttribute("aria-pressed", "false");
+                });
                 calendarQuery="";
                 period=btn.dataset.period;
 
-                panel.querySelectorAll("[data-period]").forEach(b=>
-                    b.classList.toggle("active",b===btn)
-                );
+                panel.querySelectorAll("[data-period]").forEach(b=>{
+                    b.classList.toggle("active",b===btn);
+                    b.setAttribute("aria-pressed", String(b===btn));
+                });
 
                 loadHistory();
             };
@@ -374,9 +399,10 @@
             calendarQuery="&start_date="+encodeURIComponent(e.detail.start)
                 +"&end_date="+encodeURIComponent(e.detail.end);
 
-            panel.querySelectorAll("[data-period],[data-year]").forEach(
-                b=>b.classList.remove("active")
-            );
+            panel.querySelectorAll("[data-period],[data-year]").forEach(b=>{
+                b.classList.remove("active");
+                b.setAttribute("aria-pressed", "false");
+            });
 
             loadHistory();
         });

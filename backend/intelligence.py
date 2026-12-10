@@ -93,16 +93,10 @@ def investigate(body: Investigation):
 
     evidence = list(research["evidence"])
 
-    for passage in retrieve(body.symbol):
-        evidence.append({
-            "id": passage["id"],
-            "claim": "Uploaded document passage; authenticity unverified",
-            "value": passage["text"],
-            "source": passage["source"],
-            "locator": passage["locator"],
-            "sha256": passage["sha256"],
-            "kind": "unverified_document"
-        })
+    evidence.extend(
+        {'id': passage['id'], 'claim': 'Uploaded document passage; authenticity unverified', 'value': passage['text'], 'source': passage['source'], 'locator': passage['locator'], 'sha256': passage['sha256'], 'kind': 'unverified_document'}
+        for passage in retrieve(body.symbol)
+    )
     allowed = {e["id"]: e for e in evidence}
 
     with connect() as c:

@@ -155,12 +155,10 @@ def optimize(body:Portfolio):
         "fun":lambda w:np.sum(w)-equity_budget
     }]
 
-    for indices in sector_indices.values():
-        constraints.append({
-            "type":"ineq",
-            "fun":lambda w,idx=indices:
-                body.max_sector-np.sum(w[idx])
-        })
+    constraints.extend(
+        {'type': 'ineq', 'fun': lambda w, idx=indices: body.max_sector - np.sum(w[idx])}
+        for indices in sector_indices.values()
+    )
 
     if equity_budget>0:
         solution = minimize(
@@ -244,7 +242,7 @@ def optimize(body:Portfolio):
                 market+
                 (extra if UNIVERSE[s]==sector else 0)
             )
-            for s,w in zip(symbols,weights)
+            for s,w in zip(symbols,weights, strict=True)
         )
 
         stress.append({
@@ -273,7 +271,7 @@ def optimize(body:Portfolio):
                 "amount":float(w*body.capital)
             }
             for s,w in sorted(
-                zip(symbols,weights),
+                zip(symbols,weights, strict=True),
                 key=lambda x:-x[1]
             )
             if w>1e-7

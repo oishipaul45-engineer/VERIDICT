@@ -211,7 +211,7 @@ def rss_search(query):
 @router.get("/news/{symbol}")
 def news(symbol:str):
     symbol = validate_symbol(symbol)
-    name = NAMES[symbol.removesuffix(".NS")]
+    name = NAMES.get(symbol.removesuffix(".NS"), symbol.removesuffix(".NS"))
 
     queries = [
         f'"{name}" stock India when:14d',

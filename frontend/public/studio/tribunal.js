@@ -2,6 +2,16 @@
     const previousContent = content;
     let sequence = 0;
 
+    function safeSource(url) {
+        try {
+            const parsed = new URL(url);
+            return parsed.protocol === "https:" && !parsed.username && !parsed.password
+                ? esc(parsed.href) : "#";
+        } catch {
+            return "#";
+        }
+    }
+
     content = function () {
         previousContent();
 
@@ -66,7 +76,7 @@
                 <small>04 / INDEPENDENT JUDGE</small>
                 <h2>${esc(r.verdict)}</h2>
                 <div class="tribunal-prob">${(r.probability*100).toFixed(2)}%</div>
-                <p>Model probability of outperforming Nifty 50 over ${r.horizon_sessions} sessions.</p>
+                <p>Model probability of outperforming Nifty 50 over ${esc(r.horizon_sessions)} sessions.</p>
                 <p>${esc(r.judge.reason)}</p>
                 <p>${r.judge.contradiction ? "Contradictory directional signals detected." : "No opposing directional votes detected."}</p>
               </div>
@@ -80,8 +90,8 @@
                     <div>
                       <h3>${esc(e.title)}</h3>
                       <p>${esc(e.method)}</p>
-                      <a href="${esc(e.source)}" target="_blank" rel="noopener">Source &#8599;</a>
-                      <a href="${esc(e.benchmark)}" target="_blank" rel="noopener">Benchmark &#8599;</a>
+                      <a href="${safeSource(e.source)}" target="_blank" rel="noopener">Source &#8599;</a>
+                      <a href="${safeSource(e.benchmark)}" target="_blank" rel="noopener">Benchmark &#8599;</a>
                     </div>
                     <strong>${esc(e.value)}${esc(e.unit)}</strong>
                   </article>

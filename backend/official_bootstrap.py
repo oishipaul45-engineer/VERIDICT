@@ -1,4 +1,4 @@
-﻿"""Curated NSE-hosted filings for fresh ephemeral deployments.
+"""Curated NSE-hosted filings for fresh ephemeral deployments.
 
 Symbol attribution and publication dates remain unverified by the ingestion pipeline.
 """

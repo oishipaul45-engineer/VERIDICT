@@ -1,4 +1,4 @@
-﻿import json
+import json
 import logging
 import re
 import unicodedata
@@ -187,15 +187,10 @@ def collect_evidence(symbol):
             6
         )
 
-        for d in documents:
-            evidence.append({
-                "id":d["id"],
-                "claim":"User supplied document passage",
-                "value":d["text"],
-                "source":d.get("source","Unverified upload"),
-                "locator":d.get("locator","Unknown"),
-                "kind":"unverified_document"
-            })
+        evidence.extend(
+            {'id': d['id'], 'claim': 'User supplied document passage', 'value': d['text'], 'source': d.get('source', 'Unverified upload'), 'locator': d.get('locator', 'Unknown'), 'kind': 'unverified_document'}
+            for d in documents
+        )
 
         document_status = "retrieved_unverified"
 

@@ -213,7 +213,7 @@ def news(symbol):
 
         return result
 
-    except Exception as exc:
+    except (httpx.HTTPError, ET.ParseError, ValueError, TypeError, AttributeError, RuntimeError, OSError) as exc:
         return {
             "items":[],
             "quarantined":[],
@@ -354,6 +354,9 @@ def validate(raw,evidence):
             continue
 
         eid = claim.get("evidence_id")
+        interpretation = str(claim.get("interpretation", ""))[:500]
+        source_url = claim.get("source_url")
+        urls = re.findall(r"https?://[^\s<>\"']+", interpretation, re.IGNORECASE)
         quote = normalize(
             claim.get("quote","")
         )
@@ -365,6 +368,9 @@ def validate(raw,evidence):
             or quote not in normalize(
                 allowed[eid]["text"]
             )
+            or bool(set(screen(interpretation)) - {"unverified_allegation"})
+            or (source_url is not None and source_url != allowed[eid].get("url", allowed[eid].get("source_url")))
+            or any(url.rstrip(".,;)") != allowed[eid].get("url", allowed[eid].get("source_url")) for url in urls)
         ):
             rejected += 1
             continue
@@ -372,11 +378,10 @@ def validate(raw,evidence):
         accepted.append({
             "evidence_id":eid,
             "quote":quote,
-            "interpretation":str(
-                claim.get("interpretation","")
-            )[:500],
+            "interpretation":interpretation,
             "source_status":allowed[eid]["status"],
             "quotation_verified":True,
+            "quotation_verification_scope":"supplied_evidence_text",
             "semantic_entailment_verified":False
         })
 
@@ -450,6 +455,12 @@ def investigate(body:Investigation):
 
     evidence,feed = collect(symbol)
 
+    # External material remains untrusted even if a source labels it screened.
+    evidence = [
+        item for item in evidence
+        if not (set(screen(item.get("text", ""))) - {"unverified_allegation"})
+    ]
+
     if not evidence:
         raise HTTPException(
             503,"No usable evidence available"
@@ -470,7 +481,9 @@ def investigate(body:Investigation):
                 name,
                 task+
                 " Challenge opposing interpretations. "
-                "Identify contradictions and unsupported assumptions.",
+                "Respond to specific peer findings, citing supplied evidence "
+                "that supports or contradicts them. Identify uncertainty "
+                "and unsupported assumptions; abstain if no evidence supports a response.",
                 evidence,
                 [
                     a for a in first
@@ -490,9 +503,9 @@ def investigate(body:Investigation):
     if completed==6:
         judge = agent(
             "Judge",
-            "Compare both rounds. Select the strongest "
-            "supported interpretations and identify "
-            "uncertainty. Do not issue a numeric forecast.",
+            "Compare both rounds and examine contradictory evidence and "
+            "counterarguments. Select supported interpretations and identify "
+            "unresolved disagreements. Do not issue a numeric forecast.",
             evidence,
             first+second
         )
@@ -635,7 +648,13 @@ def collect(symbol):
             "document_integrity_verified": True,
             "original_page_verified": True,
             "publication_date_verified": False,
-            "company_identity_verified": False,
+            "company_identity_verified": row.get("company_identity_verified", False),
+            "identity_verification_scope": row.get("identity_verification_scope", "unverified"),
+            "identity_status": row.get("identity_status", "unverified"),
+            "document_date": row.get("document_date"),
+            "document_date_status": row.get("document_date_status", "unverified"),
+            "reporting_period_end": row.get("reporting_period_end"),
+            "reporting_period_status": row.get("reporting_period_status", "unverified"),
             "semantic_entailment_verified": False,
             "historical_training_eligible": False
         })

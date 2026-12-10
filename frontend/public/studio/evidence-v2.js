@@ -22,11 +22,12 @@
             <h2>Evidence DNA 2.0</h2>
             <p>Research subject: ${esc(symbol)}</p>
 
-            <label>Company filing, report or news document</label>
+            <label for="ev-file">Company filing, report or news document</label>
             <input id="ev-file" type="file"
-                accept=".pdf,.txt,.md,.csv,.json,.xlsx">
+                accept=".pdf,.txt,.md,.csv,.json,.xlsx" aria-describedby="ev-file-help">
+            <small id="ev-file-help">PDF, text, Markdown, CSV, JSON or Excel; maximum 1 MB.</small>
 
-            <label>Original source URL or publication reference</label>
+            <label for="ev-source">Original source URL or publication reference</label>
             <input id="ev-source" type="text"
                 placeholder="Enter the original source">
 
@@ -77,6 +78,7 @@
 
         async function execute(button,fn){
             button.disabled = true;
+            output.lang = "en";
             output.textContent = "Processing...";
 
             try{
@@ -94,6 +96,11 @@
                 execute(this,async()=>{
                     const file = $("ev-file").files[0];
                     const source = $("ev-source").value.trim();
+
+                    $("ev-file").setAttribute("aria-invalid", String(!file || file.size > 1024*1024));
+                    $("ev-source").setAttribute("aria-invalid", String(!source));
+                    $("ev-file").setAttribute("aria-describedby", "ev-file-help ev-output");
+                    $("ev-source").setAttribute("aria-describedby", "ev-output");
 
                     if(!file || !source){
                         throw Error("Choose a document and enter its source");
@@ -121,8 +128,8 @@
 
                     output.innerHTML = `
                         <h3>Document inspected</h3>
-                        <p>Passages: ${r.passages}</p>
-                        <p>Quarantined: ${r.quarantined}</p>
+                        <p>Passages: ${esc(r.passages)}</p>
+                        <p>Quarantined: ${esc(r.quarantined)}</p>
                         <small>${esc(r.sha256)}</small>
                         <p>${esc(r.message)}</p>
                     `;
@@ -168,6 +175,7 @@
                     );
 
                     explanation = r.text;
+                    output.lang = lang;
                     output.textContent = explanation;
                 });
             };

@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 
 import numpy as np
 import pytest

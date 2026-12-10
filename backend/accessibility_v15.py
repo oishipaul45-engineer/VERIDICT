@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException

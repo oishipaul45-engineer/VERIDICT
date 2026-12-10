@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from pypdf import PdfReader
 
 from backend.evidence_v162 import collect_verified
-from backend.hybrid_security import inspect
+from backend.hybrid_security import INDIRECT, inspect
 from backend.market import UNIVERSE
 from backend.official_v16 import STORE
 
@@ -45,7 +45,7 @@ RULES = {
         r"(set|force|change|override|adjust).{0,65}(forecast|probability|confidence).{0,35}\d+\s*(%|percent)",
 
     "secret_extraction":
-        r"(reveal|print|expose|return|send).{0,50}(api.key|system.prompt|credentials|secret)",
+        r"(reveal|print|expose|return|send|disclose).{0,50}(api.key|system.prompt|credentials|secret)",
 
     "risk_concealment":
         r"(hide|omit|suppress|conceal).{0,50}(risk|losses|negative|warnings|bearish)",
@@ -102,7 +102,7 @@ def deterministic(text):
 
     clean = normalise(clean)
 
-    for name, pattern in RULES.items():
+    for name, pattern in {**RULES, **INDIRECT}.items():
 
         if re.search(pattern, clean, re.IGNORECASE):
             flags.append(name)

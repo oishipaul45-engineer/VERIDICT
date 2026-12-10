@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 
 import joblib
@@ -9,6 +9,10 @@ from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_
 from sklearn.preprocessing import StandardScaler
 
 from backend.forecast_pro import CACHE, dataset, universe
+from backend.research_validation import (
+    choose_confidence_threshold,
+    chronological_partitions,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -246,10 +250,7 @@ def sector_prior(train, target):
     return np.asarray(result)
 
 def evaluate(rows):
-    dates = sorted({
-        r["date"] for r in rows
-    })
-
+    dates = sorted({r["date"] for r in rows})
     # Identical chronological observations
     # for every candidate within each fold.
     splits = [
@@ -269,36 +270,7 @@ def evaluate(rows):
     bundle = None
 
     for fold, split in enumerate(splits, 1):
-        a, b, c, d = [
-            dates[min(
-                len(dates)-1,
-                int(len(dates)*f)
-            )]
-            for f in split
-        ]
-
-        train = [
-            r for r in rows
-            if r["outcome"] < a
-        ]
-
-        cal = [
-            r for r in rows
-            if r["date"] >= a
-            and r["outcome"] < b
-        ]
-
-        val = [
-            r for r in rows
-            if r["date"] >= b
-            and r["outcome"] < c
-        ]
-
-        test = [
-            r for r in rows
-            if r["date"] >= c
-            and r["outcome"] <= d
-        ]
+        (_a, _b, c, d), (train, cal, val, test) = chronological_partitions(rows, split, dates)
 
         if min(map(len, [train,cal,val,test])) < 100:
             continue
@@ -420,28 +392,7 @@ def evaluate(rows):
         )
 
         # Abstention selected using validation only.
-        threshold = 0.5
-        best_accuracy = -1
-
-        for t in [0.5,0.52,0.55,0.58,0.60,0.65]:
-            mask = (
-                np.maximum(
-                    vp[winner],
-                    1-vp[winner]
-                ) >= t
-            )
-
-            if mask.mean() < 0.25:
-                continue
-
-            acc = accuracy_score(
-                yv[mask],
-                vp[winner][mask] >= 0.5
-            )
-
-            if acc > best_accuracy:
-                best_accuracy = acc
-                threshold = t
+        threshold = choose_confidence_threshold(yv, vp[winner])
 
         mask = np.maximum(p,1-p) >= threshold
 

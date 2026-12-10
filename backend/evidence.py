@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 import hashlib
 import io
 import json
@@ -143,7 +143,7 @@ def inspect_document(body: Document):
     try:
         raw = base64.b64decode(body.content_base64, validate=True)
     except (ValueError, TypeError):
-        raise HTTPException(400, "Invalid file encoding")
+        raise HTTPException(400, "Invalid file encoding") from None
     if not raw or len(raw) > 1024 * 1024:
         raise HTTPException(413, "Inspection is limited to 1 MB")
     try:
@@ -173,7 +173,7 @@ def upload(body: Document):
             validate=True
         )
     except (ValueError, TypeError):
-        raise HTTPException(400, "Invalid file encoding")
+        raise HTTPException(400, "Invalid file encoding") from None
 
     if not raw or len(raw) > 20*1024*1024:
         raise HTTPException(400, "File must be below 20 MB")
@@ -187,7 +187,7 @@ def upload(body: Document):
     try:
         passages = list(extract(filename, raw))
     except Exception:
-        raise HTTPException(422, "Document extraction failed")
+        raise HTTPException(422, "Document extraction failed") from None
 
     if not passages:
         raise HTTPException(422, "No extractable document text")

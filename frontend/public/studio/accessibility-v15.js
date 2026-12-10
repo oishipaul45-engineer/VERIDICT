@@ -63,10 +63,12 @@
                 explanation=r.explanation;
                 spokenLanguage=lang;
 
+                $("v15-output").lang=lang;
                 $("v15-output").textContent=explanation;
 
             }catch(e){
                 if(panel.isConnected){
+                    $("v15-output").lang="en";
                     $("v15-output").textContent=e.message;
                 }
             }
@@ -120,7 +122,7 @@
                     <div class="v15-grid">
                         <article>
                             <small>Companies</small>
-                            <h2>${r.companies}</h2>
+                            <h2>${esc(r.companies)}</h2>
                         </article>
 
                         <article>
@@ -150,12 +152,12 @@
 
                     ${r.folds.map(f=>`
                         <article class="v15-fold">
-                            <h3>Walk-forward fold ${f.fold}</h3>
+                            <h3>Walk-forward fold ${esc(f.fold)}</h3>
                             <p>${esc(f.winner)}</p>
                             <p>Test Brier: ${f.test.brier.toFixed(4)}</p>
                             <p>Baseline: ${f.baseline.brier.toFixed(4)}</p>
                             <p>Accuracy: ${(100*f.test.accuracy).toFixed(1)}%</p>
-                            <p>Test examples: ${f.test_rows}</p>
+                            <p>Test examples: ${esc(f.test_rows)}</p>
                         </article>
                     `).join("")}
 

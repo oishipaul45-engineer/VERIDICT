@@ -1,4 +1,4 @@
-﻿import bisect
+import bisect
 import csv
 import datetime as dt
 import json
@@ -15,6 +15,7 @@ from sklearn.preprocessing import StandardScaler
 
 from backend.adaptive_v142 import load_cached
 from backend.forecast_pro import dataset
+from backend.research_validation import chronological_partitions
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -63,7 +64,7 @@ def download_macro(item):
 
             rows = []
 
-            for ts, price in zip(result["timestamp"], prices):
+            for ts, price in zip(result["timestamp"], prices, strict=False):
                 if price is None or not np.isfinite(price):
                     continue
 
@@ -465,6 +466,35 @@ def metrics(y,p):
         "log_loss": float(log_loss(y,p))
     }
 
+def fit_fold_candidates(train, cal, val, test, fold):
+    """Fit each feature/architecture pair on the same chronological fold."""
+    validation_predictions, test_predictions, fitted = {}, {}, {}
+    for feature in ("technical", "macro"):
+        for arch in ("logistic", "boosting"):
+            name = feature + "_" + arch
+            print("Fold", fold, "training", name, flush=True)
+            fitted[name] = (feature, fit(train, cal, feature, arch))
+            model = fitted[name][1]
+            validation_predictions[name] = predict(model, val, feature)
+            test_predictions[name] = predict(model, test, feature)
+    return fitted, validation_predictions, test_predictions
+
+
+def macro_confidence_threshold(winner, labels, probabilities):
+    """Select a validation-only confidence policy; baseline winners abstain."""
+    if winner in ("constant", "recent", "neutral"):
+        return None
+    threshold, best = None, -1
+    for candidate in (0.55, 0.57, 0.60, 0.65, 0.70):
+        mask = np.maximum(probabilities, 1 - probabilities) >= candidate
+        if mask.mean() < 0.15:
+            continue
+        accuracy = accuracy_score(labels[mask], probabilities[mask] >= 0.5)
+        if accuracy >= 0.55 and accuracy > best:
+            threshold, best = candidate, accuracy
+    return threshold
+
+
 def evaluate(rows):
     dates = sorted({
         r["date"] for r in rows
@@ -480,36 +510,7 @@ def evaluate(rows):
     bundle = None
 
     for fold, split in enumerate(splits,1):
-        a,b,c,d = [
-            dates[min(
-                len(dates)-1,
-                int(len(dates)*f)
-            )]
-            for f in split
-        ]
-
-        train = [
-            r for r in rows
-            if r["outcome"] < a
-        ]
-
-        cal = [
-            r for r in rows
-            if r["date"] >= a
-            and r["outcome"] < b
-        ]
-
-        val = [
-            r for r in rows
-            if r["date"] >= b
-            and r["outcome"] < c
-        ]
-
-        test = [
-            r for r in rows
-            if r["date"] >= c
-            and r["outcome"] <= d
-        ]
+        (_a, _b, c, d), (train, cal, val, test) = chronological_partitions(rows, split, dates)
 
         if min(map(len,[train,cal,val,test])) < 100:
             continue
@@ -525,33 +526,7 @@ def evaluate(rows):
         ):
             continue
 
-        vp = {}
-        tp = {}
-        fitted = {}
-
-        for feature in ["technical","macro"]:
-            for arch in ["logistic","boosting"]:
-                name = feature + "_" + arch
-
-                print(
-                    "Fold",fold,"training",name,
-                    flush=True
-                )
-
-                fitted[name] = (
-                    feature,
-                    fit(train,cal,feature,arch)
-                )
-
-                model = fitted[name][1]
-
-                vp[name] = predict(
-                    model,val,feature
-                )
-
-                tp[name] = predict(
-                    model,test,feature
-                )
+        fitted, vp, tp = fit_fold_candidates(train, cal, val, test, fold)
 
         for feature in ["technical","macro"]:
             name = feature + "_ensemble"
@@ -598,29 +573,7 @@ def evaluate(rows):
 
         # Confidence policy chosen using validation,
         # with a meaningful minimum coverage.
-        threshold = None
-
-        if winner not in [
-            "constant","recent","neutral"
-        ]:
-            best = -1
-
-            for t in [0.55,0.57,0.60,0.65,0.70]:
-                mask = np.maximum(
-                    vp[winner],1-vp[winner]
-                ) >= t
-
-                if mask.mean() < 0.15:
-                    continue
-
-                acc = accuracy_score(
-                    yv[mask],
-                    vp[winner][mask]>=0.5
-                )
-
-                if acc >= 0.55 and acc > best:
-                    threshold = t
-                    best = acc
+        threshold = macro_confidence_threshold(winner, yv, vp[winner])
 
         p = tp[winner]
 

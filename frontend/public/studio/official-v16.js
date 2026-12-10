@@ -55,6 +55,22 @@
 
         const output = panel.querySelector("#v16-output");
 
+        function officialLink(value) {
+            const hosts = new Set([
+                "nseindia.com", "www.nseindia.com", "nsearchives.nseindia.com", "archives.nseindia.com",
+                "bseindia.com", "www.bseindia.com", "rbi.org.in", "www.rbi.org.in", "rbidocs.rbi.org.in",
+                "sebi.gov.in", "www.sebi.gov.in"
+            ]);
+            if (typeof value !== "string" || /[\s\\\u0000-\u001f]/.test(value)) return "";
+            try {
+                const url = new URL(value);
+                if (url.protocol !== "https:" || url.username || url.password || url.port || !hosts.has(url.hostname)) return "";
+                return esc(url.href);
+            } catch {
+                return "";
+            }
+        }
+
         const post = (path,body) => request(
             "/api/official-v16/"+path,
             {
@@ -71,11 +87,11 @@
                 );
 
                 panel.querySelector("#v16-stats").innerHTML = `
-                    <div><strong>${s.documents}</strong>
+                    <div><strong>${esc(s.documents)}</strong>
                     <span>Documents</span></div>
-                    <div><strong>${s.screened_passages}</strong>
+                    <div><strong>${esc(s.screened_passages)}</strong>
                     <span>Screened passages</span></div>
-                    <div><strong>${s.quarantined_passages}</strong>
+                    <div><strong>${esc(s.quarantined_passages)}</strong>
                     <span>Quarantined</span></div>
                 `;
             }catch(e){
@@ -125,16 +141,16 @@
                     ? result.evidence.map((r,i)=>`
                         <article class="v16-result">
                             <div class="v16-eyebrow">
-                                ${esc(r.publisher)} / PAGE ${r.page}
+                                ${esc(r.publisher)} / PAGE ${esc(r.page)}
                             </div>
                             <p>${esc(r.text)}</p>
                             <small>${esc(r.id)}</small>
                             <div>
-                                <a href="${esc(r.url)}"
+                                ${officialLink(r.url) ? `<a href="${officialLink(r.url)}"
                                    target="_blank"
                                    rel="noopener noreferrer">
                                    Open original document
-                                </a>
+                                </a>` : "<span>Original source link unavailable.</span>"}
                                 <button data-verify="${i}">
                                     Verify quotation
                                 </button>

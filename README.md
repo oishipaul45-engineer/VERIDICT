@@ -179,9 +179,9 @@ The following are local results from the release-candidate checks; they are not 
 
 | Check | Observed result | Scope and limitation |
 |---|---:|---|
-| Backend pytest suite | 93 passed | Includes synthetic documents, isolated databases and mocked failure cases; not all tests are live integrations |
-| Branch coverage | 80% combined | `evidence_v162.py` 73%, `forecast_v21.py` 88%, `security_v20.py` 79%; branch coverage across these three modules only |
-| Playwright | 4 passed | Desktop and mobile accessibility, keyboard/reduced-motion checks, and one local eight-instrument workflow; the live-workflow test requires a running local backend and market data |
+| Backend pytest suite | 279 passed | Includes synthetic documents, isolated databases and mocked failure cases; not all tests are live integrations |
+| Backend coverage | 73.59% statements; 64.62% branches; 71.71% combined | Full `backend` package, measured with branch coverage; coverage does not establish correctness |
+| Playwright | 20 accessibility tests passed; one local workflow passed | Desktop and mobile accessibility, keyboard/reduced-motion checks and an eight-instrument workflow with an isolated copy of market data |
 | Axe-core | 0 detected violations | Nine initial screen states at each of desktop and mobile sizes, plus an asynchronous Sentinel result; automated checks do not establish WCAG compliance |
 | Browser errors | 0 detected | During the desktop and mobile accessibility runs |
 | Frontend | Build and lint passed | Local clean `npm.cmd ci` installation |
@@ -197,7 +197,7 @@ Request bodies are bounded before JSON parsing: 128 KiB normally, 1,410,000 byte
 For repeatable local checks after setup:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp=outputs/pytest-run --cov=backend.evidence_v162 --cov=backend.forecast_v21 --cov=backend.security_v20 --cov-branch --cov-report=term
+.\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider --basetemp=outputs/pytest-run --cov=backend --cov-branch --cov-report=term-missing
 .\.venv\Scripts\python.exe -m pip check
 Push-Location frontend
 npm.cmd run lint
@@ -409,6 +409,12 @@ For a genuine rate announcement, verify the source and use a clearly labelled co
 No brokerage execution or real-money transactions are implemented. API keys are environment secrets. Audit records and uploaded documents may contain user-provided information; avoid uploading confidential material to a public demo. No independent security certification, data redistribution licence or regulatory approval is claimed.
 
 ## 12 / Known limitations and next steps
+
+On 10 December 2026, the three curated NSE URLs for HDFC Bank, Reliance and TCS returned PDFs. All pages yielded text, whole-document deterministic screening passed, and one extracted financial passage from each passed semantic screening. The original cover pages each contained a matching issuer name and exchange symbol. The cover pages stated HDFC Bank's reporting period ended 31 December 2025 and Reliance's ended 31 March 2026; the TCS cover page did not establish a period end. These checks establish only what the original documents state, not independent issuer or publication authenticity.
+
+One bounded live seven-agent Tribunal run using two screened original HDFC passages completed in 13.69 seconds: all six round responses and the judge completed, 15 quotations matched supplied evidence, and one citation was rejected. The judge identified income growth, cost pressure and differences between banking segments; those interpretations were not independently verified for semantic entailment. This single provider run is not a reliability or financial-performance benchmark. Provider availability and source contents may change.
+
+Recent indexed official PDFs are reused for up to 24 hours only after the stored bytes match their SHA256; missing, altered or stale copies are retrieved again. Metadata checks compare issuer name and labeled ticker on the original cover page and flag conflicting known issuers. Document-stated dates and reporting periods are distinct from retrieval time. Publication date remains unverified without trustworthy independent exchange metadata; no date is inferred from a hostname or filename. Heuristic screening cannot guarantee safety or authenticity.
 
 - Validate the current Render deployment, runtime data bootstrap and all browser interactions.
 - Independently authenticate publication timestamps and company identity; expand point-in-time fundamentals.

@@ -384,8 +384,8 @@ def analyse(body: Shock):
 
     try:
         dates, stock, market = aligned(symbol)
-    except ValueError as exc:
-        raise HTTPException(503, str(exc))
+    except ValueError:
+        raise HTTPException(503, "Aligned market history unavailable") from None
 
     result.update({
         "status": "scenario_completed",

@@ -61,6 +61,10 @@
         document.getElementById("menu").setAttribute(
             "aria-expanded", String(!directory.hidden)
         );
+        const heading = main.querySelector("h1");
+        const title = landing ? "VERIDICT - Studio" :
+            heading ? `${heading.textContent.trim().replace(/\.$/, "")} - VERIDICT` : "VERIDICT - Studio";
+        if (document.title !== title) document.title = title;
 
         document.querySelectorAll(".cinematic-hit").forEach(button => {
             if (!button.classList.contains("cinematic-module")) {
@@ -69,9 +73,6 @@
             }
         });
 
-        document.querySelectorAll("img:not([alt])").forEach(img => {
-            img.alt = "";
-        });
     }
 
     new MutationObserver(improve).observe(main, {
@@ -133,12 +134,17 @@
             "reason",
             "ev-output",
             "v16-output",
+            "v11-output",
+            "tribunal-output",
             "s20-output",
             "f21-output",
             "f21-event-output",
             "sl17-output",
             "r18-output",
-            "calendar-result"
+            "calendar-result",
+            "history-summary",
+            "v15-output",
+            "v15-report"
         ];
 
         for (const id of statusIds) {
@@ -146,7 +152,7 @@
 
             if (element) {
                 element.setAttribute("aria-live", "polite");
-                element.setAttribute("aria-atomic", "true");
+                element.setAttribute("aria-atomic", "false");
             }
         }
     }

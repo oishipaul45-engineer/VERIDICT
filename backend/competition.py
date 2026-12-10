@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 import threading
 from datetime import UTC, datetime

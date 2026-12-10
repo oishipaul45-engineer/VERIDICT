@@ -4,7 +4,7 @@ import json
 import re
 import sqlite3
 import unicodedata
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -99,9 +99,11 @@ def validate_url(url):
     if (
         parsed.scheme != "https"
         or parsed.hostname not in HOSTS
-        or parsed.username
-        or parsed.password
+        or parsed.username is not None
+        or parsed.password is not None
         or parsed.port not in (None,443)
+        or "\\" in url
+        or any(ord(c) < 32 or c.isspace() for c in url)
     ):
         raise ValueError("Source is not on the official HTTPS allowlist")
 
@@ -183,6 +185,28 @@ class VerifyRequest(BaseModel):
     passage_id: str
     quotation: str = Field(min_length=12,max_length=1400)
 
+
+def recent_document(symbol, url):
+    """Reuse a recent intact document; retry retrieval when missing or stale."""
+    with db() as conn:
+        row = conn.execute(
+            "SELECT * FROM documents WHERE symbol=? AND url=? ORDER BY retrieved_at DESC LIMIT 1",
+            (symbol, url),
+        ).fetchone()
+    if not row:
+        return None
+    try:
+        age = datetime.now(UTC) - datetime.fromisoformat(row["retrieved_at"])
+        sha = row["sha256"]
+        if not timedelta(0) <= age < timedelta(hours=24) or not re.fullmatch(r"[a-f0-9]{64}", sha):
+            return None
+        path = STORE / (sha + ".pdf")
+        if path.stat().st_size > MAX_BYTES or hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+            return None
+    except (OSError, TypeError, ValueError, OverflowError):
+        return None
+    return dict(row)
+
 @router.post("/import")
 def import_document(body: ImportRequest):
 
@@ -192,9 +216,13 @@ def import_document(body: ImportRequest):
         raise HTTPException(400,"Unknown market symbol")
 
     try:
+        validate_url(body.url)
+        cached = recent_document(symbol, body.url)
+        if cached:
+            return {"status": "already_indexed", "document": cached}
         raw,publisher = fetch_pdf(body.url)
-    except (httpx.HTTPError, ValueError, RuntimeError, OSError) as exc:
-        raise HTTPException(422,str(exc))
+    except (httpx.HTTPError, ValueError, RuntimeError, OSError):
+        raise HTTPException(422,"Official source retrieval failed or was rejected") from None
 
     sha = hashlib.sha256(raw).hexdigest()
 
@@ -240,10 +268,10 @@ def import_document(body: ImportRequest):
                         number,index,part,found
                     ))
 
-    except Exception as exc:
+    except Exception:
         raise HTTPException(
-            422,"PDF extraction failed: "+str(exc)
-        )
+            422,"PDF extraction failed"
+        ) from None
 
     if not candidates:
         raise HTTPException(
@@ -374,7 +402,7 @@ def verify(body: VerifyRequest):
 
     with db() as conn:
         row = conn.execute("""
-            SELECT p.*,d.url,d.sha256
+            SELECT p.*,d.url,d.sha256,d.symbol
             FROM passages p
             JOIN documents d
             ON p.document_id=d.id
@@ -385,11 +413,19 @@ def verify(body: VerifyRequest):
         raise HTTPException(404,"Passage not found")
 
     from backend.evidence_v162 import verify_passage
+    from backend.filing_metadata import inspect_document
     from backend.security_v20 import document_check
 
     passage = verify_passage(dict(row))
     document = document_check(row["sha256"])
     integrity = passage["document_hash_verified"]
+    try:
+        validate_url(row["url"])
+        source_allowed = True
+    except (TypeError, ValueError):
+        source_allowed = False
+    metadata = inspect_document(STORE / (row["sha256"] + ".pdf"), row["sha256"], row["symbol"]) if integrity else None
+    identity_consistent = bool(metadata and metadata["identity_status"] not in ("conflicting", "mismatch"))
 
     exact = (
         bool(normalize(body.quotation)) and normalize(body.quotation)
@@ -398,19 +434,23 @@ def verify(body: VerifyRequest):
 
     return {
         "passage_id":body.passage_id,
-        "quotation_verified":exact,
+        "quotation_verified":exact and passage["original_page_verified"] and integrity,
         "document_integrity_verified":integrity,
         "source_url":row["url"],
+        "source_allowlisted":source_allowed,
         "page":row["page"],
         "security_status":row["status"],
         "original_page_verified":passage["original_page_verified"],
         "document_security_status":document["status"],
         "usable":(
-            exact and passage["usable"] and document["usable"]
+            exact and passage["usable"] and document["usable"] and source_allowed and identity_consistent
         ),
         "semantic_entailment_verified":False,
         "publication_date_verified":False,
-        "company_identity_verified":False
+        "company_identity_verified":bool(metadata and metadata["company_identity_verified"]),
+        "identity_verification_scope":"document_statement_only",
+        "document_date":metadata["document_date"] if metadata else None,
+        "reporting_period_end":metadata["reporting_period_end"] if metadata else None
     }
 
 @router.get("/status")

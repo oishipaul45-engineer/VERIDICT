@@ -25,7 +25,7 @@ def history(symbol):
             ORDER BY ts
             """, (symbol,)).fetchall()
         except sqlite3.OperationalError:
-            raise HTTPException(503, "Market history database is not initialised")
+            raise HTTPException(503, "Market history database is not initialised") from None
 
     if len(rows) < 60:
         raise HTTPException(404, "Insufficient price history")

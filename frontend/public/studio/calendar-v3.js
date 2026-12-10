@@ -99,7 +99,7 @@
                 <label>Select year
                     <select id="calendar-year">
                         ${[...bounds.years].reverse().map(y=>
-                            `<option value="${y}">${y}</option>`
+                            `<option value="${esc(y)}">${esc(y)}</option>`
                         ).join("")}
                     </select>
                 </label>
@@ -122,8 +122,8 @@
                     $("calendar-month").innerHTML=bounds.months
                         .filter(m=>m.startsWith(y+"-"))
                         .map(m=>`
-                            <option value="${m.slice(5)}">
-                                ${months[Number(m.slice(5))-1]}
+                            <option value="${esc(m.slice(5))}">
+                                ${esc(months[Number(m.slice(5))-1])}
                             </option>
                         `).join("");
                 };
@@ -136,9 +136,9 @@
                 fields.innerHTML=`
                     <label>Select date
                         <input type="date" id="calendar-day"
-                            min="${bounds.start}"
-                            max="${bounds.end}"
-                            value="${bounds.end}">
+                            min="${esc(bounds.start)}"
+                            max="${esc(bounds.end)}"
+                            value="${esc(bounds.end)}">
                     </label>
                 `;
             }
@@ -147,16 +147,16 @@
                 fields.innerHTML=`
                     <label>From
                         <input type="date" id="calendar-start"
-                            min="${bounds.start}"
-                            max="${bounds.end}"
-                            value="${bounds.start}">
+                            min="${esc(bounds.start)}"
+                            max="${esc(bounds.end)}"
+                            value="${esc(bounds.start)}">
                     </label>
 
                     <label>To
                         <input type="date" id="calendar-end"
-                            min="${bounds.start}"
-                            max="${bounds.end}"
-                            value="${bounds.end}">
+                            min="${esc(bounds.start)}"
+                            max="${esc(bounds.end)}"
+                            value="${esc(bounds.end)}">
                     </label>
                 `;
             }

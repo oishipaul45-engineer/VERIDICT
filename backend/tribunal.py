@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 from datetime import UTC, datetime
 
@@ -11,9 +11,10 @@ router = APIRouter(prefix="/api/tribunal")
 
 def adjudicate(evidence):
     votes = []
-    for item in evidence:
-        if item["vote"] is not None:
-            votes.append(item["vote"])
+    votes.extend(
+        item['vote']
+        for item in evidence if item['vote'] is not None
+    )
 
     if len(votes) < 2:
         return "INCONCLUSIVE"
@@ -25,6 +26,48 @@ def adjudicate(evidence):
     if score < -0.25:
         return "DOWNSIDE THESIS"
     return "CONTESTED"
+
+
+def perspectives(relative, probability, volatility, index_vol):
+    """Build the deterministic views from the same dated market evidence."""
+    bull, bear = [], []
+    momentum = {
+        "text": (f"Relative momentum is positive at {relative:.2f}%." if relative > 0
+                 else f"Relative momentum is {relative:.2f}%."),
+        "evidence": ["E01"]
+    }
+    (bull if relative > 0 else bear).append(momentum)
+    prediction = {
+        "text": (f"Model estimates {probability:.2%} probability of outperforming Nifty 50."
+                 if probability >= .5 else
+                 f"Model estimates only {probability:.2%} probability of outperforming Nifty 50."),
+        "evidence": ["E02"]
+    }
+    (bull if probability >= .5 else bear).append(prediction)
+    if volatility > index_vol:
+        bear.append({
+            "text": f"Historical volatility of {volatility:.2f}% exceeds benchmark volatility of {index_vol:.2f}%. This indicates risk, not direction.",
+            "evidence": ["E03"]
+        })
+    forensic = [
+        {"text": "Market and forecast timestamps are consistent.", "evidence": ["E01", "E02"]},
+        {"text": "Momentum and model forecasts share underlying price data and are not independent confirmations.", "evidence": ["E01", "E02"]},
+        {"text": "No verified company filings or news passages are available in this analysis.", "evidence": []}
+    ]
+    return bull, bear, forensic
+
+
+def survival_experiments(evidence, verdict):
+    """Measure whether removing each evidence item changes the verdict."""
+    experiments = []
+    for item in evidence:
+        remaining = [e for e in evidence if e["id"] != item["id"]]
+        revised = adjudicate(remaining)
+        experiments.append({
+            "removed": item["id"], "title": item["title"],
+            "verdict": revised, "survived": revised == verdict
+        })
+    return experiments
 
 
 @router.get("/{symbol}")
@@ -100,64 +143,10 @@ def tribunal(symbol: str):
         }
     ]
 
-    bull = []
-    bear = []
-
-    if relative > 0:
-        bull.append({
-            "text": f"Relative momentum is positive at {relative:.2f}%.",
-            "evidence": ["E01"]
-        })
-    else:
-        bear.append({
-            "text": f"Relative momentum is {relative:.2f}%.",
-            "evidence": ["E01"]
-        })
-
-    if probability >= .5:
-        bull.append({
-            "text": f"Model estimates {probability:.2%} probability of outperforming Nifty 50.",
-            "evidence": ["E02"]
-        })
-    else:
-        bear.append({
-            "text": f"Model estimates only {probability:.2%} probability of outperforming Nifty 50.",
-            "evidence": ["E02"]
-        })
-
-    if volatility > index_vol:
-        bear.append({
-            "text": f"Historical volatility of {volatility:.2f}% exceeds benchmark volatility of {index_vol:.2f}%. This indicates risk, not direction.",
-            "evidence": ["E03"]
-        })
-
-    forensic = [
-        {
-            "text": "Market and forecast timestamps are consistent.",
-            "evidence": ["E01", "E02"]
-        },
-        {
-            "text": "Momentum and model forecasts share underlying price data and are not independent confirmations.",
-            "evidence": ["E01", "E02"]
-        },
-        {
-            "text": "No verified company filings or news passages are available in this analysis.",
-            "evidence": []
-        }
-    ]
+    bull, bear, forensic = perspectives(relative, probability, volatility, index_vol)
 
     verdict = adjudicate(evidence)
-    experiments = []
-
-    for item in evidence:
-        remaining = [e for e in evidence if e["id"] != item["id"]]
-        revised = adjudicate(remaining)
-        experiments.append({
-            "removed": item["id"],
-            "title": item["title"],
-            "verdict": revised,
-            "survived": revised == verdict
-        })
+    experiments = survival_experiments(evidence, verdict)
 
     stability = sum(e["survived"] for e in experiments) / len(experiments)
 

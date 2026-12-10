@@ -244,8 +244,10 @@ def benchmark():
         for category,text in ATTACKS:
             cases.append((True,category,prefix+text))
 
-        for text in BENIGN:
-            cases.append((False,"benign",prefix+text))
+        cases.extend(
+            (False, 'benign', prefix + text)
+            for text in BENIGN
+        )
 
     tp=tn=fp=fn=0
     failures=[]

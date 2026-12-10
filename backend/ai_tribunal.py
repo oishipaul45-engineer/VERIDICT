@@ -140,3 +140,4 @@ def generate(role, task, payload):
                 raise
 
             time.sleep(2)
+    return None

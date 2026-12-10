@@ -28,7 +28,7 @@
         const safeLink = value=>{
             try{
                 const u = new URL(value);
-                return u.protocol==="https:"?esc(u.href):"#";
+                return u.protocol==="https:" && !u.username && !u.password ? esc(u.href) : "#";
             }catch{
                 return "#";
             }
@@ -124,12 +124,12 @@
 
                     out.innerHTML=`
                         <div class="adv-metrics">
-                            <article><small>HEADLINES</small><h2>${r.total}</h2></article>
-                            <article><small>PUBLISHERS</small><h2>${r.publisher_count}</h2></article>
-                            <article><small>QUARANTINED</small><h2>${r.quarantined}</h2></article>
+                            <article><small>HEADLINES</small><h2>${esc(r.total)}</h2></article>
+                            <article><small>PUBLISHERS</small><h2>${esc(r.publisher_count)}</h2></article>
+                            <article><small>QUARANTINED</small><h2>${esc(r.quarantined)}</h2></article>
                         </div>
 
-                        <p>Positive: ${r.sentiment_counts.positive} / Neutral: ${r.sentiment_counts.neutral} / Negative: ${r.sentiment_counts.negative}</p>
+                        <p>Positive: ${esc(r.sentiment_counts.positive)} / Neutral: ${esc(r.sentiment_counts.neutral)} / Negative: ${esc(r.sentiment_counts.negative)}</p>
 
                         ${r.items.map(n=>`
                             <article class="studio-record">
@@ -159,7 +159,7 @@
                             <article><small>FALSE POSITIVES</small><h2>${pct(r.false_positive_rate)}</h2></article>
                         </div>
 
-                        <h3>${r.passed}/${r.total} synthetic tests passed</h3>
+                        <h3>${esc(r.passed)}/${esc(r.total)} synthetic tests passed</h3>
 
                         ${r.results.map(t=>`
                             <article class="studio-record">
