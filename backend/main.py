@@ -304,3 +304,8 @@ app.include_router(forecast_v21_router)
 
 # Outermost ASGI middleware: enforce limits even for auth handlers.
 app.add_middleware(RequestBodyLimit)
+
+# Research quality integration
+from backend.research_integration import router as research_quality_router
+
+app.include_router(research_quality_router)
